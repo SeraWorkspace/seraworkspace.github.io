@@ -30,20 +30,21 @@
           {% endfor %}
         </div>
 
-        <ul class="install-list">
+        <div class="install-list">
           {% for language in facts.languages.list %}
-          <li
+          <div
             class="install-panel"
             id="install-{{ language.id }}"
             role="tabpanel"
             aria-labelledby="tab-{{ language.id }}">
             <span class="install-name">{{ language.name }}</span>
-            <code class="install-command">{{ language.install }}</code>
+            {% set shell = language.install.split(" ")[0] in ("pip", "npm", "dotnet", "uv", "conda") %}
+            <code class="install-command{{ ' is-shell' if shell else '' }}">{{ language.install }}</code>
             <button class="copy" type="button" data-copy="{{ language.install }}">Copy</button>
             <a class="install-registry" href="{{ language.url }}">{{ language.package }} on {{ language.registry }}</a>
-          </li>
+          </div>
           {% endfor %}
-        </ul>
+        </div>
       </div>
 
       <div class="hero-actions">
