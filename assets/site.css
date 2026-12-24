@@ -100,7 +100,7 @@
   --foot-ink: #e6e2dc;
   --foot-soft: #c4b9b0;
   --focus: #b8860b;
-  --mast: rgba(225, 225, 219, 0.92);
+  --mast: rgba(225, 225, 219, 0.97);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -124,7 +124,7 @@
     --foot-ink: #d4d5e2;
     --foot-soft: #9a9cb3;
     --focus: #e69f67;
-    --mast: rgba(22, 25, 35, 0.9);
+    --mast: rgba(22, 25, 35, 0.97);
   }
 }
 
@@ -320,8 +320,6 @@ p {
   z-index: 10;
   border-bottom: 1px solid var(--line);
   background: var(--mast);
-  -webkit-backdrop-filter: saturate(140%) blur(10px);
-  backdrop-filter: saturate(140%) blur(10px);
 }
 
 .masthead-row {
