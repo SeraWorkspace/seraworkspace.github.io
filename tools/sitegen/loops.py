@@ -12,7 +12,7 @@ from .theme import Theme
 
 LOOPS = "loops"
 
-STAGE = Frame(width=560, height=340, output=720)
+STAGE = Frame(width=560, height=340, output=640)
 
 
 @register
@@ -69,12 +69,12 @@ class ZoomLoop(Loop):
     code: ClassVar[str] = "chart.zoom()"
     frame: ClassVar[Frame] = STAGE
     moves: ClassVar[tuple[Move, ...]] = (
-        Move(x=0.55, y=0.45, hold=500),
-        *(Move(x=0.55, y=0.45, wheel=-160, hold=130) for _ in range(6)),
-        Move(x=0.55, y=0.45, hold=700),
-        *(Move(x=0.55, y=0.45, wheel=160, hold=130) for _ in range(6)),
+        Move(x=0.55, y=0.45, hold=600),
+        *(Move(x=0.55, y=0.45, wheel=-260, hold=160) for _ in range(4)),
+        Move(x=0.55, y=0.45, hold=900),
+        *(Move(x=0.55, y=0.45, wheel=260, hold=160) for _ in range(4)),
     )
-    still_at: ClassVar[int] = 5
+    still_at: ClassVar[int] = 4
 
     def build(self, theme: Theme, frame: Frame) -> Any:
         xs, ys = samples.correlated_cloud(points=1200)
