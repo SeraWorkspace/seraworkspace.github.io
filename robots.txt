@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /Sera-workspace/print.html
+
+Sitemap: https://seraworkspace.github.io/sitemap.xml
+Sitemap: https://seraworkspace.github.io/sitemap-root.xml
+Sitemap: https://seraworkspace.github.io/Sera-workspace/sitemap.xml
