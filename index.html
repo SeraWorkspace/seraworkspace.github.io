@@ -505,24 +505,24 @@ tabindex="-1">C++</button>
         </a>
       </li>
       <li class="tile">
-        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/stackplot.html">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/violin.html">
           <picture>
-  <source srcset="/assets/charts/streamgraph-dark.webp" media="(prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/violin-dark.webp" media="(prefers-color-scheme: dark)">
   <img
-    src="/assets/charts/streamgraph-light.webp"
+    src="/assets/charts/violin-light.webp"
     width="760"
     height="624"
     sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
-    alt="Streamgraph of five order channels flowing over thirty weeks"
+    alt="Violin plot of three distributions with their box and median marks"
     loading="lazy"
     decoding="async">
 </picture>
 
           <span class="tile-meta">
-            <span class="tile-title">Streamgraph</span>
+            <span class="tile-title">Violin</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.stackplot(variant=&#34;streamgraph&#34;)</code>
+          <code class="tile-code">sp.violin(variant=&#34;box&#34;)</code>
         </a>
       </li>
       <li class="tile">
@@ -780,8 +780,8 @@ tabindex="-1">C++</button>
     </ul>
 
     <p class="note">
-      Sample data, rendered by seraplot 2.8.9.post5.
-      <a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">See every family in the showcase</a>.
+      <span>Sample data, rendered by seraplot 2.8.9.post5.</span>
+      <a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">See every family in the showcase</a>
     </p>
 
     <div class="subsection" id="variants">
@@ -968,7 +968,7 @@ tabindex="-1">C++</button>
   <div class="wrap">
     <header class="section-head">
   <p class="label" id="methods-label">Chart methods</p>
-  <h2 id="methods-title">160 methods to annotate, measure and forecast</h2>
+  <h2 id="methods-title">160 methods to annotate, measure and explain</h2>
   <p class="lead">Annotations, statistics, forecasting, labels, layout and interaction, one call at a time. Every method returns a new chart, so the calls chain, and the same names work in every language.</p>
 </header>
 
@@ -1110,10 +1110,10 @@ tabindex="-1">C++</button>
 
 <pre class="code"><code>import seraplot as sp
 
-sp.stackplot(
-    "Orders by channel",
-    x_labels=weeks,
-    series=series,
+sp.bar(
+    "Sales by region",
+    labels=regions,
+    values=sales,
     theme="aurora",
 )</code></pre>
 
@@ -1128,7 +1128,7 @@ sp.stackplot(
     width="520"
     height="371"
     sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
-    alt="The same stacked area chart drawn with the default theme"
+    alt="The same bar chart drawn with the default theme"
     loading="lazy"
     decoding="async">
 </picture>
@@ -1142,7 +1142,7 @@ sp.stackplot(
     width="520"
     height="371"
     sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
-    alt="The same stacked area chart drawn with the deluxe theme"
+    alt="The same bar chart drawn with the deluxe theme"
     loading="lazy"
     decoding="async">
 </picture>
@@ -1156,7 +1156,7 @@ sp.stackplot(
     width="520"
     height="371"
     sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
-    alt="The same stacked area chart drawn with the prism theme"
+    alt="The same bar chart drawn with the prism theme"
     loading="lazy"
     decoding="async">
 </picture>
@@ -1170,7 +1170,7 @@ sp.stackplot(
     width="520"
     height="371"
     sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
-    alt="The same stacked area chart drawn with the aurora theme"
+    alt="The same bar chart drawn with the aurora theme"
     loading="lazy"
     decoding="async">
 </picture>
@@ -1184,7 +1184,7 @@ sp.stackplot(
     width="520"
     height="371"
     sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
-    alt="The same stacked area chart drawn with the inferno theme"
+    alt="The same bar chart drawn with the inferno theme"
     loading="lazy"
     decoding="async">
 </picture>
@@ -1198,7 +1198,7 @@ sp.stackplot(
     width="520"
     height="371"
     sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
-    alt="The same stacked area chart drawn with the frost theme"
+    alt="The same bar chart drawn with the frost theme"
     loading="lazy"
     decoding="async">
 </picture>
@@ -1218,12 +1218,60 @@ sp.stackplot(
 
 
     <div class="polyglot">
-      <ul class="snippets">
-        <li class="snippet">
-          <p class="snippet-head">
-            <span class="snippet-name">Python</span>
-            <a href="https://pypi.org/project/seraplot/">seraplot</a>
-          </p>
+      <div class="snippets" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Languages" hidden>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-python"
+            aria-controls="code-python"
+            aria-selected="true"
+>Python</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-javascript"
+            aria-controls="code-javascript"
+            aria-selected="false"
+tabindex="-1">JavaScript</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-csharp"
+            aria-controls="code-csharp"
+            aria-selected="false"
+tabindex="-1">C#</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-java"
+            aria-controls="code-java"
+            aria-selected="false"
+tabindex="-1">Java</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-cpp"
+            aria-controls="code-cpp"
+            aria-selected="false"
+tabindex="-1">C++</button>
+        </div>
+
+        <ul class="snippet-list">
+          <li
+            class="snippet"
+            id="code-python"
+            role="tabpanel"
+            aria-labelledby="code-tab-python">
+            <p class="snippet-head">
+              <span class="snippet-name">Python</span>
+              <a href="https://pypi.org/project/seraplot/">seraplot on PyPI</a>
+            </p>
 <pre class="code"><code>import seraplot as sp
 
 sp.bar(
@@ -1231,12 +1279,16 @@ sp.bar(
     labels=[&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
     values=[24, 38, 17, 42],
 ).save(&#34;chart.html&#34;)</code></pre>
-        </li>
-        <li class="snippet">
-          <p class="snippet-head">
-            <span class="snippet-name">JavaScript</span>
-            <a href="https://www.npmjs.com/package/seraplot">seraplot</a>
-          </p>
+          </li>
+          <li
+            class="snippet"
+            id="code-javascript"
+            role="tabpanel"
+            aria-labelledby="code-tab-javascript">
+            <p class="snippet-head">
+              <span class="snippet-name">JavaScript</span>
+              <a href="https://www.npmjs.com/package/seraplot">seraplot on npm</a>
+            </p>
 <pre class="code"><code>const sp = require(&#34;seraplot&#34;);
 
 sp.call(&#34;bar&#34;, JSON.stringify({
@@ -1244,12 +1296,16 @@ sp.call(&#34;bar&#34;, JSON.stringify({
   labels: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
   values: [24, 38, 17, 42],
 })).save(&#34;chart.html&#34;);</code></pre>
-        </li>
-        <li class="snippet">
-          <p class="snippet-head">
-            <span class="snippet-name">C#</span>
-            <a href="https://www.nuget.org/packages/SeraPlot">SeraPlot</a>
-          </p>
+          </li>
+          <li
+            class="snippet"
+            id="code-csharp"
+            role="tabpanel"
+            aria-labelledby="code-tab-csharp">
+            <p class="snippet-head">
+              <span class="snippet-name">C#</span>
+              <a href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a>
+            </p>
 <pre class="code"><code>using SeraPlot;
 
 Api.Call(&#34;Bar&#34;, &#34;&#34;&#34;
@@ -1257,12 +1313,16 @@ Api.Call(&#34;Bar&#34;, &#34;&#34;&#34;
  &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
  &#34;values&#34;: [24, 38, 17, 42]}
 &#34;&#34;&#34;).Save(&#34;chart.html&#34;);</code></pre>
-        </li>
-        <li class="snippet">
-          <p class="snippet-head">
-            <span class="snippet-name">Java</span>
-            <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">io.github.feur25:seraplot</a>
-          </p>
+          </li>
+          <li
+            class="snippet"
+            id="code-java"
+            role="tabpanel"
+            aria-labelledby="code-tab-java">
+            <p class="snippet-head">
+              <span class="snippet-name">Java</span>
+              <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">io.github.feur25:seraplot on Maven Central</a>
+            </p>
 <pre class="code"><code>import io.github.feur25.seraplot.*;
 
 try (Chart chart = Api.call(&#34;bar&#34;, &#34;&#34;&#34;
@@ -1271,12 +1331,16 @@ try (Chart chart = Api.call(&#34;bar&#34;, &#34;&#34;&#34;
      &#34;values&#34;: [24, 38, 17, 42]}&#34;&#34;&#34;)) {
     chart.save(&#34;chart.html&#34;);
 }</code></pre>
-        </li>
-        <li class="snippet">
-          <p class="snippet-head">
-            <span class="snippet-name">C++</span>
-            <a href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">seraplot.g.h</a>
-          </p>
+          </li>
+          <li
+            class="snippet"
+            id="code-cpp"
+            role="tabpanel"
+            aria-labelledby="code-tab-cpp">
+            <p class="snippet-head">
+              <span class="snippet-name">C++</span>
+              <a href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">seraplot.g.h on GitHub</a>
+            </p>
 <pre class="code"><code>#include &#34;chart.hpp&#34;
 
 int main() {
@@ -1286,8 +1350,9 @@ int main() {
         &#34;values&#34;: [24, 38, 17, 42]})&#34;));
     chart.save(&#34;chart.html&#34;);
 }</code></pre>
-        </li>
-      </ul>
+          </li>
+        </ul>
+      </div>
 
       <figure class="window">
         <p class="window-bar">
@@ -1312,7 +1377,7 @@ int main() {
   </div>
 </section>
 <section class="section output" id="output" aria-labelledby="output-title">
-  <div class="wrap output-grid">
+  <div class="wrap">
     <header class="section-head">
   <p class="label" id="output-label">Output</p>
   <h2 id="output-title">One file that opens anywhere</h2>
@@ -1366,28 +1431,6 @@ int main() {
     <ul class="loops">
       <li class="loop">
         <picture>
-  <source srcset="/assets/charts/loop-hover-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
-  <source srcset="/assets/charts/loop-hover-light-still.webp" media="(prefers-reduced-motion: reduce)">
-  <source srcset="/assets/charts/loop-hover-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/loop-hover-light.webp"
-    width="720"
-    height="437"
-    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
-    alt="Cursor sweeping a line chart while a crosshair and tooltip follow it"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-        <div class="loop-copy">
-          <h3>Hover</h3>
-          <p>A crosshair and a tooltip follow the cursor across the series.</p>
-          <code>chart.crosshair()</code>
-          <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
-        </div>
-      </li>
-      <li class="loop">
-        <picture>
   <source srcset="/assets/charts/loop-zoom-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
   <source srcset="/assets/charts/loop-zoom-light-still.webp" media="(prefers-reduced-motion: reduce)">
   <source srcset="/assets/charts/loop-zoom-dark.webp" media="(prefers-color-scheme: dark)">
@@ -1410,24 +1453,24 @@ int main() {
       </li>
       <li class="loop">
         <picture>
-  <source srcset="/assets/charts/loop-linked-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
-  <source srcset="/assets/charts/loop-linked-light-still.webp" media="(prefers-reduced-motion: reduce)">
-  <source srcset="/assets/charts/loop-linked-dark.webp" media="(prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-hover-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-hover-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-hover-dark.webp" media="(prefers-color-scheme: dark)">
   <img
-    src="/assets/charts/loop-linked-light.webp"
+    src="/assets/charts/loop-hover-light.webp"
     width="720"
     height="437"
     sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
-    alt="Hovering a sankey node lights up every flow connected to it"
+    alt="Cursor sweeping a line chart while a crosshair follows it"
     loading="lazy"
     decoding="async">
 </picture>
 
         <div class="loop-copy">
-          <h3>Linked highlight</h3>
-          <p>Hover a node and every flow attached to it lights up.</p>
-          <code>chart.hover_family()</code>
-          <a class="more" href="/demos/follow-a-flow.html">Try it live</a>
+          <h3>Hover</h3>
+          <p>A crosshair follows the cursor, and every mark carries its own tooltip.</p>
+          <code>chart.crosshair()</code>
+          <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
         </div>
       </li>
       <li class="loop">
@@ -1450,6 +1493,28 @@ int main() {
           <p>Sera Pulse pushes new points into a chart that is already on screen.</p>
           <code>chart.push(x, y)</code>
           <a class="more" href="https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html">Sera Pulse in the docs</a>
+        </div>
+      </li>
+      <li class="loop">
+        <picture>
+  <source srcset="/assets/charts/loop-linked-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-linked-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-linked-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/loop-linked-light.webp"
+    width="720"
+    height="437"
+    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
+    alt="Hovering a sankey node lights up every flow connected to it"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <div class="loop-copy">
+          <h3>Linked highlight</h3>
+          <p>Hover a node and every flow attached to it lights up.</p>
+          <code>chart.hover_family()</code>
+          <a class="more" href="/demos/follow-a-flow.html">Try it live</a>
         </div>
       </li>
     </ul>
