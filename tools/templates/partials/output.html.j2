@@ -1,0 +1,44 @@
+{% import "macros.html.j2" as ui %}
+{% set formats = facts.output.formats %}
+{% set exports = formats | reject("equalto", "html") | list %}
+<section class="section output" id="output" aria-labelledby="output-title">
+  <div class="wrap output-grid">
+    {{ ui.heading(
+      "output",
+      "Output",
+      "One file that opens anywhere",
+      "A SeraPlot chart is a finished document, not a recipe for a browser to cook. Save it, mail it, open it on a plane: the drawing, the tooltips, the zoom and the legend travel inside the file."
+    ) }}
+
+    <dl class="outputs">
+      <div class="output-row">
+        <dt><code>chart.save("chart.html")</code></dt>
+        <dd>
+          One self-contained HTML file, about {{ facts.bench.file_kb }} KB for a bar chart, with no CDN and no server.
+          {{ ui.source(sources, "bench.file_kb") }}
+        </dd>
+      </div>
+
+      <div class="output-row">
+        <dt><code>chart.html</code></dt>
+        <dd>The markup as a string, to embed the chart in your own page, report or web app.</dd>
+      </div>
+
+      <div class="output-row">
+        <dt><code>chart.export_{{ exports[0] if exports else "svg" }}("chart.{{ exports[0] if exports else "svg" }}")</code></dt>
+        <dd>
+          Files in {{ formats | length }} formats: {{ formats | map("upper") | list | listing }}.
+          {{ ui.source(sources, "output.formats") }}
+        </dd>
+      </div>
+
+      <div class="output-row">
+        <dt><code>chart</code> in a notebook</dt>
+        <dd>
+          The chart displays inline in Jupyter, VS Code and Colab cells.
+          <a href="{{ docs }}config/auto-display.html">Auto display</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
