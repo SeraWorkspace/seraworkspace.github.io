@@ -130,7 +130,7 @@ def land(theme: Theme) -> str:
     )
 
 
-def keep_inside(html: str, width: int, *, reach: int = 48, shift: int = 14) -> str:
+def keep_inside(html: str, width: int, *, reach: int = 48, shift: int = 22) -> str:
     edges = sorted(
         {
             position
