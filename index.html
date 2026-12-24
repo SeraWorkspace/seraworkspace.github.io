@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeraPlot — fast charts for Python, JavaScript, C#, C++ and Java, built in Rust</title>
+<meta name="description" content="SeraPlot is a free, MIT-licensed charting engine written in Rust for Python, JavaScript/WebAssembly, C#, C++ and Java: 60+ chart families, 3D charts, maps and live Pulse charts rendered to self-contained HTML.">
+<meta name="keywords" content="SeraPlot, Sera, charts, data visualization, Rust, Python charts, JavaScript charts, WebAssembly, C# charts, C++ charts, Java charts, 3D charts, maps, plotly alternative, matplotlib alternative">
+<meta name="author" content="SeraWorkspace">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://seraworkspace.github.io/">
+<meta name="theme-color" content="#e1e1db" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161923" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="https://seraworkspace.github.io/sitemap.xml">
+<link rel="preload" href="/fonts/open-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/open-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:site_name" content="SeraPlot">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seraworkspace.github.io/">
+<meta property="og:title" content="SeraPlot — fast charts for Python, JavaScript, C#, C++ and Java, built in Rust">
+<meta property="og:description" content="Free, MIT-licensed charting engine written in Rust: 60+ chart families, 3D charts, maps and live Pulse charts, with a desktop studio, a VS Code extension and notebooks.">
+<meta property="og:image" content="https://seraworkspace.github.io/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="SeraPlot charts: a stacked area chart, a chord diagram and a lollipop chart">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SeraPlot — fast charts for Python, JavaScript, C#, C++ and Java, built in Rust">
+<meta name="twitter:description" content="Free, MIT-licensed charting engine written in Rust: 60+ chart families, 3D charts, maps and live Pulse charts.">
+<meta name="twitter:image" content="https://seraworkspace.github.io/assets/og.png">
+<meta name="twitter:image:alt" content="SeraPlot charts: a stacked area chart, a chord diagram and a lollipop chart">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://seraworkspace.github.io/#organization",
+      "name": "SeraWorkspace",
+      "alternateName": "Sera",
+      "url": "https://seraworkspace.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://seraworkspace.github.io/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "SeraWorkspace builds Sera, a pure-Rust data ecosystem: the SeraPlot charting engine, SeraML and SeraDFrame, with the Sera Desktop studio and a VS Code extension.",
+      "sameAs": [
+        "https://github.com/SeraWorkspace",
+        "https://github.com/SeraWorkspace/Sera-workspace",
+        "https://pypi.org/project/seraplot/",
+        "https://www.npmjs.com/package/seraplot",
+        "https://www.nuget.org/packages/SeraPlot",
+        "https://central.sonatype.com/artifact/io.github.feur25/seraplot",
+        "https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://seraworkspace.github.io/#website",
+      "name": "SeraPlot",
+      "url": "https://seraworkspace.github.io/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://seraworkspace.github.io/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://seraworkspace.github.io/#seraplot",
+      "name": "SeraPlot",
+      "alternateName": "Sera",
+      "url": "https://seraworkspace.github.io/",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Data visualization library",
+      "operatingSystem": "Windows, macOS, Linux",
+      "description": "Charting engine written in Rust for Python, JavaScript/WebAssembly, C#, C++ and Java: 60+ chart families, 3D charts, maps and live Pulse charts rendered to self-contained HTML.",
+      "image": "https://seraworkspace.github.io/assets/og.png",
+      "screenshot": "https://seraworkspace.github.io/assets/hero.webp",
+      "softwareHelp": "https://seraworkspace.github.io/Sera-workspace/",
+      "downloadUrl": "https://pypi.org/project/seraplot/",
+      "installUrl": "https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "programmingLanguage": ["Rust", "Python", "JavaScript", "C#", "C++", "Java"],
+      "publisher": { "@id": "https://seraworkspace.github.io/#organization" },
+      "sameAs": [
+        "https://github.com/SeraWorkspace/Sera-workspace",
+        "https://pypi.org/project/seraplot/",
+        "https://www.npmjs.com/package/seraplot",
+        "https://www.nuget.org/packages/SeraPlot",
+        "https://central.sonatype.com/artifact/io.github.feur25/seraplot"
+      ]
+    }
+  ]
+}
+</script>
+<style>
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:400;font-display:swap;src:local("Open Sans Regular"),local("OpenSans-Regular"),url("/fonts/open-sans-400.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:700;font-display:swap;src:local("Open Sans Bold"),local("OpenSans-Bold"),url("/fonts/open-sans-700.woff2") format("woff2")}
+:root{
+  --bg:#e1e1db;
+  --surface:#fdf7f5;
+  --surface-2:#f6edea;
+  --border:#d3bcb3;
+  --fg:#262625;
+  --muted:#5f5a55;
+  --brand:#08285c;
+  --blue:#2b5faf;
+  --gold:#caab6d;
+  --gold-ink:#8a6a2e;
+  --links:#21628a;
+  --bar:#3b2e2a;
+  --bar-fg:#e6e2dc;
+  --bar-active:#e69f67;
+  --code-bg:#f6edea;
+  --shadow:0 18px 40px -28px rgba(8,40,92,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#161923;
+    --surface:#1d2130;
+    --surface-2:#232838;
+    --border:#33394f;
+    --fg:#d4d5e2;
+    --muted:#9a9cb3;
+    --brand:#dbe4f7;
+    --blue:#6f9be0;
+    --gold:#caab6d;
+    --gold-ink:#d8bd85;
+    --links:#6fb3db;
+    --bar:#282d3f;
+    --bar-fg:#c8c9db;
+    --bar-active:#6fb3db;
+    --code-bg:#111420;
+    --shadow:0 18px 40px -28px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--links);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:6px;z-index:2}
+.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header.top{background:var(--bar);color:var(--bar-fg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--bar-fg);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:.01em}
+.brand img{width:36px;height:36px}
+nav.main ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav.main a{color:var(--bar-fg);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--bar-active);border-bottom-color:var(--bar-active)}
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.eyebrow{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+h1{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.12;color:var(--brand);letter-spacing:-.01em}
+.lead{margin:22px 0 0;font-size:19px;color:var(--fg);max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--blue)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{color:var(--blue);background:transparent}
+.btn.ghost:hover{background:var(--surface)}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0d1424}.btn.primary:hover{background:var(--brand);color:#0d1424}}
+.install{margin-top:28px;display:grid;gap:8px;max-width:30em}
+.install code{display:block;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:"Source Code Pro",ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14.5px;color:var(--fg);overflow-x:auto;white-space:nowrap}
+.install code span{color:var(--muted);user-select:none}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:18px}
+.shot figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+section{padding:44px 0}
+h2{margin:0 0 8px;font-size:28px;line-height:1.25;color:var(--brand)}
+.sub{margin:0 0 26px;color:var(--muted);max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:19px;color:var(--brand)}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin:0 0 12px;color:var(--fg)}
+.card .more{font-weight:700;font-size:15px}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lang{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.lang strong{display:block;color:var(--brand);font-size:17px}
+.lang code{display:block;margin:8px 0;font-family:"Source Code Pro",ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;background:var(--code-bg);border-radius:6px;padding:6px 9px;overflow-wrap:anywhere}
+.lang a{font-size:14.5px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--surface-2);border-radius:12px;padding:16px 18px}
+.facts b{display:block;font-size:26px;color:var(--brand);line-height:1.2}
+.facts span{color:var(--muted);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.links a{display:inline-block;padding:8px 14px;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);text-decoration:none;font-weight:700;font-size:15px;color:var(--brand)}
+.links a:hover{border-color:var(--gold)}
+footer{margin-top:28px;background:var(--bar);color:var(--bar-fg);padding:32px 0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:var(--bar-fg)}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
+@media (max-width:860px){
+  .hero{padding:40px 0 24px}
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://seraworkspace.github.io/" aria-label="SeraPlot home">
+      <img src="/assets/icon-192.png" alt="" width="36" height="36">SeraPlot
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/">Docs</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">Showcase</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html">Sera Desktop</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/vscode.html">VS Code</a></li>
+        <li><a href="https://github.com/SeraWorkspace/notebook-sera">Notebooks</a></li>
+        <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Official site of SeraPlot and Sera</p>
+        <h1>Fast charts for Python, JavaScript, C#, C++ and Java, built in Rust</h1>
+        <p class="lead">SeraPlot is one Rust engine behind every binding: 60+ chart families, 3D charts, maps and live Pulse charts, rendered to self-contained HTML that opens anywhere. It is free and MIT-licensed, and it ships with a desktop studio, a VS Code extension and ready-to-run notebooks.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://seraworkspace.github.io/Sera-workspace/">Read the docs</a>
+          <a class="btn ghost" href="https://github.com/SeraWorkspace/Sera-workspace">Star on GitHub</a>
+        </div>
+        <div class="install" aria-label="Install">
+          <code><span>$ </span>pip install seraplot</code>
+          <code><span>$ </span>npm install seraplot</code>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="/assets/hero.webp" width="720" height="600" alt="Three SeraPlot charts: a spline area chart, a bar chart of bindings by language and a donut chart of chart families" fetchpriority="high">
+        <figcaption>Rendered by SeraPlot from Python.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section aria-labelledby="facts">
+    <div class="wrap">
+      <h2 id="facts">One engine, every language</h2>
+      <p class="sub">The charts are computed and drawn in Rust, then handed to your language as a finished HTML/SVG document. No JavaScript bundle to ship, no server to run.</p>
+      <ul class="facts">
+        <li><b>60+</b><span>2D chart families, each with variants</span></li>
+        <li><b>24</b><span>3D chart types</span></li>
+        <li><b>193</b><span>map region sets for choropleths and globes</span></li>
+        <li><b>5</b><span>languages: Python, JavaScript, C#, C++, Java</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools">
+    <div class="wrap">
+      <h2 id="tools">The Sera toolbox</h2>
+      <p class="sub">Write charts in code, explore data in a studio, or start from a notebook.</p>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="https://seraworkspace.github.io/Sera-workspace/">Documentation</a></h3>
+          <p>Every chart family with live previews, parameters, chart methods, themes and a WebAssembly playground, in English and French.</p>
+          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html">Install SeraPlot</a>
+        </article>
+        <article class="card">
+          <h3><a href="https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html">Sera Desktop</a></h3>
+          <p>The SeraPlot data studio for Windows, macOS and Linux: open a file, clean it, chart it and share it, offline and with no account.</p>
+          <a class="more" href="https://github.com/SeraWorkspace/sera-desktop/releases">Download Sera Desktop</a>
+        </article>
+        <article class="card">
+          <h3><a href="https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode">VS Code extension</a></h3>
+          <p>Live preview for Python, JavaScript, TypeScript and C#, a chart studio, a theme studio, a gallery, snippets and a playground.</p>
+          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/tooling/vscode.html">Extension guide</a>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/SeraWorkspace/notebook-sera">Notebooks</a></h3>
+          <p>One Jupyter notebook per chart method, plus canvas compositions and saved configurations, ready to open in Colab.</p>
+          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html">Browse chart methods</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="install">
+    <div class="wrap">
+      <h2 id="install">Install for your language</h2>
+      <p class="sub">The same charts and the same options in every binding.</p>
+      <div class="langs">
+        <div class="lang"><strong>Python</strong><code>pip install seraplot</code><a href="https://pypi.org/project/seraplot/">seraplot on PyPI</a></div>
+        <div class="lang"><strong>JavaScript / WebAssembly</strong><code>npm install seraplot</code><a href="https://www.npmjs.com/package/seraplot">seraplot on npm</a></div>
+        <div class="lang"><strong>C# / .NET</strong><code>dotnet add package SeraPlot</code><a href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a></div>
+        <div class="lang"><strong>Java</strong><code>io.github.feur25:seraplot</code><a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">seraplot on Maven Central</a></div>
+        <div class="lang"><strong>C++</strong><code>#include "seraplot.g.h"</code><a href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">C++ binding guide</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="community">
+    <div class="wrap">
+      <h2 id="community">Community</h2>
+      <p class="sub">Questions, ideas and chart requests are welcome. SeraPlot is built in the open.</p>
+      <ul class="links">
+        <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub repository</a></li>
+        <li><a href="https://github.com/SeraWorkspace/Sera-workspace/discussions">Discussions</a></li>
+        <li><a href="https://github.com/SeraWorkspace/Sera-workspace/issues">Report an issue</a></li>
+        <li><a href="https://github.com/SeraWorkspace/Sera-workspace/releases">Releases</a></li>
+        <li><a href="https://github.com/SeraWorkspace">SeraWorkspace on GitHub</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/about/support.html">Support the project</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p style="margin:0">SeraPlot is MIT-licensed. © SeraWorkspace.</p>
+    <ul>
+      <li><a href="https://seraworkspace.github.io/Sera-workspace/">Docs</a></li>
+      <li><a href="https://pypi.org/project/seraplot/">PyPI</a></li>
+      <li><a href="https://www.npmjs.com/package/seraplot">npm</a></li>
+      <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub</a></li>
+      <li><a href="https://seraworkspace.github.io/sitemap.xml">Sitemap</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
