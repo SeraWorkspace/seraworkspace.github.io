@@ -398,8 +398,8 @@
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/hover.html",
     "alt": "Cursor sweeping a line chart while a crosshair follows it",
     "code": "chart.crosshair()",
-    "width": 720,
-    "height": 437,
+    "width": 640,
+    "height": 389,
     "images": {
       "light": "/assets/charts/loop-hover-light.webp",
       "light-still": "/assets/charts/loop-hover-light-still.webp",
@@ -418,8 +418,8 @@
     "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/sankey.html",
     "alt": "Hovering a sankey node lights up every flow connected to it",
     "code": "chart.hover_family()",
-    "width": 720,
-    "height": 437,
+    "width": 640,
+    "height": 389,
     "images": {
       "light": "/assets/charts/loop-linked-light.webp",
       "light-still": "/assets/charts/loop-linked-light-still.webp",
@@ -438,15 +438,15 @@
     "docs": "https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html",
     "alt": "Line chart scrolling as new readings arrive",
     "code": "chart.push(x, y)",
-    "width": 720,
-    "height": 437,
+    "width": 640,
+    "height": 389,
     "images": {
       "light": "/assets/charts/loop-live-light.webp",
       "light-still": "/assets/charts/loop-live-light-still.webp",
       "dark": "/assets/charts/loop-live-dark.webp",
       "dark-still": "/assets/charts/loop-live-dark-still.webp"
     },
-    "order": 2600,
+    "order": 2800,
     "extra": {}
   },
   "loop-zoom": {
@@ -458,15 +458,15 @@
     "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
     "alt": "Scatter plot of 1,200 points zooming in under the mouse wheel",
     "code": "chart.zoom()",
-    "width": 720,
-    "height": 437,
+    "width": 640,
+    "height": 389,
     "images": {
       "light": "/assets/charts/loop-zoom-light.webp",
       "light-still": "/assets/charts/loop-zoom-light-still.webp",
       "dark": "/assets/charts/loop-zoom-dark.webp",
       "dark-still": "/assets/charts/loop-zoom-dark-still.webp"
     },
-    "order": 2400,
+    "order": 2600,
     "extra": {}
   },
   "method-annotate-max": {
