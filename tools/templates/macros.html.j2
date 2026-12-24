@@ -1,0 +1,107 @@
+{% macro picture(entry, sizes="100vw", eager=false, still=false) %}
+<picture>
+  {% if still and entry.images["dark-still"] is defined %}
+  <source srcset="{{ entry.images['dark-still'] }}" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="{{ entry.images['light-still'] }}" media="(prefers-reduced-motion: reduce)">
+  {% endif %}
+  {% if entry.images.dark is defined %}
+  <source srcset="{{ entry.images.dark }}" media="(prefers-color-scheme: dark)">
+  {% endif %}
+  <img
+    src="{{ entry.images.light if entry.images.light is defined else entry.images.plate }}"
+    width="{{ entry.width }}"
+    height="{{ entry.height }}"
+    sizes="{{ sizes }}"
+    alt="{{ entry.alt }}"
+    {% if eager %}
+    fetchpriority="high"
+    {% else %}
+    loading="lazy"
+    {% endif %}
+    decoding="async">
+</picture>
+{% endmacro %}
+
+
+{% macro source(sources, key) %}
+{% set origin = sources[key] %}
+<a class="source" href="{{ origin.url }}" title="{{ origin.label }}">Source: {{ origin.label.split(": ") | last }}</a>
+{% endmacro %}
+
+
+{% macro heading(id, label, title, lead="") %}
+<header class="section-head">
+  <p class="label" id="{{ id }}-label">{{ label }}</p>
+  <h2 id="{{ id }}-title">{{ title }}</h2>
+  {% if lead %}
+  <p class="lead">{{ lead }}</p>
+  {% endif %}
+</header>
+{% endmacro %}
+
+
+{% macro structured_data(site, docs, repo, facts, description) %}
+{% set organization = {
+  "@type": "Organization",
+  "@id": site ~ "#organization",
+  "name": "SeraWorkspace",
+  "alternateName": "Sera",
+  "url": site,
+  "logo": {
+    "@type": "ImageObject",
+    "url": site ~ "assets/logo.png",
+    "width": 512,
+    "height": 512
+  },
+  "sameAs": [
+    "https://github.com/SeraWorkspace",
+    repo,
+    "https://pypi.org/project/seraplot/",
+    "https://www.npmjs.com/package/seraplot",
+    "https://www.nuget.org/packages/SeraPlot",
+    "https://central.sonatype.com/artifact/io.github.feur25/seraplot",
+    "https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode"
+  ]
+} %}
+{% set website = {
+  "@type": "WebSite",
+  "@id": site ~ "#website",
+  "name": "SeraPlot",
+  "alternateName": ["Sera Plot", "seraplot"],
+  "url": site,
+  "inLanguage": "en",
+  "publisher": {"@id": site ~ "#organization"}
+} %}
+{% set application = {
+  "@type": "SoftwareApplication",
+  "@id": site ~ "#seraplot",
+  "name": "SeraPlot",
+  "alternateName": ["Sera Plot", "seraplot"],
+  "url": site,
+  "description": description,
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Data visualization library",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": facts.release.version,
+  "datePublished": facts.release.date,
+  "dateModified": facts.release.date,
+  "downloadUrl": "https://pypi.org/project/seraplot/",
+  "installUrl": docs ~ "getting-started/installation.html",
+  "softwareHelp": {"@type": "CreativeWork", "url": docs},
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "programmingLanguage": ["Rust"] + facts.languages.list | map(attribute="name") | list,
+  "image": site ~ "assets/og.png",
+  "screenshot": site ~ "assets/og.png",
+  "publisher": {"@id": site ~ "#organization"},
+  "sameAs": [
+    repo,
+    "https://pypi.org/project/seraplot/",
+    "https://www.npmjs.com/package/seraplot",
+    "https://www.nuget.org/packages/SeraPlot",
+    "https://central.sonatype.com/artifact/io.github.feur25/seraplot"
+  ]
+} %}
+{{ {"@context": "https://schema.org", "@graph": [organization, website, application]} | json }}
+{% endmacro %}
