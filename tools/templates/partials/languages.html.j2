@@ -64,9 +64,9 @@ int main() {
           {% endfor %}
         </div>
 
-        <ul class="snippet-list">
+        <div class="snippet-list">
           {% for language in facts.languages.list if language.id in snippets %}
-          <li
+          <div
             class="snippet"
             id="code-{{ language.id }}"
             role="tabpanel"
@@ -76,9 +76,9 @@ int main() {
               <a href="{{ language.url }}">{{ language.package }} on {{ language.registry }}</a>
             </p>
 <pre class="code"><code>{{ snippets[language.id] }}</code></pre>
-          </li>
+          </div>
           {% endfor %}
-        </ul>
+        </div>
       </div>
 
       <figure class="window">
@@ -87,13 +87,15 @@ int main() {
           <span class="window-meta">one file, no CDN</span>
         </p>
 
-        <iframe
-          class="window-frame"
-          src="{{ demo.images.page }}"
-          title="{{ demo.alt }}"
-          loading="lazy"
-          width="900"
-          height="480"></iframe>
+        <div class="window-viewport">
+          <iframe
+            class="window-frame"
+            src="{{ demo.images.page }}"
+            title="{{ demo.alt }}"
+            loading="lazy"
+            width="900"
+            height="480"></iframe>
+        </div>
 
         <figcaption>
           The file every snippet writes. Hover a bar: the tooltip is part of the file.
