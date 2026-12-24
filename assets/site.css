@@ -283,6 +283,12 @@ p {
   overflow-wrap: anywhere;
 }
 
+.note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .note {
   display: flex;
   flex-wrap: wrap;
@@ -558,7 +564,10 @@ h1 {
 
 .install-registry {
   grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
   width: fit-content;
+  min-height: 24px;
   font-size: var(--step--1);
 }
 
@@ -716,6 +725,7 @@ h3 {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--space-3);
+  min-height: var(--tap);
   color: var(--heading);
   text-decoration: none;
 }
@@ -1570,7 +1580,8 @@ h3 {
   .note a,
   .plate-caption a,
   .window figcaption a,
-  .output-row a {
+  .output-row a,
+  .footer a {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
