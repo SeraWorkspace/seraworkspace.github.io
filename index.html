@@ -256,38 +256,38 @@ tabindex="-1">Java</button>
 tabindex="-1">C++</button>
         </div>
 
-        <ul class="install-list">
-          <li
+        <div class="install-list">
+          <div
             class="install-panel"
             id="install-python"
             role="tabpanel"
             aria-labelledby="tab-python">
             <span class="install-name">Python</span>
-            <code class="install-command">pip install seraplot</code>
+            <code class="install-command is-shell">pip install seraplot</code>
             <button class="copy" type="button" data-copy="pip install seraplot">Copy</button>
             <a class="install-registry" href="https://pypi.org/project/seraplot/">seraplot on PyPI</a>
-          </li>
-          <li
+          </div>
+          <div
             class="install-panel"
             id="install-javascript"
             role="tabpanel"
             aria-labelledby="tab-javascript">
             <span class="install-name">JavaScript</span>
-            <code class="install-command">npm install seraplot</code>
+            <code class="install-command is-shell">npm install seraplot</code>
             <button class="copy" type="button" data-copy="npm install seraplot">Copy</button>
             <a class="install-registry" href="https://www.npmjs.com/package/seraplot">seraplot on npm</a>
-          </li>
-          <li
+          </div>
+          <div
             class="install-panel"
             id="install-csharp"
             role="tabpanel"
             aria-labelledby="tab-csharp">
             <span class="install-name">C#</span>
-            <code class="install-command">dotnet add package SeraPlot</code>
+            <code class="install-command is-shell">dotnet add package SeraPlot</code>
             <button class="copy" type="button" data-copy="dotnet add package SeraPlot">Copy</button>
             <a class="install-registry" href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a>
-          </li>
-          <li
+          </div>
+          <div
             class="install-panel"
             id="install-java"
             role="tabpanel"
@@ -296,8 +296,8 @@ tabindex="-1">C++</button>
             <code class="install-command">io.github.feur25:seraplot</code>
             <button class="copy" type="button" data-copy="io.github.feur25:seraplot">Copy</button>
             <a class="install-registry" href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">io.github.feur25:seraplot on Maven Central</a>
-          </li>
-          <li
+          </div>
+          <div
             class="install-panel"
             id="install-cpp"
             role="tabpanel"
@@ -306,8 +306,8 @@ tabindex="-1">C++</button>
             <code class="install-command">#include &#34;chart.hpp&#34;</code>
             <button class="copy" type="button" data-copy="#include &#34;chart.hpp&#34;">Copy</button>
             <a class="install-registry" href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">seraplot.g.h on GitHub</a>
-          </li>
-        </ul>
+          </div>
+        </div>
       </div>
 
       <div class="hero-actions">
@@ -1272,8 +1272,8 @@ tabindex="-1">Java</button>
 tabindex="-1">C++</button>
         </div>
 
-        <ul class="snippet-list">
-          <li
+        <div class="snippet-list">
+          <div
             class="snippet"
             id="code-python"
             role="tabpanel"
@@ -1289,8 +1289,8 @@ sp.bar(
     labels=[&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
     values=[24, 38, 17, 42],
 ).save(&#34;chart.html&#34;)</code></pre>
-          </li>
-          <li
+          </div>
+          <div
             class="snippet"
             id="code-javascript"
             role="tabpanel"
@@ -1306,8 +1306,8 @@ sp.call(&#34;bar&#34;, JSON.stringify({
   labels: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
   values: [24, 38, 17, 42],
 })).save(&#34;chart.html&#34;);</code></pre>
-          </li>
-          <li
+          </div>
+          <div
             class="snippet"
             id="code-csharp"
             role="tabpanel"
@@ -1323,8 +1323,8 @@ Api.Call(&#34;Bar&#34;, &#34;&#34;&#34;
  &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
  &#34;values&#34;: [24, 38, 17, 42]}
 &#34;&#34;&#34;).Save(&#34;chart.html&#34;);</code></pre>
-          </li>
-          <li
+          </div>
+          <div
             class="snippet"
             id="code-java"
             role="tabpanel"
@@ -1341,8 +1341,8 @@ try (Chart chart = Api.call(&#34;bar&#34;, &#34;&#34;&#34;
      &#34;values&#34;: [24, 38, 17, 42]}&#34;&#34;&#34;)) {
     chart.save(&#34;chart.html&#34;);
 }</code></pre>
-          </li>
-          <li
+          </div>
+          <div
             class="snippet"
             id="code-cpp"
             role="tabpanel"
@@ -1360,8 +1360,8 @@ int main() {
         &#34;values&#34;: [24, 38, 17, 42]})&#34;));
     chart.save(&#34;chart.html&#34;);
 }</code></pre>
-          </li>
-        </ul>
+          </div>
+        </div>
       </div>
 
       <figure class="window">
@@ -1370,13 +1370,15 @@ int main() {
           <span class="window-meta">one file, no CDN</span>
         </p>
 
-        <iframe
-          class="window-frame"
-          src="/demos/revenue-by-quarter.html"
-          title="Live SeraPlot bar chart of revenue by quarter, with tooltips"
-          loading="lazy"
-          width="900"
-          height="480"></iframe>
+        <div class="window-viewport">
+          <iframe
+            class="window-frame"
+            src="/demos/revenue-by-quarter.html"
+            title="Live SeraPlot bar chart of revenue by quarter, with tooltips"
+            loading="lazy"
+            width="900"
+            height="480"></iframe>
+        </div>
 
         <figcaption>
           The file every snippet writes. Hover a bar: the tooltip is part of the file.
