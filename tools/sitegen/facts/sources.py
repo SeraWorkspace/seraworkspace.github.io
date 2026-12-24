@@ -419,18 +419,7 @@ class Companions(Source):
 
     notebooks: ClassVar[str] = "SeraWorkspace/notebook-sera"
 
-    def compare(self) -> tuple[str, str]:
-        page = f"{self.context.docs}compare/why-seraplot.html"
-
-        try:
-            self.web.text(page)
-            return page, "Why SeraPlot, compared with Plotly and Matplotlib"
-        except SourceError:
-            readme = self.context.blob("main", "tools/benchmarks/README.md")
-            return readme, "Benchmark suite against Plotly and Matplotlib"
-
     def collect(self, facts: Facts) -> Iterator[Fact]:
-        url, label = self.compare()
         listing = self.web.json(f"https://api.github.com/repos/{self.notebooks}/contents/methods")
         notebooks = [
             item["name"]
@@ -439,7 +428,6 @@ class Companions(Source):
         ]
         folder = f"https://github.com/{self.notebooks}/tree/main/methods"
 
-        yield self.fact("links.compare", url, label=label, url=url)
         yield self.fact(
             "notebooks.methods", len(notebooks), label="notebook-sera/methods", url=folder
         )
