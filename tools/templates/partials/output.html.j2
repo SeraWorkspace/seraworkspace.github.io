@@ -2,7 +2,7 @@
 {% set formats = facts.output.formats %}
 {% set exports = formats | reject("equalto", "html") | list %}
 <section class="section output" id="output" aria-labelledby="output-title">
-  <div class="wrap output-grid">
+  <div class="wrap">
     {{ ui.heading(
       "output",
       "Output",
