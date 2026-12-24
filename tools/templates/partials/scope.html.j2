@@ -1,0 +1,91 @@
+{% import "macros.html.j2" as ui %}
+{% set cells = [
+  {
+    "value": catalog.families,
+    "unit": "chart families",
+    "detail": catalog.kinds["2d"] ~ " in 2D, " ~ catalog.kinds["3d"] ~ " in 3D, " ~ catalog.kinds["map"] ~ " on maps",
+    "anchor": "catalog",
+    "source": "catalog.families",
+  },
+  {
+    "value": catalog.variants | num,
+    "unit": "variants",
+    "detail": (catalog.aliases | num) ~ " variant aliases, so the name you think of works",
+    "anchor": "variants",
+    "source": "catalog.variants",
+  },
+  {
+    "value": facts.methods.documented,
+    "unit": "chart methods",
+    "detail": (facts.methods.names | num) ~ " method names with their aliases, all chainable",
+    "anchor": "methods",
+    "source": "methods.documented",
+  },
+  {
+    "value": facts.themes.count,
+    "unit": "built-in themes",
+    "detail": "plus one global config for palette, fonts and grid",
+    "anchor": "themes",
+    "source": "themes.count",
+  },
+  {
+    "value": facts.languages.count,
+    "unit": "languages",
+    "detail": facts.languages.list | map(attribute="name") | list | listing,
+    "anchor": "languages",
+    "source": "languages.count",
+  },
+  {
+    "value": facts.output.formats | length,
+    "unit": "export formats",
+    "detail": facts.output.formats | map("upper") | list | listing,
+    "anchor": "output",
+    "source": "output.formats",
+  },
+  {
+    "value": facts.maps.region_sets,
+    "unit": "map region sets",
+    "detail": (facts.maps.regions | num) ~ " regions, from countries to provinces",
+    "anchor": "catalog",
+    "source": "maps.region_sets",
+  },
+  {
+    "value": facts.audit.claims,
+    "unit": "audit checks",
+    "detail": "run on every chart and variant, on " ~ (facts.audit.platforms | listing),
+    "anchor": "performance",
+    "source": "audit.claims",
+  },
+] %}
+<section class="section scope" aria-labelledby="scope-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "scope",
+      "At a glance",
+      "Everything SeraPlot covers",
+      "One engine holds the whole catalog, the methods that dress it, the themes, the exports and the checks that keep it honest. Each number below is read from the seraplot " ~ release.version ~ " release."
+    ) }}
+
+    <ul class="scope-grid">
+      {% for cell in cells %}
+      <li class="scope-cell">
+        <a class="scope-link" href="#{{ cell.anchor }}">
+          <span class="scope-value">{{ cell.value }}</span>
+          <span class="scope-unit">{{ cell.unit }}</span>
+        </a>
+        <p class="scope-detail">{{ cell.detail }}</p>
+        {{ ui.source(sources, cell.source) }}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="check">
+      <p class="check-title">Count them yourself</p>
+<pre class="code"><code>&gt;&gt;&gt; import seraplot as sp
+&gt;&gt;&gt; len(sp.chart_variants())
+{{ catalog.families }}
+&gt;&gt;&gt; sum(len(f["variants"]) for f in sp.chart_variants().values())
+{{ catalog.variants }}</code></pre>
+    </div>
+  </div>
+</section>
