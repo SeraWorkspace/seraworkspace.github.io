@@ -91,7 +91,6 @@
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "programmingLanguage": ["Rust"] + facts.languages.list | map(attribute="name") | list,
   "image": site ~ "assets/og.png",
   "screenshot": site ~ "assets/og.png",
   "publisher": {"@id": site ~ "#organization"},
@@ -103,5 +102,14 @@
     "https://central.sonatype.com/artifact/io.github.feur25/seraplot"
   ]
 } %}
-{{ {"@context": "https://schema.org", "@graph": [organization, website, application]} | json }}
+{% set source_code = {
+  "@type": "SoftwareSourceCode",
+  "@id": site ~ "#source",
+  "name": "SeraPlot source code",
+  "codeRepository": repo,
+  "programmingLanguage": ["Rust"] + facts.languages.list | map(attribute="name") | list,
+  "license": "https://opensource.org/licenses/MIT",
+  "targetProduct": {"@id": site ~ "#seraplot"}
+} %}
+{{ {"@context": "https://schema.org", "@graph": [organization, website, application, source_code]} | json }}
 {% endmacro %}
