@@ -2,14 +2,65 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://seraworkspace.github.io/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://seraworkspace.github.io/assets/hero.webp</image:loc>
+      <image:loc>https://seraworkspace.github.io/assets/og.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://seraworkspace.github.io/assets/og.png</image:loc>
+      <image:loc>https://seraworkspace.github.io/assets/charts/hero-map-plate.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/hero-globe-plate.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/hero-chord-plate.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/flow-map-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/scatter-3d-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/streamgraph-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/sankey-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/dendrogram-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/candlestick-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/hexbin-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/choropleth-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/pie-3d-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/ridgeline-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/radar-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/cartogram-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/venn-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/waterfall-light.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://seraworkspace.github.io/assets/charts/wordcloud-light.webp</image:loc>
     </image:image>
   </url>
 </urlset>
