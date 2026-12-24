@@ -9,6 +9,10 @@ on:
         description: Render the SeraPlot visuals even when the release did not change
         type: boolean
         default: false
+      indexnow:
+        description: Ping IndexNow even when the release did not change
+        type: boolean
+        default: false
   repository_dispatch:
     types:
       - seraplot-release
@@ -96,7 +100,7 @@ jobs:
         run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
 
       - name: Ping IndexNow
-        if: steps.commit.outputs.changed == 'true' && steps.before.outputs.version != steps.after.outputs.version
+        if: inputs.indexnow || (steps.commit.outputs.changed == 'true' && steps.before.outputs.version != steps.after.outputs.version)
         run: |
           curl --fail --silent --show-error \
             --request POST "https://api.indexnow.org/indexnow" \
