@@ -57,7 +57,7 @@
       <div class="plate-grid">
         {% for entry in plates %}
         <div class="plate-cell plate-cell-{{ loop.index }}">
-          {{ ui.picture(entry, sizes="(min-width: 1100px) 620px, 100vw", eager=loop.first) }}
+          {{ ui.picture(entry, sizes="(min-width: 1000px) 620px, 100vw", eager=loop.first) }}
           <code class="plate-code">{{ entry.code }}</code>
         </div>
         {% endfor %}
