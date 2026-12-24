@@ -1,0 +1,456 @@
+{
+  "audit.claims": {
+    "value": 28,
+    "source": {
+      "label": "Chart audit on Sera-workspace main",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/metric.rs"
+    }
+  },
+  "audit.platforms": {
+    "value": [
+      "Linux",
+      "Windows"
+    ],
+    "source": {
+      "label": "Chart audit on Sera-workspace main",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/.github/workflows/audit.yml"
+    }
+  },
+  "audit.tiers": {
+    "value": [
+      {
+        "name": "1k",
+        "points": 1000
+      },
+      {
+        "name": "100k",
+        "points": 100000
+      },
+      {
+        "name": "1m",
+        "points": 1000000
+      }
+    ],
+    "source": {
+      "label": "Chart audit on Sera-workspace main",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/runner.rs"
+    }
+  },
+  "bench.cold_trials": {
+    "value": 3516,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.file_kb": {
+    "value": 34.9,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.file_ms": {
+    "value": 0.19,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.import_ms": {
+    "value": 8,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.max_points": {
+    "value": 1000000,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.peak_mb": {
+    "value": 28,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.ref": {
+    "value": "v2.8.9.post5",
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "catalog.aliases": {
+    "value": 2218,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.families": {
+    "value": 107,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kind_variants.2d": {
+    "value": 353,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kind_variants.3d": {
+    "value": 356,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kind_variants.map": {
+    "value": 65,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kinds.2d": {
+    "value": 46,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kinds.3d": {
+    "value": 46,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kinds.map": {
+    "value": 15,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.list": {
+    "value": [
+      {
+        "name": "bar",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "grouped",
+          "stacked",
+          "relative",
+          "grouped_stacked",
+          "marimekko",
+          "pictogram",
+          "multicategory",
+          "circular",
+          "circular_grouped",
+          "population_pyramid",
+          "diverging",
+          "distribution",
+          "spiral",
+          "hedgehog",
+          "radial_flow"
+        ]
+      },
+      {
+        "name": "bar_3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "grouped",
+          "stacked",
+          "relative",
+          "grouped_stacked",
+          "marimekko",
+          "pictogram",
+          "multicategory",
+          "circular",
+          "circular_grouped",
+          "population_pyramid",
+          "diverging",
+          "distribution",
+          "spiral",
+          "hedgehog",
+          "radial_flow"
+        ]
+      },
+      {
+        "name": "flow_map",
+        "kind": "map",
+        "variants": [
+          "arc",
+          "straight",
+          "animated",
+          "ribbon",
+          "track",
+          "range_rings"
+        ]
+      },
+      {
+        "name": "line",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "multi",
+          "stepped",
+          "spline",
+          "filled",
+          "sparkline",
+          "dashed",
+          "connected_scatter",
+          "gapped",
+          "band",
+          "momentum",
+          "epoch",
+          "pace"
+        ]
+      },
+      {
+        "name": "sankey",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "gapped",
+          "ribbon",
+          "minimal",
+          "sorted",
+          "hourglass",
+          "matrix",
+          "beacon"
+        ]
+      },
+      {
+        "name": "stackplot",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "streamgraph",
+          "normalized",
+          "radial",
+          "ribbon"
+        ]
+      }
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.twins": {
+    "value": 44,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.variants": {
+    "value": 774,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "languages.count": {
+    "value": 5,
+    "source": {
+      "label": "PyPI, npm, NuGet and Maven Central",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace"
+    }
+  },
+  "languages.list": {
+    "value": [
+      {
+        "id": "python",
+        "name": "Python",
+        "registry": "PyPI",
+        "package": "seraplot",
+        "install": "pip install seraplot",
+        "url": "https://pypi.org/project/seraplot/",
+        "version": "2.8.9.post5"
+      },
+      {
+        "id": "javascript",
+        "name": "JavaScript",
+        "registry": "npm",
+        "package": "seraplot",
+        "install": "npm install seraplot",
+        "url": "https://www.npmjs.com/package/seraplot",
+        "version": "2.8.9"
+      },
+      {
+        "id": "csharp",
+        "name": "C#",
+        "registry": "NuGet",
+        "package": "SeraPlot",
+        "install": "dotnet add package SeraPlot",
+        "url": "https://www.nuget.org/packages/SeraPlot",
+        "version": "2.8.9"
+      },
+      {
+        "id": "java",
+        "name": "Java",
+        "registry": "Maven Central",
+        "package": "io.github.feur25:seraplot",
+        "install": "io.github.feur25:seraplot",
+        "url": "https://central.sonatype.com/artifact/io.github.feur25/seraplot",
+        "version": "2.8.9"
+      },
+      {
+        "id": "cpp",
+        "name": "C++",
+        "registry": "GitHub",
+        "package": "seraplot.g.h",
+        "install": "#include \"chart.hpp\"",
+        "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp",
+        "version": "2.8.9.post5"
+      }
+    ],
+    "source": {
+      "label": "PyPI, npm, NuGet and Maven Central",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace"
+    }
+  },
+  "links.compare": {
+    "value": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/tools/benchmarks/README.md",
+    "source": {
+      "label": "Benchmark suite against Plotly and Matplotlib",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/tools/benchmarks/README.md"
+    }
+  },
+  "maps.region_sets": {
+    "value": 193,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.map_regions()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "maps.regions": {
+    "value": 4215,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.map_regions()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "methods.documented": {
+    "value": 160,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.docs()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "methods.list": {
+    "value": [
+      "a11y",
+      "add_media",
+      "animate",
+      "annotate_gap",
+      "annotate_max",
+      "annotate_min",
+      "apply_color_bindings",
+      "axis_label_angle",
+      "bar_gap",
+      "bar_scale",
+      "border_radius",
+      "box_annotate",
+      "forecast_line"
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.docs()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "methods.names": {
+    "value": 486,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_methods()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "notebooks.methods": {
+    "value": 131,
+    "source": {
+      "label": "notebook-sera/methods",
+      "url": "https://github.com/SeraWorkspace/notebook-sera/tree/main/methods"
+    }
+  },
+  "output.formats": {
+    "value": [
+      "html",
+      "svg",
+      "png",
+      "pdf"
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: dir(sp.Chart)",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.date": {
+    "value": "2026-12-17",
+    "source": {
+      "label": "seraplot 2.8.9.post5 on PyPI",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.engine": {
+    "value": "2.8.9",
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.__version__",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.python": {
+    "value": ">=3.9",
+    "source": {
+      "label": "seraplot 2.8.9.post5 on PyPI",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.version": {
+    "value": "2.8.9.post5",
+    "source": {
+      "label": "seraplot 2.8.9.post5 on PyPI",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "themes.count": {
+    "value": 10,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_themes()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "themes.names": {
+    "value": [
+      "none",
+      "deluxe",
+      "prism",
+      "aurora",
+      "inferno",
+      "frost",
+      "glow",
+      "glass",
+      "neon",
+      "cosmic"
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_themes()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  }
+}
