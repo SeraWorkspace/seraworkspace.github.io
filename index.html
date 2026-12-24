@@ -1441,35 +1441,13 @@ int main() {
     <ul class="loops">
       <li class="loop">
         <picture>
-  <source srcset="/assets/charts/loop-zoom-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
-  <source srcset="/assets/charts/loop-zoom-light-still.webp" media="(prefers-reduced-motion: reduce)">
-  <source srcset="/assets/charts/loop-zoom-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/loop-zoom-light.webp"
-    width="720"
-    height="437"
-    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
-    alt="Scatter plot of 1,200 points zooming in under the mouse wheel"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-        <div class="loop-copy">
-          <h3>Zoom and pan</h3>
-          <p>Scroll to zoom, drag to pan, double-click to reset.</p>
-          <code>chart.zoom()</code>
-          <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
-        </div>
-      </li>
-      <li class="loop">
-        <picture>
   <source srcset="/assets/charts/loop-hover-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
   <source srcset="/assets/charts/loop-hover-light-still.webp" media="(prefers-reduced-motion: reduce)">
   <source srcset="/assets/charts/loop-hover-dark.webp" media="(prefers-color-scheme: dark)">
   <img
     src="/assets/charts/loop-hover-light.webp"
-    width="720"
-    height="437"
+    width="640"
+    height="389"
     sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
     alt="Cursor sweeping a line chart while a crosshair follows it"
     loading="lazy"
@@ -1485,24 +1463,24 @@ int main() {
       </li>
       <li class="loop">
         <picture>
-  <source srcset="/assets/charts/loop-live-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
-  <source srcset="/assets/charts/loop-live-light-still.webp" media="(prefers-reduced-motion: reduce)">
-  <source srcset="/assets/charts/loop-live-dark.webp" media="(prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-zoom-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-zoom-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-zoom-dark.webp" media="(prefers-color-scheme: dark)">
   <img
-    src="/assets/charts/loop-live-light.webp"
-    width="720"
-    height="437"
+    src="/assets/charts/loop-zoom-light.webp"
+    width="640"
+    height="389"
     sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
-    alt="Line chart scrolling as new readings arrive"
+    alt="Scatter plot of 1,200 points zooming in under the mouse wheel"
     loading="lazy"
     decoding="async">
 </picture>
 
         <div class="loop-copy">
-          <h3>Live data</h3>
-          <p>Sera Pulse pushes new points into a chart that is already on screen.</p>
-          <code>chart.push(x, y)</code>
-          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html">Sera Pulse in the docs</a>
+          <h3>Zoom and pan</h3>
+          <p>Scroll to zoom, drag to pan, double-click to reset.</p>
+          <code>chart.zoom()</code>
+          <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
         </div>
       </li>
       <li class="loop">
@@ -1512,8 +1490,8 @@ int main() {
   <source srcset="/assets/charts/loop-linked-dark.webp" media="(prefers-color-scheme: dark)">
   <img
     src="/assets/charts/loop-linked-light.webp"
-    width="720"
-    height="437"
+    width="640"
+    height="389"
     sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
     alt="Hovering a sankey node lights up every flow connected to it"
     loading="lazy"
@@ -1525,6 +1503,28 @@ int main() {
           <p>Hover a node and every flow attached to it lights up.</p>
           <code>chart.hover_family()</code>
           <a class="more" href="/demos/follow-a-flow.html">Try it live</a>
+        </div>
+      </li>
+      <li class="loop">
+        <picture>
+  <source srcset="/assets/charts/loop-live-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-live-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-live-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/loop-live-light.webp"
+    width="640"
+    height="389"
+    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
+    alt="Line chart scrolling as new readings arrive"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <div class="loop-copy">
+          <h3>Live data</h3>
+          <p>Sera Pulse pushes new points into a chart that is already on screen.</p>
+          <code>chart.push(x, y)</code>
+          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html">Sera Pulse in the docs</a>
         </div>
       </li>
     </ul>
@@ -1590,11 +1590,6 @@ int main() {
 
       </article>
     </div>
-
-    <p class="aside">
-      Looking for a Plotly alternative or a Matplotlib alternative?
-      <a href="https://github.com/SeraWorkspace/Sera-workspace/blob/main/tools/benchmarks/README.md">Benchmark suite against Plotly and Matplotlib</a>.
-    </p>
   </div>
 </section>
 <section class="section core" id="core" aria-labelledby="core-title">
