@@ -1,0 +1,400 @@
+{
+  "hero-map": {
+    "group": "hero",
+    "name": "hero-map",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for hero-map",
+    "code": "sp.flow_map(variant=\"arc\")",
+    "width": 1200,
+    "height": 627,
+    "images": {
+      "plate": "/assets/charts/hero-map-plate.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "hero-surface": {
+    "group": "hero",
+    "name": "hero-surface",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for hero-surface",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "plate": "/assets/charts/hero-surface-plate.webp"
+    },
+    "order": 2,
+    "extra": {}
+  },
+  "hero-stream": {
+    "group": "hero",
+    "name": "hero-stream",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for hero-stream",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "plate": "/assets/charts/hero-stream-plate.webp"
+    },
+    "order": 3,
+    "extra": {}
+  },
+  "flow-map": {
+    "group": "gallery",
+    "name": "flow-map",
+    "title": "Flow map",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for flow-map",
+    "code": "sp.chart()",
+    "width": 1280,
+    "height": 640,
+    "images": {
+      "light": "/assets/charts/flow-map-light.webp",
+      "dark": "/assets/charts/flow-map-dark.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "chord": {
+    "group": "gallery",
+    "name": "chord",
+    "title": "Chord diagram",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for chord",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/chord-light.webp",
+      "dark": "/assets/charts/chord-dark.webp"
+    },
+    "order": 2,
+    "extra": {}
+  },
+  "bar-basic": {
+    "group": "variants",
+    "name": "bar-basic",
+    "title": "basic",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for bar-basic",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/bar-basic-light.webp",
+      "dark": "/assets/charts/bar-basic-dark.webp"
+    },
+    "order": 1,
+    "extra": {
+      "variant": "basic",
+      "total": 17
+    }
+  },
+  "bar-horizontal": {
+    "group": "variants",
+    "name": "bar-horizontal",
+    "title": "horizontal",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for bar-horizontal",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/bar-horizontal-light.webp",
+      "dark": "/assets/charts/bar-horizontal-dark.webp"
+    },
+    "order": 2,
+    "extra": {
+      "variant": "horizontal",
+      "total": 17
+    }
+  },
+  "twin-2d": {
+    "group": "twins",
+    "name": "twin-2d",
+    "title": "sp.bar",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for twin-2d",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/twin-2d-light.webp",
+      "dark": "/assets/charts/twin-2d-dark.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "twin-3d": {
+    "group": "twins",
+    "name": "twin-3d",
+    "title": "sp.bar3d",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for twin-3d",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/twin-3d-light.webp",
+      "dark": "/assets/charts/twin-3d-dark.webp"
+    },
+    "order": 2,
+    "extra": {}
+  },
+  "method-before": {
+    "group": "methods",
+    "name": "method-before",
+    "title": "Before",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for method-before",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/method-before-light.webp",
+      "dark": "/assets/charts/method-before-dark.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "method-annotate-max": {
+    "group": "methods",
+    "name": "method-annotate-max",
+    "title": "annotate_max",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for method-annotate-max",
+    "code": "chart.annotate_max(label=\"best month\")",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/method-annotate-max-light.webp",
+      "dark": "/assets/charts/method-annotate-max-dark.webp"
+    },
+    "order": 2,
+    "extra": {
+      "method": "annotate_max",
+      "topic": "Annotations"
+    }
+  },
+  "theme-none": {
+    "group": "themes",
+    "name": "theme-none",
+    "title": "default",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for theme-none",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/theme-none-light.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "loop-hover": {
+    "group": "loops",
+    "name": "loop-hover",
+    "title": "Hover",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for loop-hover",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/loop-hover-light.webp",
+      "dark": "/assets/charts/loop-hover-dark.webp",
+      "light-still": "/assets/charts/loop-hover-light-still.webp",
+      "dark-still": "/assets/charts/loop-hover-dark-still.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "loop-live": {
+    "group": "loops",
+    "name": "loop-live",
+    "title": "Live data",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for loop-live",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/loop-live-light.webp",
+      "dark": "/assets/charts/loop-live-dark.webp",
+      "light-still": "/assets/charts/loop-live-light-still.webp",
+      "dark-still": "/assets/charts/loop-live-dark-still.webp"
+    },
+    "order": 2,
+    "extra": {}
+  },
+  "revenue-by-quarter": {
+    "group": "demos",
+    "name": "revenue-by-quarter",
+    "title": "chart.html",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for revenue-by-quarter",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "page": "/demos/revenue-by-quarter.html"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "explore-a-trace": {
+    "group": "demos",
+    "name": "explore-a-trace",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for explore-a-trace",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "page": "/demos/explore-a-trace.html"
+    },
+    "order": 2,
+    "extra": {}
+  },
+  "follow-a-flow": {
+    "group": "demos",
+    "name": "follow-a-flow",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for follow-a-flow",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "page": "/demos/follow-a-flow.html"
+    },
+    "order": 3,
+    "extra": {}
+  },
+  "pipeline": {
+    "group": "core",
+    "name": "pipeline",
+    "title": "Pipeline",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for pipeline",
+    "code": "sp.chart()",
+    "width": 1200,
+    "height": 560,
+    "images": {
+      "light": "/assets/charts/pipeline-light.webp",
+      "dark": "/assets/charts/pipeline-dark.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "desktop-chart": {
+    "group": "tooling",
+    "name": "desktop-chart",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for desktop-chart",
+    "code": "sp.chart()",
+    "width": 1280,
+    "height": 732,
+    "images": {
+      "light": "/assets/charts/desktop-chart-light.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "desktop-dashboard": {
+    "group": "tooling",
+    "name": "desktop-dashboard",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for desktop-dashboard",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/desktop-dashboard-light.webp"
+    },
+    "order": 2,
+    "extra": {}
+  },
+  "desktop-notebook": {
+    "group": "tooling",
+    "name": "desktop-notebook",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for desktop-notebook",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/desktop-notebook-light.webp"
+    },
+    "order": 3,
+    "extra": {}
+  },
+  "vscode-preview": {
+    "group": "tooling",
+    "name": "vscode-preview",
+    "title": "Title",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for vscode-preview",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/vscode-preview-light.webp"
+    },
+    "order": 4,
+    "extra": {}
+  }
+}
