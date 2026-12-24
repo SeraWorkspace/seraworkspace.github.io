@@ -325,13 +325,6 @@
       "url": "https://github.com/SeraWorkspace/Sera-workspace"
     }
   },
-  "links.compare": {
-    "value": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/tools/benchmarks/README.md",
-    "source": {
-      "label": "Benchmark suite against Plotly and Matplotlib",
-      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/tools/benchmarks/README.md"
-    }
-  },
   "maps.region_sets": {
     "value": 193,
     "source": {
