@@ -527,7 +527,6 @@ h1 {
 .install-list {
   margin: 0;
   padding: 0;
-  list-style: none;
 }
 
 .install-panel {
@@ -557,7 +556,7 @@ h1 {
   white-space: nowrap;
 }
 
-.install-command::before {
+.install-command.is-shell::before {
   content: "$ ";
   color: var(--ink-soft);
 }
@@ -665,6 +664,8 @@ h1 {
 .section {
   padding-block: var(--space-8);
   border-top: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
 }
 
 .section-head {
@@ -990,9 +991,6 @@ h3 {
 .snippet-list {
   display: grid;
   gap: var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .snippet {
