@@ -11,10 +11,10 @@
 
 <pre class="code"><code>import seraplot as sp
 
-sp.stackplot(
-    "Orders by channel",
-    x_labels=weeks,
-    series=series,
+sp.bar(
+    "Sales by region",
+    labels=regions,
+    values=sales,
     theme="{{ facts.themes.names[3] if facts.themes.names | length > 3 else facts.themes.names[0] }}",
 )</code></pre>
 
