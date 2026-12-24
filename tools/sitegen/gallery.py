@@ -84,6 +84,7 @@ class Violin(Scene):
     alt: ClassVar[str] = "Violin plot of three distributions with their box and median marks"
     code: ClassVar[str] = 'sp.violin(variant="box")'
     frame: ClassVar[Frame] = SQUARE
+    settle: ClassVar[int] = 1800
 
     def build(self, theme: Theme, frame: Frame) -> Any:
         chart = sp.violin(
