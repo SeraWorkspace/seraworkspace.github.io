@@ -22,7 +22,7 @@ class HoverLoop(Loop):
     family: ClassVar[str] = "line"
     title: ClassVar[str] = "Hover"
     docs: ClassVar[str] = "config/hover.html"
-    alt: ClassVar[str] = "Cursor sweeping a line chart while a crosshair and tooltip follow it"
+    alt: ClassVar[str] = "Cursor sweeping a line chart while a crosshair follows it"
     code: ClassVar[str] = "chart.crosshair()"
     frame: ClassVar[Frame] = STAGE
     points: ClassVar[int] = 120
@@ -55,7 +55,7 @@ class HoverLoop(Loop):
             height=frame.height,
         )
 
-        return house(chart, theme, colors=[theme.palette[0]]).crosshair()
+        return house(chart, theme, colors=[theme.palette[0]]).no_tooltip().crosshair()
 
 
 @register
