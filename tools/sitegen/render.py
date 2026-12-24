@@ -1,0 +1,140 @@
+import json
+import subprocess
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from markupsafe import Markup
+
+from .facts import Facts
+
+TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+
+REQUIRED_GROUPS = (
+    "hero",
+    "gallery",
+    "variants",
+    "twins",
+    "methods",
+    "themes",
+    "loops",
+    "demos",
+    "core",
+    "tooling",
+)
+
+
+class MissingVisual(LookupError):
+    pass
+
+
+@dataclass(frozen=True, slots=True)
+class Target:
+    template: str
+    output: str
+
+
+TARGETS = (
+    Target(template="index.html.j2", output="index.html"),
+    Target(template="sitemap-root.xml.j2", output="sitemap-root.xml"),
+    Target(template="sitemap.xml.j2", output="sitemap.xml"),
+)
+
+
+def number(value: int | float) -> str:
+    return f"{value:,}"
+
+
+def listing(items: list[str], *, last: str = "and") -> str:
+    words = [str(item) for item in items]
+
+    if len(words) < 2:
+        return "".join(words)
+
+    return f"{', '.join(words[:-1])} {last} {words[-1]}"
+
+
+def to_json(value: Any) -> Markup:
+    text = json.dumps(value, ensure_ascii=False, indent=2)
+
+    return Markup(text.replace("</", "<\\/"))
+
+
+def last_change(root: Path, *paths: str) -> str:
+    result = subprocess.run(
+        ["git", "log", "-1", "--format=%cs", "--", *paths],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+@dataclass(slots=True)
+class Site:
+    root: Path
+    facts: Facts
+    templates: Path = TEMPLATES
+    targets: tuple[Target, ...] = TARGETS
+    required: tuple[str, ...] = REQUIRED_GROUPS
+    manifest: Path | None = None
+    visuals: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+
+    def environment(self) -> Environment:
+        environment = Environment(
+            loader=FileSystemLoader(self.templates),
+            undefined=StrictUndefined,
+            autoescape=select_autoescape(("html", "xml", "j2")),
+            trim_blocks=True,
+            lstrip_blocks=True,
+            keep_trailing_newline=True,
+        )
+        environment.filters["num"] = number
+        environment.filters["listing"] = listing
+        environment.filters["json"] = to_json
+
+        return environment
+
+    def load_visuals(self) -> dict[str, list[dict[str, Any]]]:
+        path = self.manifest or self.root / "data" / "visuals.json"
+        records = json.loads(path.read_text(encoding="utf-8"))
+        groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+        for record in sorted(records.values(), key=lambda item: item.get("order", 0)):
+            groups[record["group"]].append(record)
+
+        missing = [group for group in self.required if not groups.get(group)]
+
+        if missing:
+            raise MissingVisual(f"no rendered visuals for {', '.join(missing)}")
+
+        return dict(groups)
+
+    def updated(self) -> str:
+        design = last_change(self.root, "tools/templates", "assets/site.css", "assets/site.js")
+
+        return max(self.facts.value("release.date"), design)
+
+    def context(self) -> dict[str, Any]:
+        return {
+            "facts": self.facts.tree(),
+            "sources": self.facts.sources(),
+            "visuals": self.visuals or self.load_visuals(),
+            "updated": self.updated(),
+        }
+
+    def render(self) -> list[Path]:
+        environment = self.environment()
+        context = self.context()
+        written: list[Path] = []
+
+        for target in self.targets:
+            html = environment.get_template(target.template).render(**context)
+            path = self.root / target.output
+            path.write_text(html, encoding="utf-8")
+            written.append(path)
+
+        return written
