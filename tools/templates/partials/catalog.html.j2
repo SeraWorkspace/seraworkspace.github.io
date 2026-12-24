@@ -1,0 +1,74 @@
+{% import "macros.html.j2" as ui %}
+{% set strip = visuals.variants %}
+{% set twins = visuals.twins %}
+<section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "catalog",
+      "Catalog",
+      catalog.families ~ " chart families, in 2D, in 3D and on maps",
+      catalog.kinds["2d"] ~ " 2D families, " ~ catalog.kinds["3d"] ~ " 3D families and " ~ catalog.kinds["map"] ~ " map families, with " ~ facts.maps.region_sets ~ " built-in region sets from world countries down to states and provinces. Every tile opens its page in the docs."
+    ) }}
+
+    <ul class="gallery">
+      {% for entry in visuals.gallery %}
+      <li class="tile{{ ' tile-wide' if entry.width > 1000 else '' }}">
+        <a class="tile-link" href="{{ entry.docs }}">
+          {{ ui.picture(entry, sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw") }}
+          <span class="tile-meta">
+            <span class="tile-title">{{ entry.title }}</span>
+            <span class="tile-kind">{{ entry.kind }}</span>
+          </span>
+          <code class="tile-code">{{ entry.code }}</code>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="note">
+      Sample data, rendered by seraplot {{ release.version }}.
+      <a href="{{ docs }}showcase.html">See every family in the showcase</a>.
+    </p>
+
+    <div class="subsection" id="variants">
+      <div class="subsection-copy">
+        <h3>One family, {{ strip[0].extra.total }} looks</h3>
+        <p>
+          A variant changes how a family draws the same data. The bar family alone has
+          {{ strip[0].extra.total }} of them, and the catalog counts {{ catalog.variants | num }} in all.
+          Pick one with <code>variant=</code>, or by any of its {{ catalog.aliases | num }} aliases.
+        </p>
+        <a class="more" href="{{ docs }}charts/2d/bar.html">All bar variants in the docs</a>
+      </div>
+
+      <ul class="strip">
+        {% for entry in strip %}
+        <li class="strip-item">
+          {{ ui.picture(entry, sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw") }}
+          <code>{{ entry.title }}</code>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="subsection subsection-twins" id="twins">
+      <div class="subsection-copy">
+        <h3>Most 2D families have a 3D twin</h3>
+        <p>
+          {{ catalog.twins }} of the {{ catalog.kinds["2d"] }} 2D families have a 3D twin that takes the same data.
+          Drag to orbit, scroll to zoom, double-click to reset the camera.
+        </p>
+        <a class="more" href="{{ docs }}charts/3d/index.html">Browse the 3D charts</a>
+      </div>
+
+      <div class="twins">
+        {% for entry in twins %}
+        <figure class="twin">
+          {{ ui.picture(entry, sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw") }}
+          <figcaption><code>{{ entry.code }}</code></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
