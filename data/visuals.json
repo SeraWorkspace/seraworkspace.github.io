@@ -48,7 +48,7 @@
     "images": {
       "page": "/demos/follow-a-flow.html"
     },
-    "order": 13,
+    "order": 600,
     "extra": {}
   },
   "revenue-by-quarter": {
@@ -266,24 +266,6 @@
     "order": 800,
     "extra": {}
   },
-  "streamgraph": {
-    "group": "gallery",
-    "name": "streamgraph",
-    "title": "Streamgraph",
-    "family": "stackplot",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/stackplot.html",
-    "alt": "Streamgraph of five order channels flowing over thirty weeks",
-    "code": "sp.stackplot(variant=\"streamgraph\")",
-    "width": 760,
-    "height": 624,
-    "images": {
-      "light": "/assets/charts/streamgraph-light.webp",
-      "dark": "/assets/charts/streamgraph-dark.webp"
-    },
-    "order": 900,
-    "extra": {}
-  },
   "venn": {
     "group": "gallery",
     "name": "venn",
@@ -300,6 +282,24 @@
       "dark": "/assets/charts/venn-dark.webp"
     },
     "order": 1900,
+    "extra": {}
+  },
+  "violin": {
+    "group": "gallery",
+    "name": "violin",
+    "title": "Violin",
+    "family": "violin",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/violin.html",
+    "alt": "Violin plot of three distributions with their box and median marks",
+    "code": "sp.violin(variant=\"box\")",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/violin-light.webp",
+      "dark": "/assets/charts/violin-dark.webp"
+    },
+    "order": 900,
     "extra": {}
   },
   "waterfall": {
@@ -396,7 +396,7 @@
     "family": "line",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/hover.html",
-    "alt": "Cursor sweeping a line chart while a crosshair and tooltip follow it",
+    "alt": "Cursor sweeping a line chart while a crosshair follows it",
     "code": "chart.crosshair()",
     "width": 720,
     "height": 437,
@@ -406,7 +406,7 @@
       "dark": "/assets/charts/loop-hover-dark.webp",
       "dark-still": "/assets/charts/loop-hover-dark-still.webp"
     },
-    "order": 2300,
+    "order": 2500,
     "extra": {}
   },
   "loop-linked": {
@@ -426,7 +426,7 @@
       "dark": "/assets/charts/loop-linked-dark.webp",
       "dark-still": "/assets/charts/loop-linked-dark-still.webp"
     },
-    "order": 2500,
+    "order": 2700,
     "extra": {}
   },
   "loop-live": {
@@ -637,14 +637,14 @@
     "family": "stackplot",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
-    "alt": "The same stacked area chart drawn with the aurora theme",
+    "alt": "The same bar chart drawn with the aurora theme",
     "code": "sp.config(theme=\"aurora\")",
     "width": 520,
     "height": 371,
     "images": {
       "light": "/assets/charts/theme-aurora-light.webp"
     },
-    "order": 29,
+    "order": 3203,
     "extra": {}
   },
   "theme-deluxe": {
@@ -654,14 +654,14 @@
     "family": "stackplot",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
-    "alt": "The same stacked area chart drawn with the deluxe theme",
+    "alt": "The same bar chart drawn with the deluxe theme",
     "code": "sp.config(theme=\"deluxe\")",
     "width": 520,
     "height": 371,
     "images": {
       "light": "/assets/charts/theme-deluxe-light.webp"
     },
-    "order": 27,
+    "order": 3201,
     "extra": {}
   },
   "theme-frost": {
@@ -671,14 +671,14 @@
     "family": "stackplot",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
-    "alt": "The same stacked area chart drawn with the frost theme",
+    "alt": "The same bar chart drawn with the frost theme",
     "code": "sp.config(theme=\"frost\")",
     "width": 520,
     "height": 371,
     "images": {
       "light": "/assets/charts/theme-frost-light.webp"
     },
-    "order": 31,
+    "order": 3205,
     "extra": {}
   },
   "theme-inferno": {
@@ -688,14 +688,14 @@
     "family": "stackplot",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
-    "alt": "The same stacked area chart drawn with the inferno theme",
+    "alt": "The same bar chart drawn with the inferno theme",
     "code": "sp.config(theme=\"inferno\")",
     "width": 520,
     "height": 371,
     "images": {
       "light": "/assets/charts/theme-inferno-light.webp"
     },
-    "order": 30,
+    "order": 3204,
     "extra": {}
   },
   "theme-none": {
@@ -705,14 +705,14 @@
     "family": "stackplot",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
-    "alt": "The same stacked area chart drawn with the default theme",
+    "alt": "The same bar chart drawn with the default theme",
     "code": "sp.config(theme=\"none\")",
     "width": 520,
     "height": 371,
     "images": {
       "light": "/assets/charts/theme-none-light.webp"
     },
-    "order": 26,
+    "order": 3200,
     "extra": {}
   },
   "theme-prism": {
@@ -722,14 +722,14 @@
     "family": "stackplot",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
-    "alt": "The same stacked area chart drawn with the prism theme",
+    "alt": "The same bar chart drawn with the prism theme",
     "code": "sp.config(theme=\"prism\")",
     "width": 520,
     "height": 371,
     "images": {
       "light": "/assets/charts/theme-prism-light.webp"
     },
-    "order": 28,
+    "order": 3202,
     "extra": {}
   },
   "desktop-chart": {
