@@ -1,0 +1,70 @@
+{% import "macros.html.j2" as ui %}
+{% set plates = visuals.hero %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">
+        <span class="hero-kicker">SeraPlot, the Rust charting library</span>
+        Every kind of chart, from one Rust engine.
+      </h1>
+
+      <p class="hero-lead">
+        {{ catalog.families }} chart families and {{ catalog.variants | num }} variants in 2D, in 3D and on maps,
+        called the same way from {{ facts.languages.list | map(attribute="name") | list | listing }}.
+        Each chart is one self-contained HTML file that opens anywhere, even offline.
+      </p>
+
+      <div class="install" data-tabs>
+        <p class="install-title" id="install-title">Install</p>
+
+        <div class="tab-list" role="tablist" aria-labelledby="install-title" hidden>
+          {% for language in facts.languages.list %}
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-{{ language.id }}"
+            aria-controls="install-{{ language.id }}"
+            aria-selected="{{ 'true' if loop.first else 'false' }}"
+            {% if not loop.first %}tabindex="-1"{% endif %}>{{ language.name }}</button>
+          {% endfor %}
+        </div>
+
+        <ul class="install-list">
+          {% for language in facts.languages.list %}
+          <li
+            class="install-panel"
+            id="install-{{ language.id }}"
+            role="tabpanel"
+            aria-labelledby="tab-{{ language.id }}">
+            <span class="install-name">{{ language.name }}</span>
+            <code class="install-command">{{ language.install }}</code>
+            <button class="copy" type="button" data-copy="{{ language.install }}">Copy</button>
+            <a class="install-registry" href="{{ language.url }}">{{ language.package }} on {{ language.registry }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ docs }}getting-started/installation.html">Get started</a>
+        <a class="button button-secondary" href="#catalog">Browse the catalog</a>
+      </div>
+    </div>
+
+    <figure class="plate">
+      <div class="plate-grid">
+        {% for entry in plates %}
+        <div class="plate-cell plate-cell-{{ loop.index }}">
+          {{ ui.picture(entry, sizes="(min-width: 1100px) 620px, 100vw", eager=loop.first) }}
+          <code class="plate-code">{{ entry.code }}</code>
+        </div>
+        {% endfor %}
+      </div>
+
+      <figcaption class="plate-caption">
+        Rendered by seraplot {{ release.version }} from Python. Sample data.
+      </figcaption>
+    </figure>
+  </div>
+</section>
