@@ -74,29 +74,26 @@ class Scatter3D(Spatial):
 
 
 @register
-class Streamgraph(Scene):
-    name: ClassVar[str] = "streamgraph"
+class Violin(Scene):
+    name: ClassVar[str] = "violin"
     group: ClassVar[str] = GALLERY
-    family: ClassVar[str] = "stackplot"
-    title: ClassVar[str] = "Streamgraph"
-    docs: ClassVar[str] = "charts/2d/stackplot.html"
-    alt: ClassVar[str] = "Streamgraph of five order channels flowing over thirty weeks"
-    code: ClassVar[str] = 'sp.stackplot(variant="streamgraph")'
-    frame: ClassVar[Frame] = Frame(width=560, height=418, output=760)
+    family: ClassVar[str] = "violin"
+    title: ClassVar[str] = "Violin"
+    kind: ClassVar[str] = "2D"
+    docs: ClassVar[str] = "charts/2d/violin.html"
+    alt: ClassVar[str] = "Violin plot of three distributions with their box and median marks"
+    code: ClassVar[str] = 'sp.violin(variant="box")'
+    frame: ClassVar[Frame] = SQUARE
 
     def build(self, theme: Theme, frame: Frame) -> Any:
-        weeks, series = samples.channel_streams()
-        chart = sp.stackplot(
-            "Orders by channel",
-            x_labels=list(weeks),
-            series=[list(row) for row in series],
-            series_names=["Web", "App", "Store", "Partner", "Phone"],
-            variant="streamgraph",
+        chart = sp.violin(
+            "Three samples",
+            **samples.demo(sp.params("violin"), "box", drop=SIZED),
             width=frame.width,
             height=frame.height,
         )
 
-        return house(chart, theme).legend("bottom")
+        return house(chart, theme)
 
 
 @register
