@@ -92,11 +92,7 @@ class FittedFrame {
   }
 
   mount() {
-    const holder = document.createElement("div");
-
-    holder.className = "window-viewport";
-    this.frame.before(holder);
-    holder.append(this.frame);
+    const holder = this.frame.parentElement;
 
     Object.assign(this.frame.style, {
       width: `${this.width}px`,
