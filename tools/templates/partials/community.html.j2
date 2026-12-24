@@ -1,0 +1,42 @@
+{% import "macros.html.j2" as ui %}
+{% set channels = [
+  (repo, "Source code", "SeraWorkspace/Sera-workspace on GitHub"),
+  (repo ~ "/discussions", "Questions and ideas", "GitHub Discussions"),
+  (repo ~ "/issues", "Bugs and chart requests", "GitHub Issues"),
+  (repo ~ "/releases", "Release notes", "GitHub Releases"),
+  (docs ~ "about/support.html", "Support the project", "Sponsoring and contact"),
+] %}
+<section class="section community" id="community" aria-labelledby="community-title">
+  <div class="wrap community-grid">
+    {{ ui.heading(
+      "community",
+      "Open source",
+      "MIT licensed, built in the open",
+      "SeraPlot is free for any use. Questions, chart requests and pull requests are welcome."
+    ) }}
+
+    <div class="community-lists">
+      <ul class="channels">
+        {% for url, label, place in channels %}
+        <li>
+          <a href="{{ url }}">
+            <span class="channel-label">{{ label }}</span>
+            <span class="channel-place">{{ place }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <ul class="packages">
+        {% for language in facts.languages.list %}
+        <li>
+          <a href="{{ language.url }}">
+            <span class="package-name">{{ language.package }}</span>
+            <span class="package-place">{{ language.name }}, {{ language.registry }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
