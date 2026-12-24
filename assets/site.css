@@ -1561,7 +1561,7 @@ h3 {
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   .hero-grid {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
     gap: var(--space-7);
