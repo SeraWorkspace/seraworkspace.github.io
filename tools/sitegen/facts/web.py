@@ -6,7 +6,9 @@ from typing import Any
 
 
 class SourceError(RuntimeError):
-    pass
+    def __init__(self, message: str, *, detail: str = "") -> None:
+        super().__init__(message)
+        self.detail = detail
 
 
 @dataclass(frozen=True, slots=True)
