@@ -38,7 +38,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/build_downloads.py collect
 
-      - name: Draw the charts and the page
+      - name: Draw the charts, the page and the badges
         env:
           GLIBC_TUNABLES: glibc.rtld.optional_static_tls=4194304
         run: python tools/build_downloads.py render --if-supported
@@ -50,7 +50,7 @@ jobs:
       - name: Commit what changed
         id: commit
         run: |
-          git add data/downloads.json assets/downloads downloads.html
+          git add data/downloads.json assets/downloads downloads.html badges
 
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
