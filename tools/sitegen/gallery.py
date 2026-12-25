@@ -4,47 +4,16 @@ import seraplot as sp
 
 from . import samples
 from .scene import Frame, Scene, Spatial, register
-from .style import house, keep_inside, land, recolor, surface_only
+from .style import house, keep_inside, surface_only
 from .theme import Theme
 
 GALLERY = "gallery"
-
-WIDE = Frame(width=960, height=480, output=1280)
 
 SQUARE = Frame(width=560, height=460, output=760)
 
 SPATIAL = Frame(width=560, height=482, output=760)
 
 SIZED = ("title", "width", "height")
-
-
-@register
-class FlowMap(Scene):
-    name: ClassVar[str] = "flow-map"
-    group: ClassVar[str] = GALLERY
-    family: ClassVar[str] = "flow_map"
-    title: ClassVar[str] = "Flow map"
-    kind: ClassVar[str] = "Map"
-    docs: ClassVar[str] = "charts/map/flow-map.html"
-    alt: ClassVar[str] = "Flow map of a world map with weighted arcs between twelve trade hubs"
-    code: ClassVar[str] = 'sp.flow_map(variant="arc")'
-    frame: ClassVar[Frame] = WIDE
-    settle: ClassVar[int] = 3200
-
-    def build(self, theme: Theme, frame: Frame) -> Any:
-        flows = samples.trade_routes()
-        chart = sp.flow_map(
-            "Shipping lanes",
-            labels=list(flows.labels),
-            edges_i=list(flows.sources),
-            edges_j=list(flows.targets),
-            edges_w=list(flows.weights),
-            variant="arc",
-            width=frame.width,
-            height=frame.height,
-        )
-
-        return house(chart, theme).inject_css(land(theme) + recolor(theme))
 
 
 @register
@@ -200,29 +169,6 @@ class Hexbin(Scene):
 
 
 @register
-class Choropleth(Scene):
-    name: ClassVar[str] = "choropleth"
-    group: ClassVar[str] = GALLERY
-    family: ClassVar[str] = "choropleth"
-    title: ClassVar[str] = "Choropleth"
-    kind: ClassVar[str] = "Map"
-    docs: ClassVar[str] = "charts/map/choropleth.html"
-    alt: ClassVar[str] = "Choropleth of the United States with states shaded in population bins"
-    code: ClassVar[str] = 'sp.choropleth(map="usa_states")'
-    frame: ClassVar[Frame] = SQUARE
-
-    def build(self, theme: Theme, frame: Frame) -> Any:
-        chart = sp.choropleth(
-            "Population by state",
-            **samples.demo(sp.params("choropleth"), "binned"),
-            width=frame.width,
-            height=frame.height,
-        )
-
-        return surface_only(chart, theme)
-
-
-@register
 class Pie3D(Spatial):
     name: ClassVar[str] = "pie-3d"
     group: ClassVar[str] = GALLERY
@@ -288,29 +234,6 @@ class Radar(Scene):
         )
 
         return house(chart, theme)
-
-
-@register
-class Cartogram(Scene):
-    name: ClassVar[str] = "cartogram"
-    group: ClassVar[str] = GALLERY
-    family: ClassVar[str] = "cartogram"
-    title: ClassVar[str] = "Dorling cartogram"
-    kind: ClassVar[str] = "Map"
-    docs: ClassVar[str] = "charts/map/cartogram.html"
-    alt: ClassVar[str] = "Dorling cartogram with one circle per country sized by its value"
-    code: ClassVar[str] = 'sp.cartogram(variant="dorling")'
-    frame: ClassVar[Frame] = SQUARE
-
-    def build(self, theme: Theme, frame: Frame) -> Any:
-        chart = sp.cartogram(
-            "Countries sized by value",
-            **samples.demo(sp.params("cartogram"), "dorling"),
-            width=frame.width,
-            height=frame.height,
-        )
-
-        return house(chart, theme).inject_css(land(theme))
 
 
 @register
