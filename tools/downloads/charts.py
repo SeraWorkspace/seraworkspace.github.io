@@ -59,6 +59,9 @@ class Painter(ABC):
     def paint(self, sp: ModuleType, figure: Figure) -> Any:
         chart = self.draw(sp, figure).show_grid()
 
+        if hasattr(chart, "nice_y_axis"):
+            chart = chart.nice_y_axis()
+
         if not self.unified:
             return chart
 
