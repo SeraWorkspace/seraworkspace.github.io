@@ -31,6 +31,12 @@ NOTES: dict[str, str] = {
     ),
 }
 
+SHORT: dict[str, str] = {
+    "PyPI, installs by people": "PyPI people",
+    "GitHub release assets": "GitHub",
+    "VS Code Marketplace": "VS Code",
+}
+
 FigureMaker = Callable[[History], "Figure | None"]
 
 FIGURES: dict[str, FigureMaker] = {}
@@ -310,7 +316,7 @@ def registries(history: History) -> Figure | None:
             "Maven Central publishes no download counts."
         ),
         kind="bars",
-        x=tuple(name for name, _, _ in totals),
+        x=tuple(SHORT.get(name, name) for name, _, _ in totals),
         lines=(
             Line(
                 key="total",
@@ -338,7 +344,7 @@ def cumulative(history: History) -> Figure | None:
     lines = (
         Line(
             key="pypi",
-            name="PyPI, every file",
+            name="PyPI, all files",
             values=running(lambda day: sum(c.get(day, 0) for c in clients_counts.values())),
             note="Mirrors, bots and people together.",
         ),
@@ -350,7 +356,7 @@ def cumulative(history: History) -> Figure | None:
         ),
         Line(
             key="people",
-            name="PyPI, installs by people",
+            name="PyPI, people",
             values=running(lambda day: clients_counts.get("people", {}).get(day, 0)),
             note=CLIENTS["people"].note,
         ),
