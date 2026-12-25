@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from downloads.charts import Capabilities, PAINTERS
+from downloads.charts import PAINTERS, Capabilities, MissingFeature, Renderer
 from downloads.clients import CLIENTS, SWEEP_VERSIONS, classify
 from downloads.figures import FIGURES, Line, build_all, calendar, fold
 from downloads.history import Daily, Fact, History, Snapshot
@@ -248,3 +248,19 @@ def test_the_estimate_splits_bots_unsure_and_people() -> None:
     assert estimate.served == 500
     assert estimate.unsynced == 80
     assert estimate.versionless == 75
+
+
+def test_an_older_seraplot_leaves_the_committed_charts_alone(tmp_path: Path) -> None:
+    kept = tmp_path / "pypi-overall.html"
+    kept.write_text("ledger chart", encoding="utf-8")
+    old = SimpleNamespace(
+        __version__="2.8.9",
+        themes=lambda: ["dark"],
+        Chart=type("Chart", (), {}),
+    )
+
+    with pytest.raises(MissingFeature, match="ledger"):
+        Renderer(folder=tmp_path, sp=old).render(build_all(history()))
+
+    assert kept.read_text(encoding="utf-8") == "ledger chart"
+    assert [path.name for path in tmp_path.iterdir()] == ["pypi-overall.html"]
