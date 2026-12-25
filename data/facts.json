@@ -1836,7 +1836,7 @@
     }
   },
   "notebooks.methods": {
-    "value": 129,
+    "value": 136,
     "source": {
       "label": "notebook-sera/methods",
       "url": "https://github.com/SeraWorkspace/notebook-sera/tree/main/methods"
