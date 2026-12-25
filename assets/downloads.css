@@ -1,0 +1,159 @@
+.downloads-intro {
+  border-top: 0;
+}
+
+.downloads-figures {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.downloads-note {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--step--2);
+  line-height: 1.45;
+}
+
+.downloads-updated {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-code);
+  font-size: var(--step--2);
+}
+
+
+.downloads-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.downloads-chart figcaption p {
+  margin: 0;
+}
+
+.downloads-chart figcaption a {
+  color: var(--link);
+}
+
+
+.downloads-table {
+  margin-top: var(--space-3);
+}
+
+.downloads-table summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.downloads-scroll {
+  max-height: 22rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.downloads-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--2);
+  font-variant-numeric: tabular-nums;
+}
+
+.downloads-scroll th,
+.downloads-scroll td {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.downloads-scroll th[scope="row"],
+.downloads-scroll thead th:first-child {
+  text-align: left;
+}
+
+.downloads-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-sunk);
+  color: var(--heading);
+  font-weight: 600;
+}
+
+
+.downloads-split {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.downloads-clients {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.downloads-client {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.downloads-client dt {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.downloads-client dd {
+  margin: 0;
+}
+
+.downloads-count {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.downloads-client .downloads-note {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+
+.downloads-estimate {
+  margin-bottom: var(--space-6);
+}
+
+.downloads-null {
+  max-width: 48rem;
+}
+
+.downloads-method ul {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--ink-soft);
+}
+
+.downloads-method li + li {
+  margin-top: var(--space-2);
+}
+
+.downloads-method a {
+  color: var(--link);
+}
+
+
+@media (min-width: 1000px) {
+  .downloads-split {
+    grid-template-columns: minmax(0, 2.2fr) minmax(16rem, 1fr);
+    align-items: start;
+  }
+
+  .downloads-method,
+  .downloads-estimate {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
