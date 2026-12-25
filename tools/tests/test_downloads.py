@@ -1,3 +1,4 @@
+import json
 import shutil
 from collections.abc import Iterator
 from pathlib import Path
@@ -6,6 +7,7 @@ from typing import Any
 
 import pytest
 
+from downloads.badges import BADGES, humanise, publish
 from downloads.charts import PAINTERS, Capabilities, MissingFeature, Renderer
 from downloads.clients import CLIENTS, SWEEP_VERSIONS, classify
 from downloads.figures import FIGURES, Line, build_all, calendar, fold
@@ -264,3 +266,53 @@ def test_an_older_seraplot_leaves_the_committed_charts_alone(tmp_path: Path) -> 
 
     assert kept.read_text(encoding="utf-8") == "ledger chart"
     assert [path.name for path in tmp_path.iterdir()] == ["pypi-overall.html"]
+
+
+@pytest.mark.parametrize(
+    ("count", "message"),
+    [
+        (0, "0"),
+        (999, "999"),
+        (1_000, "1k"),
+        (12_345, "12.3k"),
+        (999_949, "999.9k"),
+        (999_999, "1M"),
+        (2_500_000, "2.5M"),
+        (3_000_000_000_000, "3000B"),
+    ],
+)
+def test_badge_counts_are_humanised(count: int, message: str) -> None:
+    assert humanise(count) == message
+
+
+def test_each_badge_is_written_as_a_shields_endpoint(tmp_path: Path) -> None:
+    paths = publish(history(), tmp_path / "badges")
+
+    assert [path.name for path in paths] == [f"{name}.json" for name in BADGES]
+
+    for path in paths:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+
+        assert set(payload) == {"schemaVersion", "label", "message", "color"}
+        assert payload["schemaVersion"] == 1
+
+
+def test_the_downloads_badge_adds_every_registry() -> None:
+    every = sum(10 * (i + 1) * 5 for i in range(len(CLIENTS)))
+    npm, github, nuget, marketplace = 15, 30, 40, 12
+
+    payload = BADGES["downloads"](history=history()).payload()
+
+    assert BADGES["downloads"](history=history()).count() == (
+        every + npm + github + nuget + marketplace
+    )
+    assert payload["label"] == "downloads"
+    assert payload["message"] == "1.5k"
+
+
+def test_the_installs_badge_counts_only_people() -> None:
+    store = history()
+    badge = BADGES["installs"](history=store)
+
+    assert badge.count() == Estimate.of(store).people
+    assert badge.payload()["message"] == "350"
