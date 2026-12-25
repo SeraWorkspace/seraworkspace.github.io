@@ -57,6 +57,7 @@ jobs:
       - name: Collect the facts of the latest release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GLIBC_TUNABLES: glibc.rtld.optional_static_tls=4194304
         run: python tools/build_site.py collect --strict
 
       - name: Read the latest version
@@ -67,6 +68,8 @@ jobs:
 
       - name: Render the SeraPlot visuals
         if: steps.before.outputs.version != steps.after.outputs.version || inputs.visuals
+        env:
+          GLIBC_TUNABLES: glibc.rtld.optional_static_tls=4194304
         run: |
           python -m pip install "seraplot==${{ steps.after.outputs.version }}"
           python -m playwright install --with-deps chromium

@@ -133,7 +133,7 @@ class Dendrogram(Scene):
     kind: ClassVar[str] = "2D"
     docs: ClassVar[str] = "charts/2d/dendrogram.html"
     alt: ClassVar[str] = "Radial dendrogram of clustered nodes inside soft group halos"
-    code: ClassVar[str] = 'sp.dendrogram()'
+    code: ClassVar[str] = "sp.dendrogram()"
     frame: ClassVar[Frame] = SQUARE
 
     def build(self, theme: Theme, frame: Frame) -> Any:
@@ -322,7 +322,7 @@ class Venn(Scene):
     kind: ClassVar[str] = "2D"
     docs: ClassVar[str] = "charts/2d/venn.html"
     alt: ClassVar[str] = "Venn diagram of three overlapping sets"
-    code: ClassVar[str] = 'sp.venn()'
+    code: ClassVar[str] = "sp.venn()"
     frame: ClassVar[Frame] = SQUARE
 
     def build(self, theme: Theme, frame: Frame) -> Any:
@@ -345,8 +345,10 @@ class Waterfall(Scene):
     title: ClassVar[str] = "Waterfall"
     kind: ClassVar[str] = "2D"
     docs: ClassVar[str] = "charts/2d/waterfall.html"
-    alt: ClassVar[str] = "Waterfall chart walking from a start value through four changes to an end value"
-    code: ClassVar[str] = 'sp.waterfall()'
+    alt: ClassVar[str] = (
+        "Waterfall chart walking from a start value through four changes to an end value"
+    )
+    code: ClassVar[str] = "sp.waterfall()"
     frame: ClassVar[Frame] = SQUARE
 
     def build(self, theme: Theme, frame: Frame) -> Any:
