@@ -6,6 +6,12 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
 
+@media (min-width: 1000px) {
+  .downloads-figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .downloads-note {
   margin-top: var(--space-2);
   color: var(--ink-soft);
@@ -91,7 +97,8 @@
 
 .downloads-clients {
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4) var(--space-6);
   margin: 0;
 }
 
@@ -147,11 +154,6 @@
 
 
 @media (min-width: 1000px) {
-  .downloads-split {
-    grid-template-columns: minmax(0, 2.2fr) minmax(16rem, 1fr);
-    align-items: start;
-  }
-
   .downloads-method,
   .downloads-estimate {
     grid-template-columns: repeat(2, minmax(0, 1fr));
