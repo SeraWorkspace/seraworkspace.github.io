@@ -26,7 +26,7 @@ CLIENTS: dict[str, Client] = {
         ),
         Client(
             key="browser",
-            label="Browsers and crawlers",
+            label="Browsers, crawlers",
             note="A browser user agent: mostly crawlers and link checkers, a few manual downloads.",
         ),
         Client(
