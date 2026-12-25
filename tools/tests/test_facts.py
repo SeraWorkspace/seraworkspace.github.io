@@ -1,3 +1,4 @@
+import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 from typing import ClassVar
@@ -5,7 +6,7 @@ from typing import ClassVar
 import pytest
 
 from sitegen.facts import Collector, Context, Fact, Facts, MissingFact, Origin
-from sitegen.facts.sources import SOURCES, Benchmarks, Catalog, Methods, Source
+from sitegen.facts.sources import SOURCES, Benchmarks, Catalog, Methods, PackageProbe, Source
 from sitegen.facts.web import SourceError, Web
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -141,7 +142,7 @@ def test_collector_keeps_going_when_a_source_fails() -> None:
         SOURCES.pop("steady")
 
     assert facts.value("release.version") == "2.8.9"
-    assert collector.failures == ["broken: offline"]
+    assert [str(failure) for failure in collector.failures] == ["broken: offline"]
 
 
 def test_fixture_is_complete() -> None:
@@ -149,3 +150,25 @@ def test_fixture_is_complete() -> None:
 
     for key in ("release.version", "catalog.families", "methods.documented", "maps.region_sets"):
         assert key in facts
+
+
+def test_probe_failure_leads_with_the_import_error() -> None:
+    stderr = "\n".join(
+        (
+            "Traceback (most recent call last):",
+            '  File "probe.py", line 5, in <module>',
+            "    import seraplot as sp",
+            "ImportError: seraplot.so: cannot allocate memory in static TLS block",
+            "",
+        )
+    )
+    result = subprocess.CompletedProcess(args=["python"], returncode=1, stdout="", stderr=stderr)
+    error = PackageProbe(context=Context(), web=Web()).failed(
+        result, "seraplot==2.8.9 could not be imported"
+    )
+
+    assert str(error) == (
+        "seraplot==2.8.9 could not be imported: "
+        "ImportError: seraplot.so: cannot allocate memory in static TLS block"
+    )
+    assert "Traceback" in error.detail
