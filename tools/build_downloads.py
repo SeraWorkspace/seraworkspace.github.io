@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+from downloads.badges import publish
 from downloads.charts import MissingFeature, Renderer
 from downloads.figures import build_all
 from downloads.history import History
@@ -17,6 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "downloads.json"
 
 CHARTS = ROOT / "assets" / "downloads"
+
+BADGES = ROOT / "badges"
 
 
 @dataclass(slots=True)
@@ -82,8 +85,9 @@ def render(args: argparse.Namespace) -> int:
         written = []
 
     page = Page(root=ROOT, history=history, figures=figures).render()
+    badges = publish(history, BADGES)
 
-    for path in [*written, page]:
+    for path in [*written, page, *badges]:
         print(f"rendered {path.relative_to(ROOT).as_posix()}")
 
     return 0
@@ -97,7 +101,7 @@ COMMANDS = {
 
 def options(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Collect SeraPlot download counts and draw the downloads page.",
+        description="Collect SeraPlot download counts, draw the page and write the badges.",
     )
     parser.add_argument("command", choices=[*COMMANDS, "all"])
     parser.add_argument("--strict", action="store_true", help="fail when a source fails")
