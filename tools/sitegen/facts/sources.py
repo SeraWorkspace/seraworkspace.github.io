@@ -99,31 +99,37 @@ class PackageProbe(Source):
 
         return home / folder / "python"
 
+    def run(self, *command: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            list(command),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+
+    def failed(self, result: subprocess.CompletedProcess, what: str) -> SourceError:
+        lines = [line for line in result.stderr.strip().splitlines() if line.strip()]
+        headline = lines[-1].strip() if lines else f"exit code {result.returncode}"
+
+        return SourceError(f"{what}: {headline}", detail=result.stderr.strip())
+
     def report(self, number: str) -> dict[str, Any]:
         with tempfile.TemporaryDirectory(prefix="seraplot-facts-") as folder:
             home = Path(folder)
             venv.EnvBuilder(with_pip=True).create(home)
             python = str(self.interpreter(home))
+            package = f"{self.context.package}=={number}"
 
-            install = subprocess.run(
-                [python, "-m", "pip", "install", "--quiet", f"{self.context.package}=={number}"],
-                capture_output=True,
-                text=True,
-            )
+            install = self.run(python, "-m", "pip", "install", "--quiet", package)
 
             if install.returncode:
-                raise SourceError(install.stderr.strip()[-600:])
+                raise self.failed(install, f"{package} could not be installed")
 
             probe = Path(__file__).with_name("probe.py")
-            result = subprocess.run(
-                [python, "-I", str(probe)],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-            )
+            result = self.run(python, "-I", str(probe))
 
             if result.returncode:
-                raise SourceError(result.stderr.strip()[-600:])
+                raise self.failed(result, f"{package} could not be imported")
 
             return json.loads(result.stdout)
 
