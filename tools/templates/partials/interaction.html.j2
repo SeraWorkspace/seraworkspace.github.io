@@ -1,0 +1,40 @@
+{% import "macros.html.j2" as ui %}
+{% set live = {
+  "loop-hover": visuals.demos | selectattr("name", "equalto", "explore-a-trace") | first,
+  "loop-zoom": visuals.demos | selectattr("name", "equalto", "explore-a-trace") | first,
+  "loop-linked": visuals.demos | selectattr("name", "equalto", "follow-a-flow") | first,
+} %}
+{% set notes = {
+  "loop-hover": "A crosshair follows the cursor, and every mark carries its own tooltip.",
+  "loop-zoom": "Scroll to zoom, drag to pan, double-click to reset.",
+  "loop-linked": "Hover a node and every flow attached to it lights up.",
+  "loop-live": "Sera Pulse pushes new points into a chart that is already on screen.",
+} %}
+<section class="section interaction" id="interaction" aria-labelledby="interaction-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "interaction",
+      "Interactivity",
+      "Hover, zoom and follow the data",
+      "Interaction ships inside the chart file as a few kilobytes of script, so it works wherever the file is opened."
+    ) }}
+
+    <ul class="loops">
+      {% for entry in visuals.loops %}
+      <li class="loop">
+        {{ ui.picture(entry, sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw", still=true) }}
+        <div class="loop-copy">
+          <h3>{{ entry.title }}</h3>
+          <p>{{ notes[entry.name] if entry.name in notes else entry.alt }}</p>
+          <code>{{ entry.code }}</code>
+          {% if entry.name in live %}
+          <a class="more" href="{{ live[entry.name].images.page }}">Try it live</a>
+          {% else %}
+          <a class="more" href="{{ entry.docs }}">Sera Pulse in the docs</a>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

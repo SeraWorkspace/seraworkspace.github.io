@@ -1,0 +1,37 @@
+{% import "macros.html.j2" as ui %}
+{% set panels = visuals.methods %}
+{% set before = panels | selectattr("name", "equalto", "method-before") | first %}
+{% set afters = panels | rejectattr("name", "equalto", "method-before") | list %}
+<section class="section methods" id="methods" aria-labelledby="methods-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "methods",
+      "Chart methods",
+      facts.methods.documented ~ " methods to annotate, measure and explain",
+      "Annotations, statistics, forecasting, labels, layout and interaction, one call at a time. Every method returns a new chart, so the calls chain, and the same names work in every language."
+    ) }}
+
+    <div class="compare">
+      <figure class="compare-before">
+        <p class="compare-label">Before</p>
+        {{ ui.picture(before, sizes="(min-width: 1100px) 420px, 100vw") }}
+        <figcaption><code>{{ before.code }}</code></figcaption>
+      </figure>
+
+      <ul class="compare-after">
+        {% for entry in afters %}
+        <li class="compare-item">
+          <p class="compare-label">{{ entry.extra.topic }}</p>
+          {{ ui.picture(entry, sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 100vw") }}
+          <code>{{ entry.code }}</code>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <p class="note">
+      {{ ui.source(sources, "methods.documented") }}
+      <a class="more" href="{{ docs }}getting-started/chart-methods.html">Explore all {{ facts.methods.documented }} chart methods</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+{% set columns = [
+  ("Library", [
+    (docs, "Documentation"),
+    (docs ~ "getting-started/installation.html", "Installation"),
+    (docs ~ "showcase.html", "Chart showcase"),
+    (docs ~ "getting-started/chart-methods.html", "Chart methods"),
+  ]),
+  ("Packages", [
+    ("https://pypi.org/project/seraplot/", "PyPI"),
+    ("https://www.npmjs.com/package/seraplot", "npm"),
+    ("https://www.nuget.org/packages/SeraPlot", "NuGet"),
+    ("https://central.sonatype.com/artifact/io.github.feur25/seraplot", "Maven Central"),
+  ]),
+  ("Tools", [
+    (docs ~ "tooling/desktop.html", "Sera Desktop"),
+    (docs ~ "tooling/vscode.html", "VS Code extension"),
+    ("https://github.com/SeraWorkspace/notebook-sera", "Notebooks"),
+  ]),
+  ("Project", [
+    (repo, "GitHub"),
+    (repo ~ "/discussions", "Discussions"),
+    ("https://github.com/SeraWorkspace", "SeraWorkspace"),
+    (site ~ "sitemap.xml", "Sitemap"),
+  ]),
+] %}
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="brand">
+        <img src="/assets/icon-192.png" alt="" width="28" height="28">
+        <span>SeraPlot</span>
+      </p>
+      <p>Interactive charts in Rust for Python, JavaScript, C#, Java and C++. MIT licensed.</p>
+      <p class="footer-build">
+        Built from seraplot {{ release.version }}, released {{ release.date }}.
+      </p>
+    </div>
+
+    {% for heading, links in columns %}
+    <nav class="footer-column" aria-label="{{ heading }}">
+      <p class="footer-heading">{{ heading }}</p>
+      <ul>
+        {% for url, label in links %}
+        <li><a href="{{ url }}">{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endfor %}
+  </div>
+</footer>

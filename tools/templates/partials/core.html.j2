@@ -1,0 +1,17 @@
+{% import "macros.html.j2" as ui %}
+{% set pipeline = visuals.core[0] %}
+<section class="section core" id="core" aria-labelledby="core-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "core",
+      "Rust core",
+      "No runtime between your data and the chart",
+      "Every binding calls the same compiled engine. It lays the chart out and draws it, then hands back finished markup with a small inline script for the interaction. There is no plotting runtime to ship, no server to run and no CDN to reach."
+    ) }}
+
+    <figure class="diagram">
+      {{ ui.picture(pipeline, sizes="(min-width: 1100px) 1100px, 100vw") }}
+      <figcaption>This diagram is a SeraPlot sankey chart, drawn from the languages and export formats of the {{ release.version }} release.</figcaption>
+    </figure>
+  </div>
+</section>

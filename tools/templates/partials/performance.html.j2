@@ -1,0 +1,53 @@
+{% import "macros.html.j2" as ui %}
+{% set bench = facts.bench %}
+{% set audit = facts.audit %}
+{% set figures = [
+  {"value": bench.file_ms, "unit": "ms", "label": "to build a bar chart and write it to disk", "source": "bench.file_ms"},
+  {"value": bench.file_kb, "unit": "KB", "label": "for that self-contained file", "source": "bench.file_kb"},
+  {"value": bench.import_ms, "unit": "ms", "label": "to import the library", "source": "bench.import_ms"},
+  {"value": bench.peak_mb, "unit": "MB", "label": "median peak memory of a cold run", "source": "bench.peak_mb"},
+] %}
+<section class="section performance" id="performance" aria-labelledby="performance-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "performance",
+      "Performance",
+      "Fast on big data, checked on every change",
+      "The numbers come from the benchmark suite run at " ~ bench.ref ~ ": " ~ (bench.cold_trials | num) ~ " cold runs in Docker containers limited to one, two and three CPUs, up to " ~ (bench.max_points | num) ~ " points."
+    ) }}
+
+    <ul class="figures">
+      {% for figure in figures %}
+      <li class="figure">
+        <span class="figure-value">{{ figure.value }}<span class="figure-unit"> {{ figure.unit }}</span></span>
+        <span class="figure-label">{{ figure.label }}</span>
+        {{ ui.source(sources, figure.source) }}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="pillars">
+      <article class="pillar">
+        <h3>Large data</h3>
+        <p>
+          Above a threshold set per family, a native canvas renderer takes over from SVG.
+          <code>max_points</code> caps what reaches the page, and <code>chart.downsample()</code>
+          keeps the shape of a long series with a fraction of its points, using LTTB.
+        </p>
+        <a class="more" href="{{ docs }}config/downsample.html">Downsampling in the docs</a>
+      </article>
+
+      <article class="pillar">
+        <h3>A chart audit with every pull request</h3>
+        <p>
+          {{ audit.claims }} measured claims hold every family and every variant to a budget:
+          build time, file size, memory, allocations, valid markup, visible marks.
+          They run at {{ audit.tiers | map(attribute="name") | list | listing }} points on
+          {{ audit.platforms | listing }}. The audit is compiled into the test build only,
+          so the package you install carries none of it.
+        </p>
+        {{ ui.source(sources, "audit.claims") }}
+      </article>
+    </div>
+  </div>
+</section>

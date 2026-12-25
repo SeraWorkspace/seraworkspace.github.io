@@ -1,0 +1,33 @@
+{% import "macros.html.j2" as ui %}
+<section class="section themes" id="themes" aria-labelledby="themes-title">
+  <div class="wrap themes-grid">
+    <div class="themes-copy">
+      {{ ui.heading(
+        "themes",
+        "Themes and config",
+        facts.themes.count ~ " themes, one global config",
+        "Switch the whole look of a chart with one keyword, or set palette, fonts and grid once for every chart that follows."
+      ) }}
+
+<pre class="code"><code>import seraplot as sp
+
+sp.bar(
+    "Sales by region",
+    labels=regions,
+    values=sales,
+    theme="{{ facts.themes.names[3] if facts.themes.names | length > 3 else facts.themes.names[0] }}",
+)</code></pre>
+
+      <a class="more" href="{{ docs }}config/themes.html">Themes and global config in the docs</a>
+    </div>
+
+    <ul class="swatches">
+      {% for entry in visuals.themes %}
+      <li class="swatch">
+        {{ ui.picture(entry, sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw") }}
+        <code>theme="{{ entry.title if entry.title != "default" else "none" }}"</code>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

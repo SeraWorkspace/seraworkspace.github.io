@@ -1,0 +1,1917 @@
+{
+  "audit.claims": {
+    "value": 28,
+    "source": {
+      "label": "Chart audit on Sera-workspace main",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/metric.rs"
+    }
+  },
+  "audit.platforms": {
+    "value": [
+      "Linux",
+      "Windows"
+    ],
+    "source": {
+      "label": "Chart audit on Sera-workspace main",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/.github/workflows/audit.yml"
+    }
+  },
+  "audit.tiers": {
+    "value": [
+      {
+        "name": "1k",
+        "points": 1000
+      },
+      {
+        "name": "100k",
+        "points": 100000
+      },
+      {
+        "name": "1m",
+        "points": 1000000
+      }
+    ],
+    "source": {
+      "label": "Chart audit on Sera-workspace main",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/runner.rs"
+    }
+  },
+  "bench.cold_trials": {
+    "value": 3516,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.file_kb": {
+    "value": 34.9,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.file_ms": {
+    "value": 0.19,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.import_ms": {
+    "value": 8,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.max_points": {
+    "value": 1000000,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.peak_mb": {
+    "value": 28,
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "bench.ref": {
+    "value": "v2.8.9.post5",
+    "source": {
+      "label": "tools/benchmarks/results at v2.8.9.post5",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results"
+    }
+  },
+  "catalog.aliases": {
+    "value": 2218,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.families": {
+    "value": 107,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kind_variants.2d": {
+    "value": 353,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kind_variants.3d": {
+    "value": 356,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kind_variants.map": {
+    "value": 65,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kinds.2d": {
+    "value": 46,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kinds.3d": {
+    "value": 46,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.kinds.map": {
+    "value": 15,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.list": {
+    "value": [
+      {
+        "name": "arc_diagram",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "bilateral",
+          "weighted",
+          "minimal",
+          "directed"
+        ]
+      },
+      {
+        "name": "arc_diagram3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "bilateral",
+          "weighted",
+          "minimal",
+          "directed"
+        ]
+      },
+      {
+        "name": "area",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "stacked",
+          "percent",
+          "spline",
+          "step",
+          "gradient",
+          "ribbon",
+          "wave",
+          "leader"
+        ]
+      },
+      {
+        "name": "area3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "stacked",
+          "percent",
+          "spline",
+          "step",
+          "gradient",
+          "ribbon",
+          "wave",
+          "leader"
+        ]
+      },
+      {
+        "name": "bar",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "grouped",
+          "stacked",
+          "relative",
+          "grouped_stacked",
+          "marimekko",
+          "pictogram",
+          "multicategory",
+          "circular",
+          "circular_grouped",
+          "population_pyramid",
+          "diverging",
+          "distribution",
+          "spiral",
+          "hedgehog",
+          "radial_flow"
+        ]
+      },
+      {
+        "name": "bar_3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "grouped",
+          "stacked",
+          "relative",
+          "grouped_stacked",
+          "marimekko",
+          "pictogram",
+          "multicategory",
+          "circular",
+          "circular_grouped",
+          "population_pyramid",
+          "diverging",
+          "distribution",
+          "spiral",
+          "hedgehog",
+          "radial_flow"
+        ]
+      },
+      {
+        "name": "boxplot",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "notched",
+          "grouped",
+          "points",
+          "outliers",
+          "strip",
+          "swarm",
+          "violin",
+          "letter_value"
+        ]
+      },
+      {
+        "name": "boxplot3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "notched",
+          "grouped",
+          "points",
+          "outliers",
+          "strip",
+          "swarm",
+          "violin",
+          "letter_value"
+        ]
+      },
+      {
+        "name": "bubble",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "categorical",
+          "labeled",
+          "outlined",
+          "negative",
+          "split",
+          "burst",
+          "radial_rows"
+        ]
+      },
+      {
+        "name": "bubble3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "categorical",
+          "labeled",
+          "outlined",
+          "negative",
+          "split",
+          "burst",
+          "radial_rows"
+        ]
+      },
+      {
+        "name": "bubble_map",
+        "kind": "map",
+        "variants": [
+          "proportional",
+          "filled",
+          "globe",
+          "ring",
+          "pulse",
+          "hexbin",
+          "pie_markers"
+        ]
+      },
+      {
+        "name": "bubble_map3d",
+        "kind": "map",
+        "variants": [
+          "proportional",
+          "filled",
+          "globe",
+          "ring",
+          "pulse",
+          "hexbin",
+          "pie_markers"
+        ]
+      },
+      {
+        "name": "bullet",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "stacked",
+          "thermo",
+          "segmented",
+          "minimal",
+          "dot",
+          "progress",
+          "compare"
+        ]
+      },
+      {
+        "name": "bullet3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "stacked",
+          "thermo",
+          "segmented",
+          "minimal",
+          "dot",
+          "progress",
+          "compare"
+        ]
+      },
+      {
+        "name": "candlestick",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "hollow",
+          "ohlc",
+          "heikin",
+          "outlined",
+          "line",
+          "mountain",
+          "range",
+          "volume",
+          "milestone",
+          "indicators"
+        ]
+      },
+      {
+        "name": "candlestick3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "hollow",
+          "ohlc",
+          "heikin",
+          "outlined",
+          "line",
+          "mountain",
+          "range",
+          "volume",
+          "milestone",
+          "indicators"
+        ]
+      },
+      {
+        "name": "cartogram",
+        "kind": "map",
+        "variants": [
+          "dorling",
+          "demers"
+        ]
+      },
+      {
+        "name": "cartogram3d",
+        "kind": "map",
+        "variants": [
+          "dorling",
+          "demers"
+        ]
+      },
+      {
+        "name": "chord",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "ribbon",
+          "arc",
+          "mono",
+          "directed",
+          "bipartite"
+        ]
+      },
+      {
+        "name": "chord3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "ribbon",
+          "arc",
+          "mono",
+          "directed",
+          "bipartite"
+        ]
+      },
+      {
+        "name": "choropleth",
+        "kind": "map",
+        "variants": [
+          "sequential",
+          "binned",
+          "diverging",
+          "orthographic",
+          "polar",
+          "bivariate",
+          "dot_density",
+          "daynight"
+        ]
+      },
+      {
+        "name": "choropleth3d",
+        "kind": "map",
+        "variants": [
+          "sequential",
+          "binned",
+          "diverging",
+          "orthographic",
+          "polar",
+          "bivariate",
+          "dot_density",
+          "daynight"
+        ]
+      },
+      {
+        "name": "circle_pack",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "flat",
+          "outlined",
+          "bubble",
+          "leaf_focus",
+          "swarm",
+          "matrix"
+        ]
+      },
+      {
+        "name": "circle_pack3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "flat",
+          "outlined",
+          "bubble",
+          "leaf_focus",
+          "swarm",
+          "matrix"
+        ]
+      },
+      {
+        "name": "circos",
+        "kind": "2d",
+        "variants": [
+          "basic"
+        ]
+      },
+      {
+        "name": "contour_map",
+        "kind": "map",
+        "variants": [
+          "filled",
+          "isolines",
+          "extrema"
+        ]
+      },
+      {
+        "name": "contour_map3d",
+        "kind": "map",
+        "variants": [
+          "filled",
+          "isolines",
+          "extrema"
+        ]
+      },
+      {
+        "name": "correlogram",
+        "kind": "2d",
+        "variants": [
+          "circle",
+          "heatmap",
+          "text",
+          "ellipse",
+          "mixed",
+          "pie_square",
+          "circle_legend"
+        ]
+      },
+      {
+        "name": "correlogram3d",
+        "kind": "3d",
+        "variants": [
+          "circle",
+          "heatmap",
+          "text",
+          "ellipse",
+          "mixed",
+          "pie_square",
+          "circle_legend"
+        ]
+      },
+      {
+        "name": "dendrogram",
+        "kind": "2d",
+        "variants": [
+          "vertical",
+          "horizontal",
+          "radial",
+          "compact",
+          "elegant",
+          "triangular",
+          "genealogy",
+          "bloom"
+        ]
+      },
+      {
+        "name": "dendrogram3d",
+        "kind": "3d",
+        "variants": [
+          "vertical",
+          "horizontal",
+          "radial",
+          "compact",
+          "elegant",
+          "triangular",
+          "genealogy",
+          "bloom"
+        ]
+      },
+      {
+        "name": "dumbbell",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "arrow",
+          "delta",
+          "barbell",
+          "glow",
+          "dotted",
+          "ranked"
+        ]
+      },
+      {
+        "name": "dumbbell3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "arrow",
+          "delta",
+          "barbell",
+          "glow",
+          "dotted",
+          "ranked"
+        ]
+      },
+      {
+        "name": "eventplot",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "density",
+          "connected"
+        ]
+      },
+      {
+        "name": "eventplot3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "density",
+          "connected"
+        ]
+      },
+      {
+        "name": "flow_map",
+        "kind": "map",
+        "variants": [
+          "arc",
+          "straight",
+          "animated",
+          "ribbon",
+          "track",
+          "range_rings"
+        ]
+      },
+      {
+        "name": "flow_map3d",
+        "kind": "map",
+        "variants": [
+          "arc",
+          "straight",
+          "animated",
+          "ribbon",
+          "track",
+          "range_rings"
+        ]
+      },
+      {
+        "name": "funnel",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "stepped",
+          "rounded",
+          "chevron",
+          "pyramid",
+          "inverted",
+          "conversion",
+          "compare",
+          "grouped"
+        ]
+      },
+      {
+        "name": "funnel3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "stepped",
+          "rounded",
+          "chevron",
+          "pyramid",
+          "inverted",
+          "conversion",
+          "compare",
+          "grouped"
+        ]
+      },
+      {
+        "name": "gantt",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "progress",
+          "milestone"
+        ]
+      },
+      {
+        "name": "gantt3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "progress",
+          "milestone"
+        ]
+      },
+      {
+        "name": "gauge",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "radial",
+          "arc270",
+          "sleek",
+          "tick",
+          "segmented",
+          "glow",
+          "concentric",
+          "sparkline"
+        ]
+      },
+      {
+        "name": "gauge3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "radial",
+          "arc270",
+          "sleek",
+          "tick",
+          "segmented",
+          "glow",
+          "concentric",
+          "sparkline"
+        ]
+      },
+      {
+        "name": "globe",
+        "kind": "map",
+        "variants": [
+          "default"
+        ]
+      },
+      {
+        "name": "graticule_map",
+        "kind": "map",
+        "variants": [
+          "lines",
+          "globe",
+          "tissot"
+        ]
+      },
+      {
+        "name": "graticule_map3d",
+        "kind": "map",
+        "variants": [
+          "lines",
+          "globe",
+          "tissot"
+        ]
+      },
+      {
+        "name": "heatmap",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "annotated",
+          "categorical",
+          "unequal",
+          "log",
+          "discrete",
+          "correlation",
+          "density",
+          "contour",
+          "temporal",
+          "cluster",
+          "bubble",
+          "marginal",
+          "confusion",
+          "pivot",
+          "polar",
+          "radial_cluster",
+          "hex_grid",
+          "horizon",
+          "moods"
+        ]
+      },
+      {
+        "name": "heatmap3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "annotated",
+          "categorical",
+          "unequal",
+          "log",
+          "discrete",
+          "correlation",
+          "density",
+          "contour",
+          "temporal",
+          "cluster",
+          "bubble",
+          "marginal",
+          "confusion",
+          "pivot",
+          "polar",
+          "radial_cluster",
+          "hex_grid",
+          "horizon",
+          "moods"
+        ]
+      },
+      {
+        "name": "hexbin",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "outlined",
+          "spaced",
+          "highlight",
+          "mincnt",
+          "nested",
+          "log_counts",
+          "weighted",
+          "dotted",
+          "marginals",
+          "voronoi",
+          "neural",
+          "bloom"
+        ]
+      },
+      {
+        "name": "hexbin3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "outlined",
+          "spaced",
+          "highlight",
+          "mincnt",
+          "nested",
+          "log_counts",
+          "weighted",
+          "dotted",
+          "marginals",
+          "voronoi",
+          "neural",
+          "bloom"
+        ]
+      },
+      {
+        "name": "histogram",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "normalized",
+          "cumulative",
+          "stacked",
+          "overlay",
+          "step"
+        ]
+      },
+      {
+        "name": "histogram3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "horizontal",
+          "normalized",
+          "cumulative",
+          "stacked",
+          "overlay",
+          "step"
+        ]
+      },
+      {
+        "name": "hive",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "curved",
+          "weighted",
+          "minimal",
+          "directed"
+        ]
+      },
+      {
+        "name": "hive3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "curved",
+          "weighted",
+          "minimal",
+          "directed"
+        ]
+      },
+      {
+        "name": "icicle",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "gapped",
+          "horizontal",
+          "radial",
+          "rank"
+        ]
+      },
+      {
+        "name": "icicle3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "gapped",
+          "horizontal",
+          "radial",
+          "rank"
+        ]
+      },
+      {
+        "name": "joint",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "hexbin_kde",
+          "hexbin_outlined_kde",
+          "kde_histogram",
+          "layered_bivariate",
+          "scatter_bar"
+        ]
+      },
+      {
+        "name": "kde",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "outline",
+          "stepped",
+          "rug",
+          "histogram",
+          "normalized",
+          "cumulative",
+          "contour",
+          "levels",
+          "stack",
+          "fill"
+        ]
+      },
+      {
+        "name": "kde3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "outline",
+          "stepped",
+          "rug",
+          "histogram",
+          "normalized",
+          "cumulative",
+          "contour",
+          "levels",
+          "stack",
+          "fill"
+        ]
+      },
+      {
+        "name": "line",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "multi",
+          "stepped",
+          "spline",
+          "filled",
+          "sparkline",
+          "dashed",
+          "connected_scatter",
+          "gapped",
+          "band",
+          "momentum",
+          "epoch",
+          "pace"
+        ]
+      },
+      {
+        "name": "line_3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "multi",
+          "stepped",
+          "spline",
+          "filled",
+          "sparkline",
+          "dashed",
+          "connected_scatter",
+          "gapped",
+          "band",
+          "momentum",
+          "epoch",
+          "pace"
+        ]
+      },
+      {
+        "name": "lollipop",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "cleveland",
+          "diverging",
+          "circular",
+          "office",
+          "conditional_color",
+          "trend",
+          "custom",
+          "duel"
+        ]
+      },
+      {
+        "name": "lollipop3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "cleveland",
+          "diverging",
+          "circular",
+          "office",
+          "conditional_color",
+          "trend",
+          "custom",
+          "duel"
+        ]
+      },
+      {
+        "name": "orbita",
+        "kind": "2d",
+        "variants": [
+          "classic",
+          "bubble",
+          "trail",
+          "glow",
+          "minimal",
+          "delta"
+        ]
+      },
+      {
+        "name": "orbita3d",
+        "kind": "3d",
+        "variants": [
+          "classic",
+          "bubble",
+          "trail",
+          "glow",
+          "minimal",
+          "delta"
+        ]
+      },
+      {
+        "name": "parallel",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "smooth",
+          "categorical",
+          "highlight",
+          "density",
+          "arc",
+          "ribbon",
+          "lineage",
+          "chronicle"
+        ]
+      },
+      {
+        "name": "parallel3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "smooth",
+          "categorical",
+          "highlight",
+          "density",
+          "arc",
+          "ribbon",
+          "lineage",
+          "chronicle"
+        ]
+      },
+      {
+        "name": "parcats",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "highlight"
+        ]
+      },
+      {
+        "name": "parcats3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "highlight"
+        ]
+      },
+      {
+        "name": "pie",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "donut",
+          "exploded",
+          "subplots",
+          "proportional",
+          "semi",
+          "kpi",
+          "nested",
+          "pattern",
+          "nightingale",
+          "waffle"
+        ]
+      },
+      {
+        "name": "pie3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "donut",
+          "exploded",
+          "subplots",
+          "proportional",
+          "semi",
+          "kpi",
+          "nested",
+          "pattern",
+          "nightingale",
+          "waffle"
+        ]
+      },
+      {
+        "name": "plot_web",
+        "kind": "2d",
+        "variants": [
+          "scatter",
+          "radial"
+        ]
+      },
+      {
+        "name": "plot_web3d",
+        "kind": "3d",
+        "variants": [
+          "scatter",
+          "radial"
+        ]
+      },
+      {
+        "name": "pulse",
+        "kind": "2d",
+        "variants": [
+          "radial",
+          "wave",
+          "dot",
+          "filled",
+          "outlined"
+        ]
+      },
+      {
+        "name": "pulse3d",
+        "kind": "3d",
+        "variants": [
+          "radial",
+          "wave",
+          "dot",
+          "filled",
+          "outlined"
+        ]
+      },
+      {
+        "name": "radar",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "lines",
+          "filled",
+          "markers",
+          "dashed",
+          "stacked",
+          "polar_bar",
+          "band",
+          "petal"
+        ]
+      },
+      {
+        "name": "radar3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "lines",
+          "filled",
+          "markers",
+          "dashed",
+          "stacked",
+          "polar_bar",
+          "band",
+          "petal"
+        ]
+      },
+      {
+        "name": "ridgeline",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "lines",
+          "quartiles",
+          "mean",
+          "rug",
+          "heatmap",
+          "spaced"
+        ]
+      },
+      {
+        "name": "ridgeline3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "lines",
+          "quartiles",
+          "mean",
+          "rug",
+          "heatmap",
+          "spaced"
+        ]
+      },
+      {
+        "name": "sankey",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "gapped",
+          "ribbon",
+          "minimal",
+          "sorted",
+          "hourglass",
+          "matrix",
+          "beacon"
+        ]
+      },
+      {
+        "name": "sankey3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "gapped",
+          "ribbon",
+          "minimal",
+          "sorted",
+          "hourglass",
+          "matrix",
+          "beacon"
+        ]
+      },
+      {
+        "name": "scatter",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "categorical",
+          "symbols",
+          "labeled",
+          "regression",
+          "residual",
+          "dual_style",
+          "continuous_hue",
+          "facet",
+          "sized",
+          "wide_form",
+          "rug"
+        ]
+      },
+      {
+        "name": "scatter3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "categorical",
+          "symbols",
+          "labeled",
+          "regression",
+          "residual",
+          "dual_style",
+          "continuous_hue",
+          "facet",
+          "sized",
+          "wide_form",
+          "rug"
+        ]
+      },
+      {
+        "name": "scatter_3d",
+        "kind": "3d",
+        "variants": [
+          "default",
+          "terrain",
+          "tower",
+          "radial",
+          "podium"
+        ]
+      },
+      {
+        "name": "scatterternary",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "bubble",
+          "labeled"
+        ]
+      },
+      {
+        "name": "scatterternary3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "bubble",
+          "labeled"
+        ]
+      },
+      {
+        "name": "slope",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "monochrome",
+          "highlighted",
+          "bumps",
+          "curved",
+          "thick",
+          "diverging",
+          "stepped"
+        ]
+      },
+      {
+        "name": "slope3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "monochrome",
+          "highlighted",
+          "bumps",
+          "curved",
+          "thick",
+          "diverging",
+          "stepped"
+        ]
+      },
+      {
+        "name": "splom",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "correlation",
+          "density",
+          "regression"
+        ]
+      },
+      {
+        "name": "splom3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "correlation",
+          "density",
+          "regression"
+        ]
+      },
+      {
+        "name": "stacked_bar3d",
+        "kind": "3d",
+        "variants": [
+          "default",
+          "terrain",
+          "tower",
+          "radial",
+          "podium"
+        ]
+      },
+      {
+        "name": "stackplot",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "streamgraph",
+          "normalized",
+          "radial",
+          "ribbon"
+        ]
+      },
+      {
+        "name": "stackplot3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "streamgraph",
+          "normalized",
+          "radial",
+          "ribbon"
+        ]
+      },
+      {
+        "name": "sunburst",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "donut",
+          "outlined",
+          "gapped",
+          "depth_fade",
+          "mono",
+          "zoomable"
+        ]
+      },
+      {
+        "name": "sunburst3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "donut",
+          "outlined",
+          "gapped",
+          "depth_fade",
+          "mono",
+          "zoomable"
+        ]
+      },
+      {
+        "name": "treemap",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "flat",
+          "outlined",
+          "gapped",
+          "nested",
+          "heat",
+          "mono",
+          "trend",
+          "voronoi"
+        ]
+      },
+      {
+        "name": "treemap3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "flat",
+          "outlined",
+          "gapped",
+          "nested",
+          "heat",
+          "mono",
+          "trend",
+          "voronoi"
+        ]
+      },
+      {
+        "name": "vector_field_map",
+        "kind": "map",
+        "variants": [
+          "arrows",
+          "streamlines",
+          "wind_barbs"
+        ]
+      },
+      {
+        "name": "vector_field_map3d",
+        "kind": "map",
+        "variants": [
+          "arrows",
+          "streamlines",
+          "wind_barbs"
+        ]
+      },
+      {
+        "name": "venn",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "euler",
+          "filled",
+          "minimal",
+          "exclusive"
+        ]
+      },
+      {
+        "name": "venn3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "euler",
+          "filled",
+          "minimal",
+          "exclusive"
+        ]
+      },
+      {
+        "name": "violin",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "box",
+          "quartile",
+          "mean",
+          "points",
+          "strip",
+          "horizontal",
+          "split",
+          "half"
+        ]
+      },
+      {
+        "name": "violin3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "box",
+          "quartile",
+          "mean",
+          "points",
+          "strip",
+          "horizontal",
+          "split",
+          "half"
+        ]
+      },
+      {
+        "name": "waterfall",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "stepped",
+          "lollipop",
+          "arrowed",
+          "delta",
+          "horizontal",
+          "trend"
+        ]
+      },
+      {
+        "name": "waterfall3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "stepped",
+          "lollipop",
+          "arrowed",
+          "delta",
+          "horizontal",
+          "trend"
+        ]
+      },
+      {
+        "name": "wordcloud",
+        "kind": "2d",
+        "variants": [
+          "basic",
+          "image",
+          "labelmap",
+          "network",
+          "bubble",
+          "context",
+          "neuron",
+          "cosmos"
+        ]
+      },
+      {
+        "name": "wordcloud3d",
+        "kind": "3d",
+        "variants": [
+          "basic",
+          "image",
+          "labelmap",
+          "network",
+          "bubble",
+          "context",
+          "neuron",
+          "cosmos"
+        ]
+      }
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.twins": {
+    "value": 44,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "catalog.variants": {
+    "value": 774,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_variants()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "languages.count": {
+    "value": 5,
+    "source": {
+      "label": "PyPI, npm, NuGet and Maven Central",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace"
+    }
+  },
+  "languages.list": {
+    "value": [
+      {
+        "id": "python",
+        "name": "Python",
+        "registry": "PyPI",
+        "package": "seraplot",
+        "install": "pip install seraplot",
+        "url": "https://pypi.org/project/seraplot/",
+        "version": "2.8.9.post5"
+      },
+      {
+        "id": "javascript",
+        "name": "JavaScript",
+        "registry": "npm",
+        "package": "seraplot",
+        "install": "npm install seraplot",
+        "url": "https://www.npmjs.com/package/seraplot",
+        "version": "2.8.9"
+      },
+      {
+        "id": "csharp",
+        "name": "C#",
+        "registry": "NuGet",
+        "package": "SeraPlot",
+        "install": "dotnet add package SeraPlot",
+        "url": "https://www.nuget.org/packages/SeraPlot",
+        "version": "2.8.9"
+      },
+      {
+        "id": "java",
+        "name": "Java",
+        "registry": "Maven Central",
+        "package": "io.github.feur25:seraplot",
+        "install": "io.github.feur25:seraplot",
+        "url": "https://central.sonatype.com/artifact/io.github.feur25/seraplot",
+        "version": "2.8.9"
+      },
+      {
+        "id": "cpp",
+        "name": "C++",
+        "registry": "GitHub",
+        "package": "seraplot.g.h",
+        "install": "#include \"chart.hpp\"",
+        "url": "https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp",
+        "version": "2.8.9.post5"
+      }
+    ],
+    "source": {
+      "label": "PyPI, npm, NuGet and Maven Central",
+      "url": "https://github.com/SeraWorkspace/Sera-workspace"
+    }
+  },
+  "maps.region_sets": {
+    "value": 193,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.map_regions()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "maps.regions": {
+    "value": 4215,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.map_regions()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "methods.documented": {
+    "value": 160,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.docs()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "methods.list": {
+    "value": [
+      "a11y",
+      "add_media",
+      "animate",
+      "annotate_gap",
+      "annotate_max",
+      "annotate_min",
+      "apply_color_bindings",
+      "axis_label_angle",
+      "bar_gap",
+      "bar_scale",
+      "border_radius",
+      "box_annotate",
+      "cadrage",
+      "callout",
+      "caption",
+      "change_points",
+      "cluster",
+      "color_density",
+      "color_hex",
+      "colorbar",
+      "compare_ticker",
+      "corner_radius_bars",
+      "correlation_badge",
+      "crosshair",
+      "csp_safe",
+      "cumulative_line",
+      "cut_bars",
+      "delta_labels",
+      "desaturate",
+      "despine",
+      "dev",
+      "diff",
+      "diff_from_mean",
+      "dim_above",
+      "dim_below",
+      "dim_others",
+      "downsample",
+      "draw_tool",
+      "error_bars",
+      "event_markers",
+      "export_button",
+      "export_png",
+      "export_svg",
+      "fill_between",
+      "flip",
+      "focus_mode",
+      "font",
+      "forecast_line",
+      "frames",
+      "glow",
+      "gradient",
+      "grid_at",
+      "grid_x",
+      "grid_y",
+      "gridlines",
+      "group",
+      "group_hover_opacity",
+      "growth_badge",
+      "heatify",
+      "height_px",
+      "hide_grid",
+      "highlight",
+      "highlight_group",
+      "highlight_range",
+      "hline",
+      "horizontal",
+      "hover",
+      "hover_family",
+      "hover_slots",
+      "inject_css",
+      "inject_js",
+      "iqr_band",
+      "label_position",
+      "lasso",
+      "legend",
+      "legend_offset",
+      "legend_position",
+      "log_scale",
+      "mean",
+      "median",
+      "moving_average",
+      "neon_bloom",
+      "nice_x_axis",
+      "no_axes",
+      "no_background",
+      "no_hover",
+      "no_legend",
+      "no_ring_gap",
+      "no_select",
+      "no_title",
+      "no_value",
+      "no_x_axis",
+      "no_y_axis",
+      "orient3d",
+      "outliers",
+      "outline",
+      "palette",
+      "pareto_marker",
+      "pattern_overlay",
+      "pct_of_total",
+      "percentile_band",
+      "pick",
+      "png_button",
+      "pulse",
+      "range_buttons",
+      "range_slider",
+      "rank_badges",
+      "rank_labels",
+      "reference_band",
+      "responsive",
+      "rolling_median",
+      "rolling_std_band",
+      "rotate",
+      "rotate_labels",
+      "save",
+      "scale",
+      "scatter_regression",
+      "secondary_y",
+      "segment_bars",
+      "set_bg",
+      "set_font_size",
+      "set_frame",
+      "set_margin",
+      "set_opacity",
+      "set_padding",
+      "shadow",
+      "show_grid",
+      "show_labels",
+      "show_legend",
+      "show_title",
+      "sigma_bands",
+      "size",
+      "sort_by",
+      "sparse_grid",
+      "stats_badge",
+      "subtitle",
+      "text_angle",
+      "text_auto",
+      "text_font",
+      "text_position",
+      "threshold_crossings",
+      "title",
+      "title_color",
+      "title_offset",
+      "title_size",
+      "to_svg",
+      "trace",
+      "trendline",
+      "turning_points",
+      "uniform_text",
+      "value_labels",
+      "void_bg",
+      "watermark",
+      "width_px",
+      "x_label",
+      "x_labels_rotation",
+      "y_label",
+      "y_labels_rotation",
+      "zoom",
+      "zscore_heat"
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.docs()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "methods.names": {
+    "value": 486,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_methods()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "notebooks.methods": {
+    "value": 129,
+    "source": {
+      "label": "notebook-sera/methods",
+      "url": "https://github.com/SeraWorkspace/notebook-sera/tree/main/methods"
+    }
+  },
+  "output.formats": {
+    "value": [
+      "html",
+      "svg",
+      "png",
+      "pdf",
+      "docx",
+      "gif",
+      "mp4",
+      "webm",
+      "mov",
+      "mkv",
+      "avi"
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: dir(sp.Chart)",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.date": {
+    "value": "2026-12-17",
+    "source": {
+      "label": "seraplot 2.8.9.post5 on PyPI",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.engine": {
+    "value": "2.8.9",
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.__version__",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.python": {
+    "value": ">=3.9",
+    "source": {
+      "label": "seraplot 2.8.9.post5 on PyPI",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "release.version": {
+    "value": "2.8.9.post5",
+    "source": {
+      "label": "seraplot 2.8.9.post5 on PyPI",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "themes.count": {
+    "value": 10,
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_themes()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  },
+  "themes.names": {
+    "value": [
+      "none",
+      "deluxe",
+      "prism",
+      "aurora",
+      "inferno",
+      "frost",
+      "glow",
+      "glass",
+      "neon",
+      "cosmic"
+    ],
+    "source": {
+      "label": "seraplot 2.8.9.post5 registries: sp.chart_themes()",
+      "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
+    }
+  }
+}

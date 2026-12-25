@@ -1,0 +1,1007 @@
+{
+  "pipeline": {
+    "group": "core",
+    "name": "pipeline",
+    "title": "From your language to a finished chart",
+    "family": "sankey",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/intro-seraplot.html",
+    "alt": "Sankey diagram drawn with SeraPlot: Python, JavaScript, C#, Java, C++ flow into one Rust core, which writes HTML, SVG, PNG, PDF, GIF, MP4 and notebook output",
+    "code": "sp.sankey()",
+    "width": 1200,
+    "height": 560,
+    "images": {
+      "light": "/assets/charts/pipeline-light.webp",
+      "dark": "/assets/charts/pipeline-dark.webp"
+    },
+    "order": 300,
+    "extra": {}
+  },
+  "explore-a-trace": {
+    "group": "demos",
+    "name": "explore-a-trace",
+    "title": "Hover, zoom and pan",
+    "family": "line",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/hover.html",
+    "alt": "Live SeraPlot line chart with a crosshair, wheel zoom and drag to pan",
+    "code": "chart.crosshair().zoom()",
+    "width": 900,
+    "height": 460,
+    "images": {
+      "page": "/demos/explore-a-trace.html"
+    },
+    "order": 12,
+    "extra": {}
+  },
+  "follow-a-flow": {
+    "group": "demos",
+    "name": "follow-a-flow",
+    "title": "Linked highlight",
+    "family": "sankey",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/sankey.html",
+    "alt": "Live SeraPlot sankey diagram where hovering a node highlights its whole flow",
+    "code": "chart.hover_family()",
+    "width": 900,
+    "height": 460,
+    "images": {
+      "page": "/demos/follow-a-flow.html"
+    },
+    "order": 600,
+    "extra": {}
+  },
+  "revenue-by-quarter": {
+    "group": "demos",
+    "name": "revenue-by-quarter",
+    "title": "chart.html",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Live SeraPlot bar chart of revenue by quarter, with tooltips",
+    "code": "sp.bar(\"Revenue by quarter\", labels=quarters, values=revenue)",
+    "width": 900,
+    "height": 480,
+    "images": {
+      "page": "/demos/revenue-by-quarter.html"
+    },
+    "order": 11,
+    "extra": {}
+  },
+  "candlestick": {
+    "group": "gallery",
+    "name": "candlestick",
+    "title": "Candlestick",
+    "family": "candlestick",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/candlestick.html",
+    "alt": "Candlestick chart of forty-eight days of prices",
+    "code": "sp.candlestick()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/candlestick-light.webp",
+      "dark": "/assets/charts/candlestick-dark.webp"
+    },
+    "order": 1200,
+    "extra": {}
+  },
+  "cartogram": {
+    "group": "gallery",
+    "name": "cartogram",
+    "title": "Dorling cartogram",
+    "family": "cartogram",
+    "kind": "Map",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/cartogram.html",
+    "alt": "Dorling cartogram with one circle per country sized by its value",
+    "code": "sp.cartogram(variant=\"dorling\")",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/cartogram-light.webp",
+      "dark": "/assets/charts/cartogram-dark.webp"
+    },
+    "order": 1800,
+    "extra": {}
+  },
+  "choropleth": {
+    "group": "gallery",
+    "name": "choropleth",
+    "title": "Choropleth",
+    "family": "choropleth",
+    "kind": "Map",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/choropleth.html",
+    "alt": "Choropleth of the United States with states shaded in population bins",
+    "code": "sp.choropleth(map=\"usa_states\")",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/choropleth-light.webp",
+      "dark": "/assets/charts/choropleth-dark.webp"
+    },
+    "order": 1400,
+    "extra": {}
+  },
+  "dendrogram": {
+    "group": "gallery",
+    "name": "dendrogram",
+    "title": "Dendrogram",
+    "family": "dendrogram",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/dendrogram.html",
+    "alt": "Radial dendrogram of clustered nodes inside soft group halos",
+    "code": "sp.dendrogram()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/dendrogram-light.webp",
+      "dark": "/assets/charts/dendrogram-dark.webp"
+    },
+    "order": 1100,
+    "extra": {}
+  },
+  "flow-map": {
+    "group": "gallery",
+    "name": "flow-map",
+    "title": "Flow map",
+    "family": "flow_map",
+    "kind": "Map",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html",
+    "alt": "Flow map of a world map with weighted arcs between twelve trade hubs",
+    "code": "sp.flow_map(variant=\"arc\")",
+    "width": 1280,
+    "height": 640,
+    "images": {
+      "light": "/assets/charts/flow-map-light.webp",
+      "dark": "/assets/charts/flow-map-dark.webp"
+    },
+    "order": 700,
+    "extra": {}
+  },
+  "hexbin": {
+    "group": "gallery",
+    "name": "hexbin",
+    "title": "Hexbin",
+    "family": "hexbin",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/hexbin.html",
+    "alt": "Hexagonal binning of four thousand correlated points with a colour scale",
+    "code": "sp.hexbin()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/hexbin-light.webp",
+      "dark": "/assets/charts/hexbin-dark.webp"
+    },
+    "order": 1300,
+    "extra": {}
+  },
+  "pie-3d": {
+    "group": "gallery",
+    "name": "pie-3d",
+    "title": "Pie 3D",
+    "family": "pie3d",
+    "kind": "3D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/3d/pie3d.html",
+    "alt": "3D pie chart of four order channels, tilted on its stand",
+    "code": "sp.pie3d()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/pie-3d-light.webp",
+      "dark": "/assets/charts/pie-3d-dark.webp"
+    },
+    "order": 1500,
+    "extra": {}
+  },
+  "radar": {
+    "group": "gallery",
+    "name": "radar",
+    "title": "Radar",
+    "family": "radar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/radar.html",
+    "alt": "Radar chart comparing two filled profiles on five axes",
+    "code": "sp.radar(variant=\"filled\")",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/radar-light.webp",
+      "dark": "/assets/charts/radar-dark.webp"
+    },
+    "order": 1700,
+    "extra": {}
+  },
+  "ridgeline": {
+    "group": "gallery",
+    "name": "ridgeline",
+    "title": "Ridgeline",
+    "family": "ridgeline",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/ridgeline.html",
+    "alt": "Ridgeline of response-time distributions for each day of the week",
+    "code": "sp.ridgeline()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/ridgeline-light.webp",
+      "dark": "/assets/charts/ridgeline-dark.webp"
+    },
+    "order": 1600,
+    "extra": {}
+  },
+  "sankey": {
+    "group": "gallery",
+    "name": "sankey",
+    "title": "Sankey",
+    "family": "sankey",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/sankey.html",
+    "alt": "Sankey diagram of a sign-up funnel from four channels to paid accounts",
+    "code": "sp.sankey()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/sankey-light.webp",
+      "dark": "/assets/charts/sankey-dark.webp"
+    },
+    "order": 1000,
+    "extra": {}
+  },
+  "scatter-3d": {
+    "group": "gallery",
+    "name": "scatter-3d",
+    "title": "Scatter 3D",
+    "family": "scatter3d",
+    "kind": "3D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/3d/scatter3d.html",
+    "alt": "3D scatter plot of three point clusters inside a rotatable box",
+    "code": "sp.scatter3d()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/scatter-3d-light.webp",
+      "dark": "/assets/charts/scatter-3d-dark.webp"
+    },
+    "order": 800,
+    "extra": {}
+  },
+  "venn": {
+    "group": "gallery",
+    "name": "venn",
+    "title": "Venn diagram",
+    "family": "venn",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/venn.html",
+    "alt": "Venn diagram of three overlapping sets",
+    "code": "sp.venn()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/venn-light.webp",
+      "dark": "/assets/charts/venn-dark.webp"
+    },
+    "order": 1900,
+    "extra": {}
+  },
+  "violin": {
+    "group": "gallery",
+    "name": "violin",
+    "title": "Violin",
+    "family": "violin",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/violin.html",
+    "alt": "Violin plot of three distributions with their box and median marks",
+    "code": "sp.violin(variant=\"box\")",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/violin-light.webp",
+      "dark": "/assets/charts/violin-dark.webp"
+    },
+    "order": 900,
+    "extra": {}
+  },
+  "waterfall": {
+    "group": "gallery",
+    "name": "waterfall",
+    "title": "Waterfall",
+    "family": "waterfall",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/waterfall.html",
+    "alt": "Waterfall chart walking from a start value through four changes to an end value",
+    "code": "sp.waterfall()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/waterfall-light.webp",
+      "dark": "/assets/charts/waterfall-dark.webp"
+    },
+    "order": 2000,
+    "extra": {}
+  },
+  "wordcloud": {
+    "group": "gallery",
+    "name": "wordcloud",
+    "title": "Word cloud",
+    "family": "wordcloud",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/wordcloud.html",
+    "alt": "Word cloud with the largest words rust, python, plot and data",
+    "code": "sp.wordcloud()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/wordcloud-light.webp",
+      "dark": "/assets/charts/wordcloud-dark.webp"
+    },
+    "order": 2100,
+    "extra": {}
+  },
+  "hero-chord": {
+    "group": "hero",
+    "name": "hero-chord",
+    "title": "Chord diagram",
+    "family": "chord",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/chord.html",
+    "alt": "SeraPlot chord diagram of exchanges between five world regions",
+    "code": "sp.chord()",
+    "width": 600,
+    "height": 491,
+    "images": {
+      "plate": "/assets/charts/hero-chord-plate.webp"
+    },
+    "order": 2400,
+    "extra": {}
+  },
+  "hero-globe": {
+    "group": "hero",
+    "name": "hero-globe",
+    "title": "Globe",
+    "family": "globe",
+    "kind": "Map 3D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/3d/globe3d.html",
+    "alt": "SeraPlot 3D globe with pins standing on fifteen cities",
+    "code": "sp.globe3d()",
+    "width": 600,
+    "height": 491,
+    "images": {
+      "plate": "/assets/charts/hero-globe-plate.webp"
+    },
+    "order": 2300,
+    "extra": {}
+  },
+  "hero-map": {
+    "group": "hero",
+    "name": "hero-map",
+    "title": "Flow map",
+    "family": "flow_map",
+    "kind": "Map",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html",
+    "alt": "SeraPlot flow map: arcs between twelve trade hubs on a dark world map",
+    "code": "sp.flow_map(variant=\"arc\")",
+    "width": 1200,
+    "height": 627,
+    "images": {
+      "plate": "/assets/charts/hero-map-plate.webp"
+    },
+    "order": 2200,
+    "extra": {}
+  },
+  "loop-hover": {
+    "group": "loops",
+    "name": "loop-hover",
+    "title": "Hover",
+    "family": "line",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/hover.html",
+    "alt": "Cursor sweeping a line chart while a crosshair follows it",
+    "code": "chart.crosshair()",
+    "width": 640,
+    "height": 389,
+    "images": {
+      "light": "/assets/charts/loop-hover-light.webp",
+      "light-still": "/assets/charts/loop-hover-light-still.webp",
+      "dark": "/assets/charts/loop-hover-dark.webp",
+      "dark-still": "/assets/charts/loop-hover-dark-still.webp"
+    },
+    "order": 2500,
+    "extra": {}
+  },
+  "loop-linked": {
+    "group": "loops",
+    "name": "loop-linked",
+    "title": "Linked highlight",
+    "family": "sankey",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/sankey.html",
+    "alt": "Hovering a sankey node lights up every flow connected to it",
+    "code": "chart.hover_family()",
+    "width": 640,
+    "height": 389,
+    "images": {
+      "light": "/assets/charts/loop-linked-light.webp",
+      "light-still": "/assets/charts/loop-linked-light-still.webp",
+      "dark": "/assets/charts/loop-linked-dark.webp",
+      "dark-still": "/assets/charts/loop-linked-dark-still.webp"
+    },
+    "order": 2700,
+    "extra": {}
+  },
+  "loop-live": {
+    "group": "loops",
+    "name": "loop-live",
+    "title": "Live data",
+    "family": "line",
+    "kind": "Live",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html",
+    "alt": "Line chart scrolling as new readings arrive",
+    "code": "chart.push(x, y)",
+    "width": 640,
+    "height": 389,
+    "images": {
+      "light": "/assets/charts/loop-live-light.webp",
+      "light-still": "/assets/charts/loop-live-light-still.webp",
+      "dark": "/assets/charts/loop-live-dark.webp",
+      "dark-still": "/assets/charts/loop-live-dark-still.webp"
+    },
+    "order": 2800,
+    "extra": {}
+  },
+  "loop-zoom": {
+    "group": "loops",
+    "name": "loop-zoom",
+    "title": "Zoom and pan",
+    "family": "scatter",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "Scatter plot of 1,200 points zooming in under the mouse wheel",
+    "code": "chart.zoom()",
+    "width": 640,
+    "height": 389,
+    "images": {
+      "light": "/assets/charts/loop-zoom-light.webp",
+      "light-still": "/assets/charts/loop-zoom-light-still.webp",
+      "dark": "/assets/charts/loop-zoom-dark.webp",
+      "dark-still": "/assets/charts/loop-zoom-dark-still.webp"
+    },
+    "order": 2600,
+    "extra": {}
+  },
+  "method-annotate-max": {
+    "group": "methods",
+    "name": "method-annotate-max",
+    "title": "annotate_max",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "The same bar chart after chart.annotate_max(label=\"best month\")",
+    "code": "chart.annotate_max(label=\"best month\")",
+    "width": 760,
+    "height": 461,
+    "images": {
+      "light": "/assets/charts/method-annotate-max-light.webp",
+      "dark": "/assets/charts/method-annotate-max-dark.webp"
+    },
+    "order": 2800,
+    "extra": {
+      "method": "annotate_max",
+      "topic": "Annotations"
+    }
+  },
+  "method-before": {
+    "group": "methods",
+    "name": "method-before",
+    "title": "Before",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "Plain bar chart of orders per month",
+    "code": "chart = sp.bar(\"Orders per month\", labels=months, values=orders)",
+    "width": 760,
+    "height": 461,
+    "images": {
+      "light": "/assets/charts/method-before-light.webp",
+      "dark": "/assets/charts/method-before-dark.webp"
+    },
+    "order": 2700,
+    "extra": {}
+  },
+  "method-callout": {
+    "group": "methods",
+    "name": "method-callout",
+    "title": "callout",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "The same bar chart after chart.callout(index=3, text=\"spring promo\")",
+    "code": "chart.callout(index=3, text=\"spring promo\")",
+    "width": 760,
+    "height": 461,
+    "images": {
+      "light": "/assets/charts/method-callout-light.webp",
+      "dark": "/assets/charts/method-callout-dark.webp"
+    },
+    "order": 2805,
+    "extra": {
+      "method": "callout",
+      "topic": "Labels"
+    }
+  },
+  "method-highlight": {
+    "group": "methods",
+    "name": "method-highlight",
+    "title": "highlight",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "The same bar chart after chart.highlight(index=6)",
+    "code": "chart.highlight(index=6)",
+    "width": 760,
+    "height": 461,
+    "images": {
+      "light": "/assets/charts/method-highlight-light.webp",
+      "dark": "/assets/charts/method-highlight-dark.webp"
+    },
+    "order": 2804,
+    "extra": {
+      "method": "highlight",
+      "topic": "Emphasis"
+    }
+  },
+  "method-moving-average": {
+    "group": "methods",
+    "name": "method-moving-average",
+    "title": "moving_average",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "The same bar chart after chart.moving_average(window=3)",
+    "code": "chart.moving_average(window=3)",
+    "width": 760,
+    "height": 461,
+    "images": {
+      "light": "/assets/charts/method-moving-average-light.webp",
+      "dark": "/assets/charts/method-moving-average-dark.webp"
+    },
+    "order": 2803,
+    "extra": {
+      "method": "moving_average",
+      "topic": "Statistics"
+    }
+  },
+  "method-reference-band": {
+    "group": "methods",
+    "name": "method-reference-band",
+    "title": "reference_band",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "The same bar chart after chart.reference_band(low=350, high=450)",
+    "code": "chart.reference_band(low=350, high=450)",
+    "width": 760,
+    "height": 461,
+    "images": {
+      "light": "/assets/charts/method-reference-band-light.webp",
+      "dark": "/assets/charts/method-reference-band-dark.webp"
+    },
+    "order": 2802,
+    "extra": {
+      "method": "reference_band",
+      "topic": "Statistics"
+    }
+  },
+  "method-trendline": {
+    "group": "methods",
+    "name": "method-trendline",
+    "title": "trendline",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html",
+    "alt": "The same bar chart after chart.trendline()",
+    "code": "chart.trendline()",
+    "width": 760,
+    "height": 461,
+    "images": {
+      "light": "/assets/charts/method-trendline-light.webp",
+      "dark": "/assets/charts/method-trendline-dark.webp"
+    },
+    "order": 2801,
+    "extra": {
+      "method": "trendline",
+      "topic": "Trends"
+    }
+  },
+  "share": {
+    "group": "share",
+    "name": "share",
+    "title": "Share image",
+    "family": "",
+    "kind": "2D",
+    "docs": "",
+    "alt": "SeraPlot: interactive charts for Python, JavaScript, C#, Java and C++",
+    "code": "",
+    "width": 1280,
+    "height": 640,
+    "images": {
+      "png": "/assets/og.png"
+    },
+    "order": 2900,
+    "extra": {}
+  },
+  "theme-aurora": {
+    "group": "themes",
+    "name": "theme-aurora",
+    "title": "aurora",
+    "family": "stackplot",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
+    "alt": "The same bar chart drawn with the aurora theme",
+    "code": "sp.config(theme=\"aurora\")",
+    "width": 520,
+    "height": 371,
+    "images": {
+      "light": "/assets/charts/theme-aurora-light.webp"
+    },
+    "order": 3203,
+    "extra": {}
+  },
+  "theme-deluxe": {
+    "group": "themes",
+    "name": "theme-deluxe",
+    "title": "deluxe",
+    "family": "stackplot",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
+    "alt": "The same bar chart drawn with the deluxe theme",
+    "code": "sp.config(theme=\"deluxe\")",
+    "width": 520,
+    "height": 371,
+    "images": {
+      "light": "/assets/charts/theme-deluxe-light.webp"
+    },
+    "order": 3201,
+    "extra": {}
+  },
+  "theme-frost": {
+    "group": "themes",
+    "name": "theme-frost",
+    "title": "frost",
+    "family": "stackplot",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
+    "alt": "The same bar chart drawn with the frost theme",
+    "code": "sp.config(theme=\"frost\")",
+    "width": 520,
+    "height": 371,
+    "images": {
+      "light": "/assets/charts/theme-frost-light.webp"
+    },
+    "order": 3205,
+    "extra": {}
+  },
+  "theme-inferno": {
+    "group": "themes",
+    "name": "theme-inferno",
+    "title": "inferno",
+    "family": "stackplot",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
+    "alt": "The same bar chart drawn with the inferno theme",
+    "code": "sp.config(theme=\"inferno\")",
+    "width": 520,
+    "height": 371,
+    "images": {
+      "light": "/assets/charts/theme-inferno-light.webp"
+    },
+    "order": 3204,
+    "extra": {}
+  },
+  "theme-none": {
+    "group": "themes",
+    "name": "theme-none",
+    "title": "default",
+    "family": "stackplot",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
+    "alt": "The same bar chart drawn with the default theme",
+    "code": "sp.config(theme=\"none\")",
+    "width": 520,
+    "height": 371,
+    "images": {
+      "light": "/assets/charts/theme-none-light.webp"
+    },
+    "order": 3200,
+    "extra": {}
+  },
+  "theme-prism": {
+    "group": "themes",
+    "name": "theme-prism",
+    "title": "prism",
+    "family": "stackplot",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/config/themes.html",
+    "alt": "The same bar chart drawn with the prism theme",
+    "code": "sp.config(theme=\"prism\")",
+    "width": 520,
+    "height": 371,
+    "images": {
+      "light": "/assets/charts/theme-prism-light.webp"
+    },
+    "order": 3202,
+    "extra": {}
+  },
+  "desktop-chart": {
+    "group": "tooling",
+    "name": "desktop-chart",
+    "title": "Sera Desktop",
+    "family": "",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html",
+    "alt": "Sera Desktop in its dark theme: a 3D bar chart of revenue by region, with the datasets, processes and scripts on the left and the chart catalog on the right",
+    "code": "",
+    "width": 1280,
+    "height": 732,
+    "images": {
+      "light": "/assets/charts/desktop-chart-light.webp"
+    },
+    "order": 3100,
+    "extra": {}
+  },
+  "desktop-dashboard": {
+    "group": "tooling",
+    "name": "desktop-dashboard",
+    "title": "Linked dashboard",
+    "family": "",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html",
+    "alt": "Sera Desktop dashboard where selecting East in the bar chart highlights it in the pie and line charts",
+    "code": "",
+    "width": 960,
+    "height": 549,
+    "images": {
+      "light": "/assets/charts/desktop-dashboard-light.webp"
+    },
+    "order": 3200,
+    "extra": {}
+  },
+  "desktop-notebook": {
+    "group": "tooling",
+    "name": "desktop-notebook",
+    "title": "Notebooks",
+    "family": "",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html",
+    "alt": "Sera Desktop notebook running Python cells that end in a SeraPlot bar chart",
+    "code": "",
+    "width": 960,
+    "height": 549,
+    "images": {
+      "light": "/assets/charts/desktop-notebook-light.webp"
+    },
+    "order": 3300,
+    "extra": {}
+  },
+  "vscode-preview": {
+    "group": "tooling",
+    "name": "vscode-preview",
+    "title": "VS Code extension",
+    "family": "",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/tooling/vscode.html",
+    "alt": "VS Code with the SeraPlot quick actions panel and a live preview of the chart defined in the open Python file",
+    "code": "",
+    "width": 1080,
+    "height": 574,
+    "images": {
+      "light": "/assets/charts/vscode-preview-light.webp"
+    },
+    "order": 3400,
+    "extra": {}
+  },
+  "twin-2d": {
+    "group": "twins",
+    "name": "twin-2d",
+    "title": "sp.bar",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Grouped bar chart of three products over four quarters",
+    "code": "sp.bar(\"Sales\", variant=\"grouped\", ...)",
+    "width": 760,
+    "height": 570,
+    "images": {
+      "light": "/assets/charts/twin-2d-light.webp",
+      "dark": "/assets/charts/twin-2d-dark.webp"
+    },
+    "order": 100,
+    "extra": {}
+  },
+  "twin-3d": {
+    "group": "twins",
+    "name": "twin-3d",
+    "title": "sp.bar3d",
+    "family": "bar_3d",
+    "kind": "3D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/3d/bar3d.html",
+    "alt": "The same grouped bars extruded as 3D prisms",
+    "code": "sp.bar3d(\"Sales\", variant=\"grouped\", ...)",
+    "width": 760,
+    "height": 570,
+    "images": {
+      "light": "/assets/charts/twin-3d-light.webp",
+      "dark": "/assets/charts/twin-3d-dark.webp"
+    },
+    "order": 200,
+    "extra": {}
+  },
+  "bar-basic": {
+    "group": "variants",
+    "name": "bar-basic",
+    "title": "basic",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the basic variant",
+    "code": "sp.bar(variant=\"basic\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-basic-light.webp",
+      "dark": "/assets/charts/bar-basic-dark.webp"
+    },
+    "order": 0,
+    "extra": {
+      "variant": "basic",
+      "total": 17
+    }
+  },
+  "bar-circular": {
+    "group": "variants",
+    "name": "bar-circular",
+    "title": "circular",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the circular variant",
+    "code": "sp.bar(variant=\"circular\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-circular-light.webp",
+      "dark": "/assets/charts/bar-circular-dark.webp"
+    },
+    "order": 4,
+    "extra": {
+      "variant": "circular",
+      "total": 17
+    }
+  },
+  "bar-grouped": {
+    "group": "variants",
+    "name": "bar-grouped",
+    "title": "grouped",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the grouped variant",
+    "code": "sp.bar(variant=\"grouped\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-grouped-light.webp",
+      "dark": "/assets/charts/bar-grouped-dark.webp"
+    },
+    "order": 1,
+    "extra": {
+      "variant": "grouped",
+      "total": 17
+    }
+  },
+  "bar-grouped-stacked": {
+    "group": "variants",
+    "name": "bar-grouped-stacked",
+    "title": "grouped stacked",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the grouped stacked variant",
+    "code": "sp.bar(variant=\"grouped_stacked\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-grouped-stacked-light.webp",
+      "dark": "/assets/charts/bar-grouped-stacked-dark.webp"
+    },
+    "order": 2,
+    "extra": {
+      "variant": "grouped_stacked",
+      "total": 17
+    }
+  },
+  "bar-pictogram": {
+    "group": "variants",
+    "name": "bar-pictogram",
+    "title": "pictogram",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the pictogram variant",
+    "code": "sp.bar(variant=\"pictogram\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-pictogram-light.webp",
+      "dark": "/assets/charts/bar-pictogram-dark.webp"
+    },
+    "order": 3,
+    "extra": {
+      "variant": "pictogram",
+      "total": 17
+    }
+  },
+  "bar-population-pyramid": {
+    "group": "variants",
+    "name": "bar-population-pyramid",
+    "title": "population pyramid",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the population pyramid variant",
+    "code": "sp.bar(variant=\"population_pyramid\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-population-pyramid-light.webp",
+      "dark": "/assets/charts/bar-population-pyramid-dark.webp"
+    },
+    "order": 5,
+    "extra": {
+      "variant": "population_pyramid",
+      "total": 17
+    }
+  },
+  "bar-radial-flow": {
+    "group": "variants",
+    "name": "bar-radial-flow",
+    "title": "radial flow",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the radial flow variant",
+    "code": "sp.bar(variant=\"radial_flow\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-radial-flow-light.webp",
+      "dark": "/assets/charts/bar-radial-flow-dark.webp"
+    },
+    "order": 7,
+    "extra": {
+      "variant": "radial_flow",
+      "total": 17
+    }
+  },
+  "bar-spiral": {
+    "group": "variants",
+    "name": "bar-spiral",
+    "title": "spiral",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "Bar chart family drawn with the spiral variant",
+    "code": "sp.bar(variant=\"spiral\")",
+    "width": 520,
+    "height": 396,
+    "images": {
+      "light": "/assets/charts/bar-spiral-light.webp",
+      "dark": "/assets/charts/bar-spiral-dark.webp"
+    },
+    "order": 6,
+    "extra": {
+      "variant": "spiral",
+      "total": 17
+    }
+  }
+}

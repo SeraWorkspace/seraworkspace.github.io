@@ -1,0 +1,82 @@
+{% import "macros.html.j2" as ui %}
+{% set site = "https://seraworkspace.github.io/" %}
+{% set docs = "https://seraworkspace.github.io/Sera-workspace/" %}
+{% set repo = "https://github.com/SeraWorkspace/Sera-workspace" %}
+{% set catalog = facts.catalog %}
+{% set release = facts.release %}
+{% set title = "SeraPlot – Rust charting library: Python, JS, C#, Java, C++" %}
+{% set description = "SeraPlot: Rust charting library for Python, JavaScript, C#, Java, C++. " ~ catalog.families ~ " interactive chart families, offline HTML. A Plotly and Matplotlib alternative." %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="keywords" content="SeraPlot, sera plot, seraplot python, Rust charting library, Python charts, JavaScript charts, WebAssembly charts, C# charts, Java charts, C++ charts, interactive charts, offline HTML charts, 3D charts, maps, Plotly alternative, Matplotlib alternative">
+  <meta name="author" content="SeraWorkspace">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ site }}">
+
+  <meta name="theme-color" content="#e1e1db" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161923" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="sitemap" type="application/xml" href="{{ site }}sitemap.xml">
+
+  <link rel="preload" href="/fonts/sera-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ visuals.hero[0].images.plate }}" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/site.css">
+
+  <meta property="og:site_name" content="SeraPlot">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ site }}assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ site }}assets/og.png">
+  <meta name="twitter:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="application/ld+json">
+{{ ui.structured_data(site, docs, repo, facts, description) }}
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  {% include "partials/masthead.html.j2" %}
+
+  <main id="content">
+    {% include "partials/hero.html.j2" %}
+    {% include "partials/scope.html.j2" %}
+    {% include "partials/catalog.html.j2" %}
+    {% include "partials/methods.html.j2" %}
+    {% include "partials/themes.html.j2" %}
+    {% include "partials/languages.html.j2" %}
+    {% include "partials/output.html.j2" %}
+    {% include "partials/interaction.html.j2" %}
+    {% include "partials/performance.html.j2" %}
+    {% include "partials/core.html.j2" %}
+    {% include "partials/tooling.html.j2" %}
+    {% include "partials/community.html.j2" %}
+  </main>
+
+  {% include "partials/footer.html.j2" %}
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

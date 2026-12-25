@@ -1,40 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SeraPlot — fast charts for Python, JavaScript, C#, C++ and Java, built in Rust</title>
-<meta name="description" content="SeraPlot is a free, MIT-licensed charting engine written in Rust for Python, JavaScript/WebAssembly, C#, C++ and Java: 60+ chart families, 3D charts, maps and live Pulse charts rendered to self-contained HTML.">
-<meta name="keywords" content="SeraPlot, Sera, charts, data visualization, Rust, Python charts, JavaScript charts, WebAssembly, C# charts, C++ charts, Java charts, 3D charts, maps, plotly alternative, matplotlib alternative">
-<meta name="author" content="SeraWorkspace">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://seraworkspace.github.io/">
-<meta name="theme-color" content="#e1e1db" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161923" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="sitemap" type="application/xml" href="https://seraworkspace.github.io/sitemap.xml">
-<link rel="preload" href="/fonts/open-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/open-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:site_name" content="SeraPlot">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://seraworkspace.github.io/">
-<meta property="og:title" content="SeraPlot — fast charts for Python, JavaScript, C#, C++ and Java, built in Rust">
-<meta property="og:description" content="Free, MIT-licensed charting engine written in Rust: 60+ chart families, 3D charts, maps and live Pulse charts, with a desktop studio, a VS Code extension and notebooks.">
-<meta property="og:image" content="https://seraworkspace.github.io/assets/og.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="SeraPlot charts: a stacked area chart, a chord diagram and a lollipop chart">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SeraPlot — fast charts for Python, JavaScript, C#, C++ and Java, built in Rust">
-<meta name="twitter:description" content="Free, MIT-licensed charting engine written in Rust: 60+ chart families, 3D charts, maps and live Pulse charts.">
-<meta name="twitter:image" content="https://seraworkspace.github.io/assets/og.png">
-<meta name="twitter:image:alt" content="SeraPlot charts: a stacked area chart, a chord diagram and a lollipop chart">
-<script type="application/ld+json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeraPlot – Rust charting library: Python, JS, C#, Java, C++</title>
+  <meta name="description" content="SeraPlot: Rust charting library for Python, JavaScript, C#, Java, C++. 107 interactive chart families, offline HTML. A Plotly and Matplotlib alternative.">
+  <meta name="keywords" content="SeraPlot, sera plot, seraplot python, Rust charting library, Python charts, JavaScript charts, WebAssembly charts, C# charts, Java charts, C++ charts, interactive charts, offline HTML charts, 3D charts, maps, Plotly alternative, Matplotlib alternative">
+  <meta name="author" content="SeraWorkspace">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://seraworkspace.github.io/">
+
+  <meta name="theme-color" content="#e1e1db" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161923" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="sitemap" type="application/xml" href="https://seraworkspace.github.io/sitemap.xml">
+
+  <link rel="preload" href="/fonts/sera-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/charts/hero-map-plate.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/site.css">
+
+  <meta property="og:site_name" content="SeraPlot">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seraworkspace.github.io/">
+  <meta property="og:title" content="SeraPlot – Rust charting library: Python, JS, C#, Java, C++">
+  <meta property="og:description" content="SeraPlot: Rust charting library for Python, JavaScript, C#, Java, C++. 107 interactive chart families, offline HTML. A Plotly and Matplotlib alternative.">
+  <meta property="og:image" content="https://seraworkspace.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SeraPlot – Rust charting library: Python, JS, C#, Java, C++">
+  <meta name="twitter:description" content="SeraPlot: Rust charting library for Python, JavaScript, C#, Java, C++. 107 interactive chart families, offline HTML. A Plotly and Matplotlib alternative.">
+  <meta name="twitter:image" content="https://seraworkspace.github.io/assets/og.png">
+  <meta name="twitter:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -50,7 +58,6 @@
         "width": 512,
         "height": 512
       },
-      "description": "SeraWorkspace builds Sera, a pure-Rust data ecosystem: the SeraPlot charting engine, SeraML and SeraDFrame, with the Sera Desktop studio and a VS Code extension.",
       "sameAs": [
         "https://github.com/SeraWorkspace",
         "https://github.com/SeraWorkspace/Sera-workspace",
@@ -65,30 +72,50 @@
       "@type": "WebSite",
       "@id": "https://seraworkspace.github.io/#website",
       "name": "SeraPlot",
+      "alternateName": [
+        "Sera Plot",
+        "seraplot"
+      ],
       "url": "https://seraworkspace.github.io/",
       "inLanguage": "en",
-      "publisher": { "@id": "https://seraworkspace.github.io/#organization" }
+      "publisher": {
+        "@id": "https://seraworkspace.github.io/#organization"
+      }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://seraworkspace.github.io/#seraplot",
       "name": "SeraPlot",
-      "alternateName": "Sera",
+      "alternateName": [
+        "Sera Plot",
+        "seraplot"
+      ],
       "url": "https://seraworkspace.github.io/",
+      "description": "SeraPlot: Rust charting library for Python, JavaScript, C#, Java, C++. 107 interactive chart families, offline HTML. A Plotly and Matplotlib alternative.",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Data visualization library",
       "operatingSystem": "Windows, macOS, Linux",
-      "description": "Charting engine written in Rust for Python, JavaScript/WebAssembly, C#, C++ and Java: 60+ chart families, 3D charts, maps and live Pulse charts rendered to self-contained HTML.",
-      "image": "https://seraworkspace.github.io/assets/og.png",
-      "screenshot": "https://seraworkspace.github.io/assets/hero.webp",
-      "softwareHelp": "https://seraworkspace.github.io/Sera-workspace/",
+      "softwareVersion": "2.8.9.post5",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
       "downloadUrl": "https://pypi.org/project/seraplot/",
       "installUrl": "https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html",
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://seraworkspace.github.io/Sera-workspace/"
+      },
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "programmingLanguage": ["Rust", "Python", "JavaScript", "C#", "C++", "Java"],
-      "publisher": { "@id": "https://seraworkspace.github.io/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://seraworkspace.github.io/assets/og.png",
+      "screenshot": "https://seraworkspace.github.io/assets/og.png",
+      "publisher": {
+        "@id": "https://seraworkspace.github.io/#organization"
+      },
       "sameAs": [
         "https://github.com/SeraWorkspace/Sera-workspace",
         "https://pypi.org/project/seraplot/",
@@ -96,241 +123,1754 @@
         "https://www.nuget.org/packages/SeraPlot",
         "https://central.sonatype.com/artifact/io.github.feur25/seraplot"
       ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://seraworkspace.github.io/#source",
+      "name": "SeraPlot source code",
+      "codeRepository": "https://github.com/SeraWorkspace/Sera-workspace",
+      "programmingLanguage": [
+        "Rust",
+        "Python",
+        "JavaScript",
+        "C#",
+        "Java",
+        "C++"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": {
+        "@id": "https://seraworkspace.github.io/#seraplot"
+      }
     }
   ]
 }
-</script>
-<style>
-@font-face{font-family:"Open Sans";font-style:normal;font-weight:400;font-display:swap;src:local("Open Sans Regular"),local("OpenSans-Regular"),url("/fonts/open-sans-400.woff2") format("woff2")}
-@font-face{font-family:"Open Sans";font-style:normal;font-weight:700;font-display:swap;src:local("Open Sans Bold"),local("OpenSans-Bold"),url("/fonts/open-sans-700.woff2") format("woff2")}
-:root{
-  --bg:#e1e1db;
-  --surface:#fdf7f5;
-  --surface-2:#f6edea;
-  --border:#d3bcb3;
-  --fg:#262625;
-  --muted:#5f5a55;
-  --brand:#08285c;
-  --blue:#2b5faf;
-  --gold:#caab6d;
-  --gold-ink:#8a6a2e;
-  --links:#21628a;
-  --bar:#3b2e2a;
-  --bar-fg:#e6e2dc;
-  --bar-active:#e69f67;
-  --code-bg:#f6edea;
-  --shadow:0 18px 40px -28px rgba(8,40,92,.45);
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#161923;
-    --surface:#1d2130;
-    --surface-2:#232838;
-    --border:#33394f;
-    --fg:#d4d5e2;
-    --muted:#9a9cb3;
-    --brand:#dbe4f7;
-    --blue:#6f9be0;
-    --gold:#caab6d;
-    --gold-ink:#d8bd85;
-    --links:#6fb3db;
-    --bar:#282d3f;
-    --bar-fg:#c8c9db;
-    --bar-active:#6fb3db;
-    --code-bg:#111420;
-    --shadow:0 18px 40px -28px rgba(0,0,0,.8);
-  }
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
-a{color:var(--links);text-underline-offset:2px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:6px;z-index:2}
-.skip:focus{left:8px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-header.top{background:var(--bar);color:var(--bar-fg)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:var(--bar-fg);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:.01em}
-.brand img{width:36px;height:36px}
-nav.main ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
-nav.main a{color:var(--bar-fg);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
-nav.main a:hover{color:var(--bar-active);border-bottom-color:var(--bar-active)}
-.hero{padding:64px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
-.eyebrow{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
-h1{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.12;color:var(--brand);letter-spacing:-.01em}
-.lead{margin:22px 0 0;font-size:19px;color:var(--fg);max-width:36em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--blue)}
-.btn.primary{background:var(--blue);color:#fff}
-.btn.primary:hover{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.ghost{color:var(--blue);background:transparent}
-.btn.ghost:hover{background:var(--surface)}
-@media (prefers-color-scheme:dark){.btn.primary{color:#0d1424}.btn.primary:hover{background:var(--brand);color:#0d1424}}
-.install{margin-top:28px;display:grid;gap:8px;max-width:30em}
-.install code{display:block;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:"Source Code Pro",ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14.5px;color:var(--fg);overflow-x:auto;white-space:nowrap}
-.install code span{color:var(--muted);user-select:none}
-.shot{margin:0}
-.shot img{display:block;width:100%;height:auto;border-radius:18px}
-.shot figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
-section{padding:44px 0}
-h2{margin:0 0 8px;font-size:28px;line-height:1.25;color:var(--brand)}
-.sub{margin:0 0 26px;color:var(--muted);max-width:46em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 6px;font-size:19px;color:var(--brand)}
-.card h3 a{color:inherit;text-decoration:none}
-.card h3 a:hover{text-decoration:underline}
-.card p{margin:0 0 12px;color:var(--fg)}
-.card .more{font-weight:700;font-size:15px}
-.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.lang{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-.lang strong{display:block;color:var(--brand);font-size:17px}
-.lang code{display:block;margin:8px 0;font-family:"Source Code Pro",ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;background:var(--code-bg);border-radius:6px;padding:6px 9px;overflow-wrap:anywhere}
-.lang a{font-size:14.5px;font-weight:700}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.facts li{background:var(--surface-2);border-radius:12px;padding:16px 18px}
-.facts b{display:block;font-size:26px;color:var(--brand);line-height:1.2}
-.facts span{color:var(--muted);font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.links a{display:inline-block;padding:8px 14px;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);text-decoration:none;font-weight:700;font-size:15px;color:var(--brand)}
-.links a:hover{border-color:var(--gold)}
-footer{margin-top:28px;background:var(--bar);color:var(--bar-fg);padding:32px 0;font-size:14.5px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer a{color:var(--bar-fg)}
-footer ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
-@media (max-width:860px){
-  .hero{padding:40px 0 24px}
-  .hero .wrap{grid-template-columns:1fr;gap:32px}
-}
-</style>
+
+  </script>
 </head>
+
 <body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="https://seraworkspace.github.io/" aria-label="SeraPlot home">
-      <img src="/assets/icon-192.png" alt="" width="36" height="36">SeraPlot
+  <a class="skip" href="#content">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="https://seraworkspace.github.io/">
+      <img src="/assets/icon-192.png" alt="" width="32" height="32">
+      <span>SeraPlot</span>
     </a>
-    <nav class="main" aria-label="Main">
-      <ul>
-        <li><a href="https://seraworkspace.github.io/Sera-workspace/">Docs</a></li>
-        <li><a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">Showcase</a></li>
-        <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html">Sera Desktop</a></li>
-        <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/vscode.html">VS Code</a></li>
-        <li><a href="https://github.com/SeraWorkspace/notebook-sera">Notebooks</a></li>
-        <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub</a></li>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#output">Output</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#tooling">Tooling</a></li>
       </ul>
     </nav>
+
+    <div class="masthead-actions">
+      <a class="button button-quiet" href="https://seraworkspace.github.io/Sera-workspace/">Docs</a>
+      <a class="button button-quiet" href="https://github.com/SeraWorkspace/Sera-workspace">GitHub</a>
+    </div>
+
+    <details class="menu">
+      <summary class="menu-toggle">
+        <span>Menu</span>
+      </summary>
+
+      <nav class="menu-panel" aria-label="Main, small screens">
+        <ul>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#languages">Languages</a></li>
+          <li><a href="#output">Output</a></li>
+          <li><a href="#performance">Performance</a></li>
+          <li><a href="#tooling">Tooling</a></li>
+          <li><a href="https://seraworkspace.github.io/Sera-workspace/">Documentation</a></li>
+          <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub repository</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
-<main id="content">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Official site of SeraPlot and Sera</p>
-        <h1>Fast charts for Python, JavaScript, C#, C++ and Java, built in Rust</h1>
-        <p class="lead">SeraPlot is one Rust engine behind every binding: 60+ chart families, 3D charts, maps and live Pulse charts, rendered to self-contained HTML that opens anywhere. It is free and MIT-licensed, and it ships with a desktop studio, a VS Code extension and ready-to-run notebooks.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://seraworkspace.github.io/Sera-workspace/">Read the docs</a>
-          <a class="btn ghost" href="https://github.com/SeraWorkspace/Sera-workspace">Star on GitHub</a>
+
+  <main id="content">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">
+        <span class="hero-kicker">SeraPlot, the Rust charting library</span>
+        Every kind of chart, from one Rust engine.
+      </h1>
+
+      <p class="hero-lead">
+        107 chart families and 774 variants in 2D, in 3D and on maps,
+        called the same way from Python, JavaScript, C#, Java and C++.
+        Each chart is one self-contained HTML file that opens anywhere, even offline.
+      </p>
+
+      <div class="install" data-tabs>
+        <p class="install-title" id="install-title">Install</p>
+
+        <div class="tab-list" role="tablist" aria-labelledby="install-title" hidden>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-python"
+            aria-controls="install-python"
+            aria-selected="true"
+>Python</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-javascript"
+            aria-controls="install-javascript"
+            aria-selected="false"
+tabindex="-1">JavaScript</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-csharp"
+            aria-controls="install-csharp"
+            aria-selected="false"
+tabindex="-1">C#</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-java"
+            aria-controls="install-java"
+            aria-selected="false"
+tabindex="-1">Java</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="tab-cpp"
+            aria-controls="install-cpp"
+            aria-selected="false"
+tabindex="-1">C++</button>
         </div>
-        <div class="install" aria-label="Install">
-          <code><span>$ </span>pip install seraplot</code>
-          <code><span>$ </span>npm install seraplot</code>
+
+        <div class="install-list">
+          <div
+            class="install-panel"
+            id="install-python"
+            role="tabpanel"
+            aria-labelledby="tab-python">
+            <span class="install-name">Python</span>
+            <code class="install-command is-shell">pip install seraplot</code>
+            <button class="copy" type="button" data-copy="pip install seraplot">Copy</button>
+            <a class="install-registry" href="https://pypi.org/project/seraplot/">seraplot on PyPI</a>
+          </div>
+          <div
+            class="install-panel"
+            id="install-javascript"
+            role="tabpanel"
+            aria-labelledby="tab-javascript">
+            <span class="install-name">JavaScript</span>
+            <code class="install-command is-shell">npm install seraplot</code>
+            <button class="copy" type="button" data-copy="npm install seraplot">Copy</button>
+            <a class="install-registry" href="https://www.npmjs.com/package/seraplot">seraplot on npm</a>
+          </div>
+          <div
+            class="install-panel"
+            id="install-csharp"
+            role="tabpanel"
+            aria-labelledby="tab-csharp">
+            <span class="install-name">C#</span>
+            <code class="install-command is-shell">dotnet add package SeraPlot</code>
+            <button class="copy" type="button" data-copy="dotnet add package SeraPlot">Copy</button>
+            <a class="install-registry" href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a>
+          </div>
+          <div
+            class="install-panel"
+            id="install-java"
+            role="tabpanel"
+            aria-labelledby="tab-java">
+            <span class="install-name">Java</span>
+            <code class="install-command">io.github.feur25:seraplot</code>
+            <button class="copy" type="button" data-copy="io.github.feur25:seraplot">Copy</button>
+            <a class="install-registry" href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">io.github.feur25:seraplot on Maven Central</a>
+          </div>
+          <div
+            class="install-panel"
+            id="install-cpp"
+            role="tabpanel"
+            aria-labelledby="tab-cpp">
+            <span class="install-name">C++</span>
+            <code class="install-command">#include &#34;chart.hpp&#34;</code>
+            <button class="copy" type="button" data-copy="#include &#34;chart.hpp&#34;">Copy</button>
+            <a class="install-registry" href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">seraplot.g.h on GitHub</a>
+          </div>
         </div>
       </div>
-      <figure class="shot">
-        <img src="/assets/hero.webp" width="720" height="600" alt="Three SeraPlot charts: a spline area chart, a bar chart of bindings by language and a donut chart of chart families" fetchpriority="high">
-        <figcaption>Rendered by SeraPlot from Python.</figcaption>
+
+      <div class="hero-actions">
+        <a class="button button-primary" href="https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html">Get started</a>
+        <a class="button button-secondary" href="#catalog">Browse the catalog</a>
+      </div>
+    </div>
+
+    <figure class="plate">
+      <div class="plate-grid">
+        <div class="plate-cell plate-cell-1">
+          <picture>
+  <img
+    src="/assets/charts/hero-map-plate.webp"
+    width="1200"
+    height="627"
+    sizes="(min-width: 1000px) 620px, 100vw"
+    alt="SeraPlot flow map: arcs between twelve trade hubs on a dark world map"
+    fetchpriority="high"
+    decoding="async">
+</picture>
+
+          <code class="plate-code">sp.flow_map(variant=&#34;arc&#34;)</code>
+        </div>
+        <div class="plate-cell plate-cell-2">
+          <picture>
+  <img
+    src="/assets/charts/hero-globe-plate.webp"
+    width="600"
+    height="491"
+    sizes="(min-width: 1000px) 620px, 100vw"
+    alt="SeraPlot 3D globe with pins standing on fifteen cities"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code class="plate-code">sp.globe3d()</code>
+        </div>
+        <div class="plate-cell plate-cell-3">
+          <picture>
+  <img
+    src="/assets/charts/hero-chord-plate.webp"
+    width="600"
+    height="491"
+    sizes="(min-width: 1000px) 620px, 100vw"
+    alt="SeraPlot chord diagram of exchanges between five world regions"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code class="plate-code">sp.chord()</code>
+        </div>
+      </div>
+
+      <figcaption class="plate-caption">
+        Rendered by seraplot 2.8.9.post5 from Python. Sample data.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section scope" aria-labelledby="scope-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="scope-label">At a glance</p>
+  <h2 id="scope-title">Everything SeraPlot covers</h2>
+  <p class="lead">One engine holds the whole catalog, the methods that dress it, the themes, the exports and the checks that keep it honest. Each number below is read from the seraplot 2.8.9.post5 release.</p>
+</header>
+
+
+    <ul class="scope-grid">
+      <li class="scope-cell">
+        <a class="scope-link" href="#catalog">
+          <span class="scope-value">107</span>
+          <span class="scope-unit">chart families</span>
+        </a>
+        <p class="scope-detail">46 in 2D, 46 in 3D, 15 on maps</p>
+        <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.chart_variants()">Source: sp.chart_variants()</a>
+
+      </li>
+      <li class="scope-cell">
+        <a class="scope-link" href="#variants">
+          <span class="scope-value">774</span>
+          <span class="scope-unit">variants</span>
+        </a>
+        <p class="scope-detail">2,218 variant aliases, so the name you think of works</p>
+        <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.chart_variants()">Source: sp.chart_variants()</a>
+
+      </li>
+      <li class="scope-cell">
+        <a class="scope-link" href="#methods">
+          <span class="scope-value">160</span>
+          <span class="scope-unit">chart methods</span>
+        </a>
+        <p class="scope-detail">486 method names with their aliases, all chainable</p>
+        <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.docs()">Source: sp.docs()</a>
+
+      </li>
+      <li class="scope-cell">
+        <a class="scope-link" href="#themes">
+          <span class="scope-value">10</span>
+          <span class="scope-unit">built-in themes</span>
+        </a>
+        <p class="scope-detail">plus one global config for palette, fonts and grid</p>
+        <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.chart_themes()">Source: sp.chart_themes()</a>
+
+      </li>
+      <li class="scope-cell">
+        <a class="scope-link" href="#languages">
+          <span class="scope-value">5</span>
+          <span class="scope-unit">languages</span>
+        </a>
+        <p class="scope-detail">Python, JavaScript, C#, Java and C++</p>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace" title="PyPI, npm, NuGet and Maven Central">Source: PyPI, npm, NuGet and Maven Central</a>
+
+      </li>
+      <li class="scope-cell">
+        <a class="scope-link" href="#output">
+          <span class="scope-value">11</span>
+          <span class="scope-unit">export formats</span>
+        </a>
+        <p class="scope-detail">HTML, SVG, PNG, PDF, DOCX, GIF, MP4, WEBM, MOV, MKV and AVI</p>
+        <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: dir(sp.Chart)">Source: dir(sp.Chart)</a>
+
+      </li>
+      <li class="scope-cell">
+        <a class="scope-link" href="#catalog">
+          <span class="scope-value">193</span>
+          <span class="scope-unit">map region sets</span>
+        </a>
+        <p class="scope-detail">4,215 regions, from countries to provinces</p>
+        <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.map_regions()">Source: sp.map_regions()</a>
+
+      </li>
+      <li class="scope-cell">
+        <a class="scope-link" href="#performance">
+          <span class="scope-value">28</span>
+          <span class="scope-unit">audit checks</span>
+        </a>
+        <p class="scope-detail">run on every chart and variant, on Linux and Windows</p>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/metric.rs" title="Chart audit on Sera-workspace main">Source: Chart audit on Sera-workspace main</a>
+
+      </li>
+    </ul>
+
+    <div class="check">
+      <p class="check-title">Count them yourself</p>
+<pre class="code"><code>&gt;&gt;&gt; import seraplot as sp
+&gt;&gt;&gt; len(sp.chart_variants())
+107
+&gt;&gt;&gt; sum(len(f["variants"]) for f in sp.chart_variants().values())
+774</code></pre>
+    </div>
+  </div>
+</section>
+<section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="catalog-label">Catalog</p>
+  <h2 id="catalog-title">107 chart families, in 2D, in 3D and on maps</h2>
+  <p class="lead">46 2D families, 46 3D families and 15 map families, with 193 built-in region sets from world countries down to states and provinces. Every tile opens its page in the docs.</p>
+</header>
+
+
+    <ul class="gallery">
+      <li class="tile tile-wide">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html">
+          <picture>
+  <source srcset="/assets/charts/flow-map-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/flow-map-light.webp"
+    width="1280"
+    height="640"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Flow map of a world map with weighted arcs between twelve trade hubs"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Flow map</span>
+            <span class="tile-kind">Map</span>
+          </span>
+          <code class="tile-code">sp.flow_map(variant=&#34;arc&#34;)</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/3d/scatter3d.html">
+          <picture>
+  <source srcset="/assets/charts/scatter-3d-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/scatter-3d-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="3D scatter plot of three point clusters inside a rotatable box"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Scatter 3D</span>
+            <span class="tile-kind">3D</span>
+          </span>
+          <code class="tile-code">sp.scatter3d()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/violin.html">
+          <picture>
+  <source srcset="/assets/charts/violin-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/violin-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Violin plot of three distributions with their box and median marks"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Violin</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.violin(variant=&#34;box&#34;)</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/sankey.html">
+          <picture>
+  <source srcset="/assets/charts/sankey-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/sankey-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Sankey diagram of a sign-up funnel from four channels to paid accounts"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Sankey</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.sankey()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/dendrogram.html">
+          <picture>
+  <source srcset="/assets/charts/dendrogram-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/dendrogram-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Radial dendrogram of clustered nodes inside soft group halos"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Dendrogram</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.dendrogram()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/candlestick.html">
+          <picture>
+  <source srcset="/assets/charts/candlestick-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/candlestick-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Candlestick chart of forty-eight days of prices"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Candlestick</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.candlestick()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/hexbin.html">
+          <picture>
+  <source srcset="/assets/charts/hexbin-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/hexbin-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Hexagonal binning of four thousand correlated points with a colour scale"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Hexbin</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.hexbin()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/choropleth.html">
+          <picture>
+  <source srcset="/assets/charts/choropleth-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/choropleth-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Choropleth of the United States with states shaded in population bins"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Choropleth</span>
+            <span class="tile-kind">Map</span>
+          </span>
+          <code class="tile-code">sp.choropleth(map=&#34;usa_states&#34;)</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/3d/pie3d.html">
+          <picture>
+  <source srcset="/assets/charts/pie-3d-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/pie-3d-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="3D pie chart of four order channels, tilted on its stand"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Pie 3D</span>
+            <span class="tile-kind">3D</span>
+          </span>
+          <code class="tile-code">sp.pie3d()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/ridgeline.html">
+          <picture>
+  <source srcset="/assets/charts/ridgeline-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/ridgeline-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Ridgeline of response-time distributions for each day of the week"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Ridgeline</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.ridgeline()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/radar.html">
+          <picture>
+  <source srcset="/assets/charts/radar-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/radar-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Radar chart comparing two filled profiles on five axes"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Radar</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.radar(variant=&#34;filled&#34;)</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/cartogram.html">
+          <picture>
+  <source srcset="/assets/charts/cartogram-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/cartogram-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Dorling cartogram with one circle per country sized by its value"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Dorling cartogram</span>
+            <span class="tile-kind">Map</span>
+          </span>
+          <code class="tile-code">sp.cartogram(variant=&#34;dorling&#34;)</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/venn.html">
+          <picture>
+  <source srcset="/assets/charts/venn-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/venn-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Venn diagram of three overlapping sets"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Venn diagram</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.venn()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/waterfall.html">
+          <picture>
+  <source srcset="/assets/charts/waterfall-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/waterfall-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Waterfall chart walking from a start value through four changes to an end value"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Waterfall</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.waterfall()</code>
+        </a>
+      </li>
+      <li class="tile">
+        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/wordcloud.html">
+          <picture>
+  <source srcset="/assets/charts/wordcloud-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/wordcloud-light.webp"
+    width="760"
+    height="624"
+    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
+    alt="Word cloud with the largest words rust, python, plot and data"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <span class="tile-meta">
+            <span class="tile-title">Word cloud</span>
+            <span class="tile-kind">2D</span>
+          </span>
+          <code class="tile-code">sp.wordcloud()</code>
+        </a>
+      </li>
+    </ul>
+
+    <p class="note">
+      <span>Sample data, rendered by seraplot 2.8.9.post5.</span>
+      <a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">See every family in the showcase</a>
+    </p>
+
+    <div class="subsection" id="variants">
+      <div class="subsection-copy">
+        <h3>One family, 17 looks</h3>
+        <p>
+          A variant changes how a family draws the same data. The bar family alone has
+          17 of them, and the catalog counts 774 in all.
+          Pick one with <code>variant=</code>, or by any of its 2,218 aliases.
+        </p>
+        <a class="more" href="https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html">All bar variants in the docs</a>
+      </div>
+
+      <ul class="strip">
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-basic-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-basic-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the basic variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>basic</code>
+        </li>
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-grouped-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-grouped-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the grouped variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>grouped</code>
+        </li>
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-grouped-stacked-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-grouped-stacked-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the grouped stacked variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>grouped stacked</code>
+        </li>
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-pictogram-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-pictogram-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the pictogram variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>pictogram</code>
+        </li>
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-circular-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-circular-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the circular variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>circular</code>
+        </li>
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-population-pyramid-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-population-pyramid-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the population pyramid variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>population pyramid</code>
+        </li>
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-spiral-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-spiral-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the spiral variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>spiral</code>
+        </li>
+        <li class="strip-item">
+          <picture>
+  <source srcset="/assets/charts/bar-radial-flow-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/bar-radial-flow-light.webp"
+    width="520"
+    height="396"
+    sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 46vw"
+    alt="Bar chart family drawn with the radial flow variant"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>radial flow</code>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection subsection-twins" id="twins">
+      <div class="subsection-copy">
+        <h3>Most 2D families have a 3D twin</h3>
+        <p>
+          44 of the 46 2D families have a 3D twin that takes the same data.
+          Drag to orbit, scroll to zoom, double-click to reset the camera.
+        </p>
+        <a class="more" href="https://seraworkspace.github.io/Sera-workspace/charts/3d/index.html">Browse the 3D charts</a>
+      </div>
+
+      <div class="twins">
+        <figure class="twin">
+          <picture>
+  <source srcset="/assets/charts/twin-2d-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/twin-2d-light.webp"
+    width="760"
+    height="570"
+    sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw"
+    alt="Grouped bar chart of three products over four quarters"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <figcaption><code>sp.bar(&#34;Sales&#34;, variant=&#34;grouped&#34;, ...)</code></figcaption>
+        </figure>
+        <figure class="twin">
+          <picture>
+  <source srcset="/assets/charts/twin-3d-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/twin-3d-light.webp"
+    width="760"
+    height="570"
+    sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw"
+    alt="The same grouped bars extruded as 3D prisms"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <figcaption><code>sp.bar3d(&#34;Sales&#34;, variant=&#34;grouped&#34;, ...)</code></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section methods" id="methods" aria-labelledby="methods-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="methods-label">Chart methods</p>
+  <h2 id="methods-title">160 methods to annotate, measure and explain</h2>
+  <p class="lead">Annotations, statistics, forecasting, labels, layout and interaction, one call at a time. Every method returns a new chart, so the calls chain, and the same names work in every language.</p>
+</header>
+
+
+    <div class="compare">
+      <figure class="compare-before">
+        <p class="compare-label">Before</p>
+        <picture>
+  <source srcset="/assets/charts/method-before-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/method-before-light.webp"
+    width="760"
+    height="461"
+    sizes="(min-width: 1100px) 420px, 100vw"
+    alt="Plain bar chart of orders per month"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <figcaption><code>chart = sp.bar(&#34;Orders per month&#34;, labels=months, values=orders)</code></figcaption>
+      </figure>
+
+      <ul class="compare-after">
+        <li class="compare-item">
+          <p class="compare-label">Annotations</p>
+          <picture>
+  <source srcset="/assets/charts/method-annotate-max-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/method-annotate-max-light.webp"
+    width="760"
+    height="461"
+    sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 100vw"
+    alt="The same bar chart after chart.annotate_max(label=&#34;best month&#34;)"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>chart.annotate_max(label=&#34;best month&#34;)</code>
+        </li>
+        <li class="compare-item">
+          <p class="compare-label">Trends</p>
+          <picture>
+  <source srcset="/assets/charts/method-trendline-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/method-trendline-light.webp"
+    width="760"
+    height="461"
+    sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 100vw"
+    alt="The same bar chart after chart.trendline()"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>chart.trendline()</code>
+        </li>
+        <li class="compare-item">
+          <p class="compare-label">Statistics</p>
+          <picture>
+  <source srcset="/assets/charts/method-reference-band-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/method-reference-band-light.webp"
+    width="760"
+    height="461"
+    sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 100vw"
+    alt="The same bar chart after chart.reference_band(low=350, high=450)"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>chart.reference_band(low=350, high=450)</code>
+        </li>
+        <li class="compare-item">
+          <p class="compare-label">Statistics</p>
+          <picture>
+  <source srcset="/assets/charts/method-moving-average-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/method-moving-average-light.webp"
+    width="760"
+    height="461"
+    sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 100vw"
+    alt="The same bar chart after chart.moving_average(window=3)"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>chart.moving_average(window=3)</code>
+        </li>
+        <li class="compare-item">
+          <p class="compare-label">Emphasis</p>
+          <picture>
+  <source srcset="/assets/charts/method-highlight-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/method-highlight-light.webp"
+    width="760"
+    height="461"
+    sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 100vw"
+    alt="The same bar chart after chart.highlight(index=6)"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>chart.highlight(index=6)</code>
+        </li>
+        <li class="compare-item">
+          <p class="compare-label">Labels</p>
+          <picture>
+  <source srcset="/assets/charts/method-callout-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/method-callout-light.webp"
+    width="760"
+    height="461"
+    sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 100vw"
+    alt="The same bar chart after chart.callout(index=3, text=&#34;spring promo&#34;)"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <code>chart.callout(index=3, text=&#34;spring promo&#34;)</code>
+        </li>
+      </ul>
+    </div>
+
+    <p class="note">
+      <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.docs()">Source: sp.docs()</a>
+
+      <a class="more" href="https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html">Explore all 160 chart methods</a>
+    </p>
+  </div>
+</section>
+<section class="section themes" id="themes" aria-labelledby="themes-title">
+  <div class="wrap themes-grid">
+    <div class="themes-copy">
+      <header class="section-head">
+  <p class="label" id="themes-label">Themes and config</p>
+  <h2 id="themes-title">10 themes, one global config</h2>
+  <p class="lead">Switch the whole look of a chart with one keyword, or set palette, fonts and grid once for every chart that follows.</p>
+</header>
+
+
+<pre class="code"><code>import seraplot as sp
+
+sp.bar(
+    "Sales by region",
+    labels=regions,
+    values=sales,
+    theme="aurora",
+)</code></pre>
+
+      <a class="more" href="https://seraworkspace.github.io/Sera-workspace/config/themes.html">Themes and global config in the docs</a>
+    </div>
+
+    <ul class="swatches">
+      <li class="swatch">
+        <picture>
+  <img
+    src="/assets/charts/theme-none-light.webp"
+    width="520"
+    height="371"
+    sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
+    alt="The same bar chart drawn with the default theme"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <code>theme="none"</code>
+      </li>
+      <li class="swatch">
+        <picture>
+  <img
+    src="/assets/charts/theme-deluxe-light.webp"
+    width="520"
+    height="371"
+    sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
+    alt="The same bar chart drawn with the deluxe theme"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <code>theme="deluxe"</code>
+      </li>
+      <li class="swatch">
+        <picture>
+  <img
+    src="/assets/charts/theme-prism-light.webp"
+    width="520"
+    height="371"
+    sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
+    alt="The same bar chart drawn with the prism theme"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <code>theme="prism"</code>
+      </li>
+      <li class="swatch">
+        <picture>
+  <img
+    src="/assets/charts/theme-aurora-light.webp"
+    width="520"
+    height="371"
+    sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
+    alt="The same bar chart drawn with the aurora theme"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <code>theme="aurora"</code>
+      </li>
+      <li class="swatch">
+        <picture>
+  <img
+    src="/assets/charts/theme-inferno-light.webp"
+    width="520"
+    height="371"
+    sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
+    alt="The same bar chart drawn with the inferno theme"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <code>theme="inferno"</code>
+      </li>
+      <li class="swatch">
+        <picture>
+  <img
+    src="/assets/charts/theme-frost-light.webp"
+    width="520"
+    height="371"
+    sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw"
+    alt="The same bar chart drawn with the frost theme"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <code>theme="frost"</code>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="section languages" id="languages" aria-labelledby="languages-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="languages-label">Languages</p>
+  <h2 id="languages-title">One API in 5 languages</h2>
+  <p class="lead">The same Rust core is compiled into the Python extension, the WebAssembly package and the native library behind C#, Java and C++. Chart names, variants and methods are the same everywhere, and so is the chart you get.</p>
+</header>
+
+
+    <div class="polyglot">
+      <div class="snippets" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Languages" hidden>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-python"
+            aria-controls="code-python"
+            aria-selected="true"
+>Python</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-javascript"
+            aria-controls="code-javascript"
+            aria-selected="false"
+tabindex="-1">JavaScript</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-csharp"
+            aria-controls="code-csharp"
+            aria-selected="false"
+tabindex="-1">C#</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-java"
+            aria-controls="code-java"
+            aria-selected="false"
+tabindex="-1">Java</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="code-tab-cpp"
+            aria-controls="code-cpp"
+            aria-selected="false"
+tabindex="-1">C++</button>
+        </div>
+
+        <div class="snippet-list">
+          <div
+            class="snippet"
+            id="code-python"
+            role="tabpanel"
+            aria-labelledby="code-tab-python">
+            <p class="snippet-head">
+              <span class="snippet-name">Python</span>
+              <a href="https://pypi.org/project/seraplot/">seraplot on PyPI</a>
+            </p>
+<pre class="code"><code>import seraplot as sp
+
+sp.bar(
+    &#34;Revenue by quarter&#34;,
+    labels=[&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
+    values=[24, 38, 17, 42],
+).save(&#34;chart.html&#34;)</code></pre>
+          </div>
+          <div
+            class="snippet"
+            id="code-javascript"
+            role="tabpanel"
+            aria-labelledby="code-tab-javascript">
+            <p class="snippet-head">
+              <span class="snippet-name">JavaScript</span>
+              <a href="https://www.npmjs.com/package/seraplot">seraplot on npm</a>
+            </p>
+<pre class="code"><code>const sp = require(&#34;seraplot&#34;);
+
+sp.call(&#34;bar&#34;, JSON.stringify({
+  title: &#34;Revenue by quarter&#34;,
+  labels: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
+  values: [24, 38, 17, 42],
+})).save(&#34;chart.html&#34;);</code></pre>
+          </div>
+          <div
+            class="snippet"
+            id="code-csharp"
+            role="tabpanel"
+            aria-labelledby="code-tab-csharp">
+            <p class="snippet-head">
+              <span class="snippet-name">C#</span>
+              <a href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a>
+            </p>
+<pre class="code"><code>using SeraPlot;
+
+Api.Call(&#34;Bar&#34;, &#34;&#34;&#34;
+{&#34;title&#34;: &#34;Revenue by quarter&#34;,
+ &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
+ &#34;values&#34;: [24, 38, 17, 42]}
+&#34;&#34;&#34;).Save(&#34;chart.html&#34;);</code></pre>
+          </div>
+          <div
+            class="snippet"
+            id="code-java"
+            role="tabpanel"
+            aria-labelledby="code-tab-java">
+            <p class="snippet-head">
+              <span class="snippet-name">Java</span>
+              <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">io.github.feur25:seraplot on Maven Central</a>
+            </p>
+<pre class="code"><code>import io.github.feur25.seraplot.*;
+
+try (Chart chart = Api.call(&#34;bar&#34;, &#34;&#34;&#34;
+    {&#34;title&#34;: &#34;Revenue by quarter&#34;,
+     &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
+     &#34;values&#34;: [24, 38, 17, 42]}&#34;&#34;&#34;)) {
+    chart.save(&#34;chart.html&#34;);
+}</code></pre>
+          </div>
+          <div
+            class="snippet"
+            id="code-cpp"
+            role="tabpanel"
+            aria-labelledby="code-tab-cpp">
+            <p class="snippet-head">
+              <span class="snippet-name">C++</span>
+              <a href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">seraplot.g.h on GitHub</a>
+            </p>
+<pre class="code"><code>#include &#34;chart.hpp&#34;
+
+int main() {
+    seraplot::Chart chart(seraplot::call_by_name(&#34;bar&#34;, R&#34;({
+        &#34;title&#34;: &#34;Revenue by quarter&#34;,
+        &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
+        &#34;values&#34;: [24, 38, 17, 42]})&#34;));
+    chart.save(&#34;chart.html&#34;);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <figure class="window">
+        <p class="window-bar">
+          <span class="window-name">chart.html</span>
+          <span class="window-meta">one file, no CDN</span>
+        </p>
+
+        <div class="window-viewport">
+          <iframe
+            class="window-frame"
+            src="/demos/revenue-by-quarter.html"
+            title="Live SeraPlot bar chart of revenue by quarter, with tooltips"
+            loading="lazy"
+            width="900"
+            height="480"></iframe>
+        </div>
+
+        <figcaption>
+          The file every snippet writes. Hover a bar: the tooltip is part of the file.
+          <a href="/demos/revenue-by-quarter.html">Open it on its own</a>.
+        </figcaption>
       </figure>
     </div>
   </div>
-
-  <section aria-labelledby="facts">
-    <div class="wrap">
-      <h2 id="facts">One engine, every language</h2>
-      <p class="sub">The charts are computed and drawn in Rust, then handed to your language as a finished HTML/SVG document. No JavaScript bundle to ship, no server to run.</p>
-      <ul class="facts">
-        <li><b>60+</b><span>2D chart families, each with variants</span></li>
-        <li><b>24</b><span>3D chart types</span></li>
-        <li><b>193</b><span>map region sets for choropleths and globes</span></li>
-        <li><b>5</b><span>languages: Python, JavaScript, C#, C++, Java</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="tools">
-    <div class="wrap">
-      <h2 id="tools">The Sera toolbox</h2>
-      <p class="sub">Write charts in code, explore data in a studio, or start from a notebook.</p>
-      <div class="grid">
-        <article class="card">
-          <h3><a href="https://seraworkspace.github.io/Sera-workspace/">Documentation</a></h3>
-          <p>Every chart family with live previews, parameters, chart methods, themes and a WebAssembly playground, in English and French.</p>
-          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html">Install SeraPlot</a>
-        </article>
-        <article class="card">
-          <h3><a href="https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html">Sera Desktop</a></h3>
-          <p>The SeraPlot data studio for Windows, macOS and Linux: open a file, clean it, chart it and share it, offline and with no account.</p>
-          <a class="more" href="https://github.com/SeraWorkspace/sera-desktop/releases">Download Sera Desktop</a>
-        </article>
-        <article class="card">
-          <h3><a href="https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode">VS Code extension</a></h3>
-          <p>Live preview for Python, JavaScript, TypeScript and C#, a chart studio, a theme studio, a gallery, snippets and a playground.</p>
-          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/tooling/vscode.html">Extension guide</a>
-        </article>
-        <article class="card">
-          <h3><a href="https://github.com/SeraWorkspace/notebook-sera">Notebooks</a></h3>
-          <p>One Jupyter notebook per chart method, plus canvas compositions and saved configurations, ready to open in Colab.</p>
-          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html">Browse chart methods</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="install">
-    <div class="wrap">
-      <h2 id="install">Install for your language</h2>
-      <p class="sub">The same charts and the same options in every binding.</p>
-      <div class="langs">
-        <div class="lang"><strong>Python</strong><code>pip install seraplot</code><a href="https://pypi.org/project/seraplot/">seraplot on PyPI</a></div>
-        <div class="lang"><strong>JavaScript / WebAssembly</strong><code>npm install seraplot</code><a href="https://www.npmjs.com/package/seraplot">seraplot on npm</a></div>
-        <div class="lang"><strong>C# / .NET</strong><code>dotnet add package SeraPlot</code><a href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a></div>
-        <div class="lang"><strong>Java</strong><code>io.github.feur25:seraplot</code><a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">seraplot on Maven Central</a></div>
-        <div class="lang"><strong>C++</strong><code>#include "seraplot.g.h"</code><a href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">C++ binding guide</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="community">
-    <div class="wrap">
-      <h2 id="community">Community</h2>
-      <p class="sub">Questions, ideas and chart requests are welcome. SeraPlot is built in the open.</p>
-      <ul class="links">
-        <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub repository</a></li>
-        <li><a href="https://github.com/SeraWorkspace/Sera-workspace/discussions">Discussions</a></li>
-        <li><a href="https://github.com/SeraWorkspace/Sera-workspace/issues">Report an issue</a></li>
-        <li><a href="https://github.com/SeraWorkspace/Sera-workspace/releases">Releases</a></li>
-        <li><a href="https://github.com/SeraWorkspace">SeraWorkspace on GitHub</a></li>
-        <li><a href="https://seraworkspace.github.io/Sera-workspace/about/support.html">Support the project</a></li>
-      </ul>
-    </div>
-  </section>
-</main>
-<footer>
+</section>
+<section class="section output" id="output" aria-labelledby="output-title">
   <div class="wrap">
-    <p style="margin:0">SeraPlot is MIT-licensed. © SeraWorkspace.</p>
-    <ul>
-      <li><a href="https://seraworkspace.github.io/Sera-workspace/">Docs</a></li>
-      <li><a href="https://pypi.org/project/seraplot/">PyPI</a></li>
-      <li><a href="https://www.npmjs.com/package/seraplot">npm</a></li>
-      <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub</a></li>
-      <li><a href="https://seraworkspace.github.io/sitemap.xml">Sitemap</a></li>
+    <header class="section-head">
+  <p class="label" id="output-label">Output</p>
+  <h2 id="output-title">One file that opens anywhere</h2>
+  <p class="lead">A SeraPlot chart is a finished document, not a recipe for a browser to cook. Save it, mail it, open it on a plane: the drawing, the tooltips, the zoom and the legend travel inside the file.</p>
+</header>
+
+
+    <dl class="outputs">
+      <div class="output-row">
+        <dt><code>chart.save("chart.html")</code></dt>
+        <dd>
+          One self-contained HTML file, about 34.9 KB for a bar chart, with no CDN and no server.
+          <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
+
+        </dd>
+      </div>
+
+      <div class="output-row">
+        <dt><code>chart.html</code></dt>
+        <dd>The markup as a string, to embed the chart in your own page, report or web app.</dd>
+      </div>
+
+      <div class="output-row">
+        <dt><code>chart.export_svg("chart.svg")</code></dt>
+        <dd>
+          Files in 11 formats: HTML, SVG, PNG, PDF, DOCX, GIF, MP4, WEBM, MOV, MKV and AVI.
+          <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: dir(sp.Chart)">Source: dir(sp.Chart)</a>
+
+        </dd>
+      </div>
+
+      <div class="output-row">
+        <dt><code>chart</code> in a notebook</dt>
+        <dd>
+          The chart displays inline in Jupyter, VS Code and Colab cells.
+          <a href="https://seraworkspace.github.io/Sera-workspace/config/auto-display.html">Auto display</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="section interaction" id="interaction" aria-labelledby="interaction-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="interaction-label">Interactivity</p>
+  <h2 id="interaction-title">Hover, zoom and follow the data</h2>
+  <p class="lead">Interaction ships inside the chart file as a few kilobytes of script, so it works wherever the file is opened.</p>
+</header>
+
+
+    <ul class="loops">
+      <li class="loop">
+        <picture>
+  <source srcset="/assets/charts/loop-hover-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-hover-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-hover-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/loop-hover-light.webp"
+    width="640"
+    height="389"
+    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
+    alt="Cursor sweeping a line chart while a crosshair follows it"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <div class="loop-copy">
+          <h3>Hover</h3>
+          <p>A crosshair follows the cursor, and every mark carries its own tooltip.</p>
+          <code>chart.crosshair()</code>
+          <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
+        </div>
+      </li>
+      <li class="loop">
+        <picture>
+  <source srcset="/assets/charts/loop-zoom-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-zoom-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-zoom-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/loop-zoom-light.webp"
+    width="640"
+    height="389"
+    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
+    alt="Scatter plot of 1,200 points zooming in under the mouse wheel"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <div class="loop-copy">
+          <h3>Zoom and pan</h3>
+          <p>Scroll to zoom, drag to pan, double-click to reset.</p>
+          <code>chart.zoom()</code>
+          <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
+        </div>
+      </li>
+      <li class="loop">
+        <picture>
+  <source srcset="/assets/charts/loop-linked-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-linked-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-linked-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/loop-linked-light.webp"
+    width="640"
+    height="389"
+    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
+    alt="Hovering a sankey node lights up every flow connected to it"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <div class="loop-copy">
+          <h3>Linked highlight</h3>
+          <p>Hover a node and every flow attached to it lights up.</p>
+          <code>chart.hover_family()</code>
+          <a class="more" href="/demos/follow-a-flow.html">Try it live</a>
+        </div>
+      </li>
+      <li class="loop">
+        <picture>
+  <source srcset="/assets/charts/loop-live-dark-still.webp" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)">
+  <source srcset="/assets/charts/loop-live-light-still.webp" media="(prefers-reduced-motion: reduce)">
+  <source srcset="/assets/charts/loop-live-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/loop-live-light.webp"
+    width="640"
+    height="389"
+    sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 100vw"
+    alt="Line chart scrolling as new readings arrive"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        <div class="loop-copy">
+          <h3>Live data</h3>
+          <p>Sera Pulse pushes new points into a chart that is already on screen.</p>
+          <code>chart.push(x, y)</code>
+          <a class="more" href="https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html">Sera Pulse in the docs</a>
+        </div>
+      </li>
     </ul>
   </div>
+</section>
+<section class="section performance" id="performance" aria-labelledby="performance-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="performance-label">Performance</p>
+  <h2 id="performance-title">Fast on big data, checked on every change</h2>
+  <p class="lead">The numbers come from the benchmark suite run at v2.8.9.post5: 3,516 cold runs in Docker containers limited to one, two and three CPUs, up to 1,000,000 points.</p>
+</header>
+
+
+    <ul class="figures">
+      <li class="figure">
+        <span class="figure-value">0.19<span class="figure-unit"> ms</span></span>
+        <span class="figure-label">to build a bar chart and write it to disk</span>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
+
+      </li>
+      <li class="figure">
+        <span class="figure-value">34.9<span class="figure-unit"> KB</span></span>
+        <span class="figure-label">for that self-contained file</span>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
+
+      </li>
+      <li class="figure">
+        <span class="figure-value">8<span class="figure-unit"> ms</span></span>
+        <span class="figure-label">to import the library</span>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
+
+      </li>
+      <li class="figure">
+        <span class="figure-value">28<span class="figure-unit"> MB</span></span>
+        <span class="figure-label">median peak memory of a cold run</span>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
+
+      </li>
+    </ul>
+
+    <div class="pillars">
+      <article class="pillar">
+        <h3>Large data</h3>
+        <p>
+          Above a threshold set per family, a native canvas renderer takes over from SVG.
+          <code>max_points</code> caps what reaches the page, and <code>chart.downsample()</code>
+          keeps the shape of a long series with a fraction of its points, using LTTB.
+        </p>
+        <a class="more" href="https://seraworkspace.github.io/Sera-workspace/config/downsample.html">Downsampling in the docs</a>
+      </article>
+
+      <article class="pillar">
+        <h3>A chart audit with every pull request</h3>
+        <p>
+          28 measured claims hold every family and every variant to a budget:
+          build time, file size, memory, allocations, valid markup, visible marks.
+          They run at 1k, 100k and 1m points on
+          Linux and Windows. The audit is compiled into the test build only,
+          so the package you install carries none of it.
+        </p>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/metric.rs" title="Chart audit on Sera-workspace main">Source: Chart audit on Sera-workspace main</a>
+
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section core" id="core" aria-labelledby="core-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="core-label">Rust core</p>
+  <h2 id="core-title">No runtime between your data and the chart</h2>
+  <p class="lead">Every binding calls the same compiled engine. It lays the chart out and draws it, then hands back finished markup with a small inline script for the interaction. There is no plotting runtime to ship, no server to run and no CDN to reach.</p>
+</header>
+
+
+    <figure class="diagram">
+      <picture>
+  <source srcset="/assets/charts/pipeline-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/pipeline-light.webp"
+    width="1200"
+    height="560"
+    sizes="(min-width: 1100px) 1100px, 100vw"
+    alt="Sankey diagram drawn with SeraPlot: Python, JavaScript, C#, Java, C++ flow into one Rust core, which writes HTML, SVG, PNG, PDF, GIF, MP4 and notebook output"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+      <figcaption>This diagram is a SeraPlot sankey chart, drawn from the languages and export formats of the 2.8.9.post5 release.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section tooling" id="tooling" aria-labelledby="tooling-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="tooling-label">Tooling</p>
+  <h2 id="tooling-title">A studio, an editor extension, notebooks and live docs</h2>
+  <p class="lead">SeraPlot is a library first. Around it sit the tools that make it quick to use day to day.</p>
+</header>
+
+
+    <article class="product product-desktop">
+      <div class="product-copy">
+        <h3>Sera Desktop</h3>
+        <p>
+          A data studio for Windows, macOS and Linux. Open a CSV, Parquet, Excel or SQLite file,
+          clean it in steps, chart it with every SeraPlot family, build linked dashboards and run
+          notebooks and pipelines. Offline, with no account.
+        </p>
+        <ul class="links-inline">
+          <li><a href="https://github.com/SeraWorkspace/sera-desktop/releases">Download Sera Desktop</a></li>
+          <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html">Sera Desktop guide</a></li>
+        </ul>
+      </div>
+
+      <figure class="product-shot product-shot-main">
+        <picture>
+  <img
+    src="/assets/charts/desktop-chart-light.webp"
+    width="1280"
+    height="732"
+    sizes="(min-width: 1100px) 760px, 100vw"
+    alt="Sera Desktop in its dark theme: a 3D bar chart of revenue by region, with the datasets, processes and scripts on the left and the chart catalog on the right"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+      </figure>
+
+      <div class="product-pair">
+        <figure class="product-shot">
+          <picture>
+  <img
+    src="/assets/charts/desktop-dashboard-light.webp"
+    width="960"
+    height="549"
+    sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw"
+    alt="Sera Desktop dashboard where selecting East in the bar chart highlights it in the pie and line charts"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <figcaption>Linked selection across a dashboard</figcaption>
+        </figure>
+
+        <figure class="product-shot">
+          <picture>
+  <img
+    src="/assets/charts/desktop-notebook-light.webp"
+    width="960"
+    height="549"
+    sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw"
+    alt="Sera Desktop notebook running Python cells that end in a SeraPlot bar chart"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+          <figcaption>Notebooks with charts inline</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <div class="tool-row">
+      <article class="tool">
+        <figure class="product-shot">
+          <picture>
+  <img
+    src="/assets/charts/vscode-preview-light.webp"
+    width="1080"
+    height="574"
+    sizes="(min-width: 1100px) 560px, 100vw"
+    alt="VS Code with the SeraPlot quick actions panel and a live preview of the chart defined in the open Python file"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+        </figure>
+        <h3>VS Code extension</h3>
+        <p>
+          Live preview of the charts in a Python, JavaScript, TypeScript or C# file, a chart studio,
+          a theme studio, a gallery, snippets and a WebAssembly playground.
+        </p>
+        <ul class="links-inline">
+          <li><a href="https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode">Install from the Marketplace</a></li>
+          <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/vscode.html">Extension guide</a></li>
+        </ul>
+      </article>
+
+      <article class="tool">
+        <h3>Notebooks</h3>
+        <p>
+          129 notebooks, one per chart method, plus canvas compositions
+          and saved configurations. Open one in Colab and run it in the browser.
+        </p>
+        <ul class="links-inline">
+          <li><a class="badge" href="https://colab.research.google.com/github/SeraWorkspace/notebook-sera/blob/main/canva/canvas_compositions.ipynb">Open in Colab</a></li>
+          <li><a href="https://github.com/SeraWorkspace/notebook-sera">notebook-sera on GitHub</a></li>
+        </ul>
+
+        <h3>Live documentation</h3>
+        <p>
+          Every family has a page with live previews of its variants, its parameters and examples
+          in each language, in English and French.
+        </p>
+        <ul class="links-inline">
+          <li><a href="https://seraworkspace.github.io/Sera-workspace/">Read the documentation</a></li>
+          <li><a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">Open the showcase</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section community" id="community" aria-labelledby="community-title">
+  <div class="wrap community-grid">
+    <header class="section-head">
+  <p class="label" id="community-label">Open source</p>
+  <h2 id="community-title">MIT licensed, built in the open</h2>
+  <p class="lead">SeraPlot is free for any use. Questions, chart requests and pull requests are welcome.</p>
+</header>
+
+
+    <div class="community-lists">
+      <ul class="channels">
+        <li>
+          <a href="https://github.com/SeraWorkspace/Sera-workspace">
+            <span class="channel-label">Source code</span>
+            <span class="channel-place">SeraWorkspace/Sera-workspace on GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SeraWorkspace/Sera-workspace/discussions">
+            <span class="channel-label">Questions and ideas</span>
+            <span class="channel-place">GitHub Discussions</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SeraWorkspace/Sera-workspace/issues">
+            <span class="channel-label">Bugs and chart requests</span>
+            <span class="channel-place">GitHub Issues</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SeraWorkspace/Sera-workspace/releases">
+            <span class="channel-label">Release notes</span>
+            <span class="channel-place">GitHub Releases</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://seraworkspace.github.io/Sera-workspace/about/support.html">
+            <span class="channel-label">Support the project</span>
+            <span class="channel-place">Sponsoring and contact</span>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="packages">
+        <li>
+          <a href="https://pypi.org/project/seraplot/">
+            <span class="package-name">seraplot</span>
+            <span class="package-place">Python, PyPI</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.npmjs.com/package/seraplot">
+            <span class="package-name">seraplot</span>
+            <span class="package-place">JavaScript, npm</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.nuget.org/packages/SeraPlot">
+            <span class="package-name">SeraPlot</span>
+            <span class="package-place">C#, NuGet</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">
+            <span class="package-name">io.github.feur25:seraplot</span>
+            <span class="package-place">Java, Maven Central</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">
+            <span class="package-name">seraplot.g.h</span>
+            <span class="package-place">C++, GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+  </main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="brand">
+        <img src="/assets/icon-192.png" alt="" width="28" height="28">
+        <span>SeraPlot</span>
+      </p>
+      <p>Interactive charts in Rust for Python, JavaScript, C#, Java and C++. MIT licensed.</p>
+      <p class="footer-build">
+        Built from seraplot 2.8.9.post5, released 2026-12-17.
+      </p>
+    </div>
+
+    <nav class="footer-column" aria-label="Library">
+      <p class="footer-heading">Library</p>
+      <ul>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/">Documentation</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/getting-started/installation.html">Installation</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">Chart showcase</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html">Chart methods</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-column" aria-label="Packages">
+      <p class="footer-heading">Packages</p>
+      <ul>
+        <li><a href="https://pypi.org/project/seraplot/">PyPI</a></li>
+        <li><a href="https://www.npmjs.com/package/seraplot">npm</a></li>
+        <li><a href="https://www.nuget.org/packages/SeraPlot">NuGet</a></li>
+        <li><a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">Maven Central</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-column" aria-label="Tools">
+      <p class="footer-heading">Tools</p>
+      <ul>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/desktop.html">Sera Desktop</a></li>
+        <li><a href="https://seraworkspace.github.io/Sera-workspace/tooling/vscode.html">VS Code extension</a></li>
+        <li><a href="https://github.com/SeraWorkspace/notebook-sera">Notebooks</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-column" aria-label="Project">
+      <p class="footer-heading">Project</p>
+      <ul>
+        <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub</a></li>
+        <li><a href="https://github.com/SeraWorkspace/Sera-workspace/discussions">Discussions</a></li>
+        <li><a href="https://github.com/SeraWorkspace">SeraWorkspace</a></li>
+        <li><a href="https://seraworkspace.github.io/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </nav>
+  </div>
 </footer>
+
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>

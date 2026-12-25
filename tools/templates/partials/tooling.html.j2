@@ -1,0 +1,86 @@
+{% import "macros.html.j2" as ui %}
+{% set shots = {} %}
+{% for entry in visuals.tooling %}
+{% set _ = shots.update({entry.name: entry}) %}
+{% endfor %}
+{% set colab = "https://colab.research.google.com/github/SeraWorkspace/notebook-sera/blob/main/canva/canvas_compositions.ipynb" %}
+<section class="section tooling" id="tooling" aria-labelledby="tooling-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "tooling",
+      "Tooling",
+      "A studio, an editor extension, notebooks and live docs",
+      "SeraPlot is a library first. Around it sit the tools that make it quick to use day to day."
+    ) }}
+
+    <article class="product product-desktop">
+      <div class="product-copy">
+        <h3>Sera Desktop</h3>
+        <p>
+          A data studio for Windows, macOS and Linux. Open a CSV, Parquet, Excel or SQLite file,
+          clean it in steps, chart it with every SeraPlot family, build linked dashboards and run
+          notebooks and pipelines. Offline, with no account.
+        </p>
+        <ul class="links-inline">
+          <li><a href="https://github.com/SeraWorkspace/sera-desktop/releases">Download Sera Desktop</a></li>
+          <li><a href="{{ docs }}tooling/desktop.html">Sera Desktop guide</a></li>
+        </ul>
+      </div>
+
+      <figure class="product-shot product-shot-main">
+        {{ ui.picture(shots["desktop-chart"], sizes="(min-width: 1100px) 760px, 100vw") }}
+      </figure>
+
+      <div class="product-pair">
+        <figure class="product-shot">
+          {{ ui.picture(shots["desktop-dashboard"], sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw") }}
+          <figcaption>Linked selection across a dashboard</figcaption>
+        </figure>
+
+        <figure class="product-shot">
+          {{ ui.picture(shots["desktop-notebook"], sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw") }}
+          <figcaption>Notebooks with charts inline</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <div class="tool-row">
+      <article class="tool">
+        <figure class="product-shot">
+          {{ ui.picture(shots["vscode-preview"], sizes="(min-width: 1100px) 560px, 100vw") }}
+        </figure>
+        <h3>VS Code extension</h3>
+        <p>
+          Live preview of the charts in a Python, JavaScript, TypeScript or C# file, a chart studio,
+          a theme studio, a gallery, snippets and a WebAssembly playground.
+        </p>
+        <ul class="links-inline">
+          <li><a href="https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode">Install from the Marketplace</a></li>
+          <li><a href="{{ docs }}tooling/vscode.html">Extension guide</a></li>
+        </ul>
+      </article>
+
+      <article class="tool">
+        <h3>Notebooks</h3>
+        <p>
+          {{ facts.notebooks.methods }} notebooks, one per chart method, plus canvas compositions
+          and saved configurations. Open one in Colab and run it in the browser.
+        </p>
+        <ul class="links-inline">
+          <li><a class="badge" href="{{ colab }}">Open in Colab</a></li>
+          <li><a href="https://github.com/SeraWorkspace/notebook-sera">notebook-sera on GitHub</a></li>
+        </ul>
+
+        <h3>Live documentation</h3>
+        <p>
+          Every family has a page with live previews of its variants, its parameters and examples
+          in each language, in English and French.
+        </p>
+        <ul class="links-inline">
+          <li><a href="{{ docs }}">Read the documentation</a></li>
+          <li><a href="{{ docs }}showcase.html">Open the showcase</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
