@@ -46,6 +46,13 @@ def report(failure: str) -> str:
     return f"error: {failure}"
 
 
+def warning(message: str) -> str:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return f"::warning title=Downloads charts::{message}"
+
+    return f"warning: {message}"
+
+
 def collect(args: argparse.Namespace) -> int:
     today = datetime.now(timezone.utc).date().isoformat()
     collection = Collection(today=today)
@@ -67,9 +74,12 @@ def render(args: argparse.Namespace) -> int:
     try:
         written = Renderer(folder=CHARTS, sp=seraplot).render(figures)
     except MissingFeature as missing:
-        print(f"charts kept as they are: {missing}", file=sys.stderr)
+        print(warning(f"charts kept as they are: {missing}"), file=sys.stderr)
 
-        return 0 if args.if_supported else 1
+        if not args.if_supported:
+            return 1
+
+        written = []
 
     page = Page(root=ROOT, history=history, figures=figures).render()
 
