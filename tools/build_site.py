@@ -1,8 +1,9 @@
 import argparse
+import os
 import sys
 from pathlib import Path
 
-from sitegen.facts import Collector, Facts
+from sitegen.facts import Collector, Facts, Failure
 from sitegen.scene import Paths
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -10,11 +11,21 @@ ROOT = Path(__file__).resolve().parent.parent
 FACTS = ROOT / "data" / "facts.json"
 
 
+def headline(failure: Failure) -> str:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return f"::error title=Fact source {failure.source} failed::{failure.message}"
+
+    return f"error: fact source {failure}"
+
+
 def collect(args: argparse.Namespace) -> int:
     collector = Collector()
     facts = collector.run()
     facts.save(FACTS)
     print(f"{len(facts.entries)} facts written to {FACTS.relative_to(ROOT).as_posix()}")
+
+    for failure in collector.failures:
+        print(headline(failure), file=sys.stderr)
 
     return 1 if args.strict and collector.failures else 0
 
