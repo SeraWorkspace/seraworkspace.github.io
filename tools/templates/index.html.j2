@@ -29,7 +29,7 @@
 
   <link rel="preload" href="/fonts/sera-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ visuals.hero[0].images.plate }}" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="{{ visuals.hero[0].images.plate }}" as="image" type="image/webp" media="(min-width: 1000px)" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
 
   <meta property="og:site_name" content="SeraPlot">
@@ -39,15 +39,15 @@
   <meta property="og:description" content="{{ description }}">
   <meta property="og:image" content="{{ site }}assets/og.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SeraPlot: a stacked area, a donut and a bar chart rendered by SeraPlot, with the counts of chart families, variants and chart methods">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
   <meta name="twitter:image" content="{{ site }}assets/og.png">
-  <meta name="twitter:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+  <meta name="twitter:image:alt" content="SeraPlot: a stacked area, a donut and a bar chart rendered by SeraPlot, with the counts of chart families, variants and chart methods">
 
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
@@ -69,6 +69,7 @@
     {% include "partials/languages.html.j2" %}
     {% include "partials/output.html.j2" %}
     {% include "partials/interaction.html.j2" %}
+    {% include "partials/pulse.html.j2" %}
     {% include "partials/performance.html.j2" %}
     {% include "partials/core.html.j2" %}
     {% include "partials/tooling.html.j2" %}

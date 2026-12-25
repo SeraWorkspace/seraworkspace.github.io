@@ -75,7 +75,7 @@ int main() {
               <span class="snippet-name">{{ language.name }}</span>
               <a href="{{ language.url }}">{{ language.package }} on {{ language.registry }}</a>
             </p>
-<pre class="code"><code>{{ snippets[language.id] }}</code></pre>
+<pre class="code"><code>{{ snippets[language.id] | colour(language.id) }}</code></pre>
           </div>
           {% endfor %}
         </div>

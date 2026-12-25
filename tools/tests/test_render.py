@@ -156,3 +156,23 @@ def test_rendering_is_stable(tmp_path: Path) -> None:
     shutil.copy(FIXTURES / "visuals.json", again / "visuals.json")
 
     assert build(again).read_text(encoding="utf-8") == first
+
+
+def test_pulse_video_loads_on_demand(tmp_path: Path) -> None:
+    html = build(tmp_path).read_text(encoding="utf-8")
+    video = re.search(r"<video[^>]*>", html).group()
+
+    for attribute in ("controls", "muted", "playsinline", 'preload="none"', "poster="):
+        assert attribute in video
+
+    assert "autoplay" not in video
+    assert 'type="video/webm"' in html
+    assert 'type="video/mp4"' in html
+
+
+def test_code_is_highlighted_at_build_time(tmp_path: Path) -> None:
+    html = build(tmp_path).read_text(encoding="utf-8")
+
+    assert '<span class="kn">import</span>' in html
+    assert '<span class="nf">bar</span>' in html
+    assert "Count them yourself" not in html

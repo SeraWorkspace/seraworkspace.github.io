@@ -9,14 +9,14 @@
         "Switch the whole look of a chart with one keyword, or set palette, fonts and grid once for every chart that follows."
       ) }}
 
-<pre class="code"><code>import seraplot as sp
+<pre class="code"><code>{% filter colour("python") %}import seraplot as sp
 
 sp.bar(
     "Sales by region",
     labels=regions,
     values=sales,
     theme="{{ facts.themes.names[3] if facts.themes.names | length > 3 else facts.themes.names[0] }}",
-)</code></pre>
+){% endfilter %}</code></pre>
 
       <a class="more" href="{{ docs }}config/themes.html">Themes and global config in the docs</a>
     </div>

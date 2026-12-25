@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, ClassVar, TypeVar
 
-from .encode import WebP
+from .encode import Video, WebP
 from .facts import Facts
 from .studio import Move, Shot, Studio
 from .theme import DARK, LIGHT, Theme
@@ -44,6 +44,10 @@ class Paths:
     @property
     def demos(self) -> Path:
         return self.root / "demos"
+
+    @property
+    def videos(self) -> Path:
+        return self.root / "assets" / "video"
 
     @property
     def manifest(self) -> Path:
@@ -198,6 +202,52 @@ class Loop(Scene):
             images[f"{theme.name}-still"] = paths.site(still)
 
         return images
+
+
+class Clip(Scene):
+    video: ClassVar[Video] = Video()
+    poster_from_end: ClassVar[float] = 0.4
+    poster_width: ClassVar[int] = 800
+    poster: ClassVar[WebP] = WebP(quality=64)
+
+    @abstractmethod
+    def feed(self, chart: Any) -> None:
+        raise NotImplementedError
+
+    @abstractmethod
+    def export(self, chart: Any, recording: Path) -> dict[str, Any]:
+        raise NotImplementedError
+
+    def record(self, theme: Theme, paths: Paths) -> Path:
+        recording = paths.scratch / f"{self.key}.spls"
+        raw = paths.scratch / f"{self.key}-raw.mp4"
+        recording.parent.mkdir(parents=True, exist_ok=True)
+        recording.unlink(missing_ok=True)
+
+        chart = self.build(theme, self.frame)
+        chart.record(str(recording))
+        self.feed(chart)
+        chart.stop_record()
+        chart.export_video(str(raw), str(recording), **self.export(chart, recording))
+
+        return raw
+
+    def produce(self, studio: Studio, paths: Paths, encoder: WebP) -> dict[str, str]:
+        theme = self.themes[0]
+        raw = self.record(theme, paths)
+        stem = paths.videos / self.key
+        clips = self.video.encode(raw, stem)
+        moment = max(0.0, self.video.length(raw) - self.poster_from_end)
+        poster = self.poster.still(
+            self.video.poster(raw, at=moment),
+            stem.with_suffix(".webp"),
+            width=self.poster_width,
+        )
+
+        return {
+            **{suffix: paths.site(path) for suffix, path in clips.items()},
+            "poster": paths.site(poster),
+        }
 
 
 class Page(Scene):

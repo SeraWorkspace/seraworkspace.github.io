@@ -37,14 +37,14 @@
   html,
   body {
     margin: 0;
-    width: 1280px;
-    height: 640px;
+    width: 1200px;
+    height: 630px;
     overflow: hidden;
   }
 
   body {
     display: grid;
-    grid-template-columns: 500px 1fr;
+    grid-template-columns: 470px 1fr;
     background: var(--plate);
     color: var(--ink);
     font-family: "IBM Plex Sans", sans-serif;
@@ -54,41 +54,40 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 64px 0 56px 72px;
+    padding: 56px 0 52px 60px;
   }
 
   .brand {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-size: 26px;
-    font-weight: 400;
+    font-size: 24px;
     letter-spacing: 0.01em;
   }
 
   .brand img {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
   }
 
   h1 {
     margin: 0;
     font-family: "Sera Display", serif;
     font-weight: 600;
-    font-size: 58px;
-    line-height: 1.04;
-    letter-spacing: -0.015em;
+    font-size: 48px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
   }
 
   .langs {
-    margin: 22px 0 0;
+    margin: 20px 0 0;
     color: var(--soft);
-    font-size: 21px;
+    font-size: 19px;
   }
 
   .counts {
     display: flex;
-    gap: 34px;
+    gap: 30px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -96,27 +95,39 @@
 
   .counts b {
     display: block;
+    color: var(--accent);
     font-family: "Sera Display", serif;
     font-weight: 600;
-    font-size: 40px;
-    color: var(--accent);
+    font-size: 36px;
   }
 
   .counts span {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 15px;
     color: var(--soft);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
   }
 
   .chart {
-    display: flex;
-    align-items: center;
-    padding-right: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-self: center;
+    gap: 1px;
+    margin: 0 44px 0 12px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--rule);
   }
 
   .chart img {
+    display: block;
     width: 100%;
     height: auto;
+    background: var(--plate);
+  }
+
+  .chart img:first-child {
+    grid-column: 1 / -1;
   }
 </style>
 </head>
@@ -128,8 +139,8 @@
     </div>
 
     <div>
-      <h1>Interactive charts from one Rust engine</h1>
-      <p class="langs">Python · JavaScript · C# · Java · C++</p>
+      <h1>Every kind of chart, from one Rust engine</h1>
+      <p class="langs">{{ facts.languages.list | map(attribute="name") | join(" · ") }}</p>
     </div>
 
     <ul class="counts">
@@ -140,7 +151,9 @@
   </div>
 
   <div class="chart">
-    <img src="/assets/charts/hero-map-plate.webp" alt="">
+    {% for plate in plates %}
+    <img src="{{ plate }}" alt="">
+    {% endfor %}
   </div>
 </body>
 </html>

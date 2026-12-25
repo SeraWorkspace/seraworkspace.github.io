@@ -1,5 +1,22 @@
 {% import "macros.html.j2" as ui %}
-{% set pipeline = visuals.core[0] %}
+{% set bridges = {
+  "python": "Python extension built with PyO3",
+  "javascript": "WebAssembly module",
+  "csharp": "Native library over the C ABI",
+  "java": "Native library over the C ABI",
+  "cpp": "Native library over the C ABI",
+} %}
+{% set steps = [
+  ("Read", "Columns, lists or arrays arrive as one typed call, whatever the language."),
+  ("Lay out", "Scales, axes, legend and labels are measured and placed in Rust."),
+  ("Draw", "Marks become SVG, or canvas past the point count where SVG slows down."),
+  ("Wire", "A few kilobytes of script are inlined for hover, zoom and selection."),
+] %}
+{% set kinds = {
+  "Documents": ["html", "svg", "pdf", "docx"],
+  "Images": ["png", "gif"],
+  "Video": ["mp4", "webm", "mov", "mkv", "avi"],
+} %}
 <section class="section core" id="core" aria-labelledby="core-title">
   <div class="wrap">
     {{ ui.heading(
@@ -9,9 +26,54 @@
       "Every binding calls the same compiled engine. It lays the chart out and draws it, then hands back finished markup with a small inline script for the interaction. There is no plotting runtime to ship, no server to run and no CDN to reach."
     ) }}
 
-    <figure class="diagram">
-      {{ ui.picture(pipeline, sizes="(min-width: 1100px) 1100px, 100vw") }}
-      <figcaption>This diagram is a SeraPlot sankey chart, drawn from the languages and export formats of the {{ release.version }} release.</figcaption>
-    </figure>
+    <ol class="route">
+      <li class="stage">
+        <p class="stage-label"><span class="stage-index">1</span> Your code</p>
+        <ul class="stage-list">
+          {% for language in facts.languages.list %}
+          <li>
+            <span class="stage-name">{{ language.name }}</span>
+            <span class="stage-note">{{ bridges[language.id] if language.id in bridges else language.package }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+
+      <li class="stage stage-core">
+        <p class="stage-label"><span class="stage-index">2</span> One Rust engine</p>
+        <ol class="stage-list">
+          {% for verb, detail in steps %}
+          <li>
+            <span class="stage-name">{{ verb }}</span>
+            <span class="stage-note">{{ detail }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+      </li>
+
+      <li class="stage">
+        <p class="stage-label"><span class="stage-index">3</span> A finished file</p>
+        <ul class="stage-list">
+          {% for kind, members in kinds.items() %}
+          {% set present = members | select("in", facts.output.formats) | list %}
+          {% if present %}
+          <li>
+            <span class="stage-name">{{ kind }}</span>
+            <span class="stage-note">{{ present | map("upper") | join(" · ") }}</span>
+          </li>
+          {% endif %}
+          {% endfor %}
+          <li>
+            <span class="stage-name">Size</span>
+            <span class="stage-note">About {{ facts.bench.file_kb }} KB of HTML for a bar chart, with no CDN.</span>
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <p class="note">
+      <span>Languages and formats are read from the seraplot {{ release.version }} release.</span>
+      {{ ui.source(sources, "bench.file_kb") }}
+    </p>
   </div>
 </section>

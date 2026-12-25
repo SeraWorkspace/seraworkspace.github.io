@@ -78,14 +78,5 @@
       </li>
       {% endfor %}
     </ul>
-
-    <div class="check">
-      <p class="check-title">Count them yourself</p>
-<pre class="code"><code>&gt;&gt;&gt; import seraplot as sp
-&gt;&gt;&gt; len(sp.chart_variants())
-{{ catalog.families }}
-&gt;&gt;&gt; sum(len(f["variants"]) for f in sp.chart_variants().values())
-{{ catalog.variants }}</code></pre>
-    </div>
   </div>
 </section>

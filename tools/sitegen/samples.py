@@ -301,3 +301,148 @@ def pulse_beat(points: int = 60) -> tuple[tuple[str, ...], tuple[float, ...]]:
     )
 
     return tuple(f"{step}s" for step in range(points)), values
+
+
+CHANNELS = ("Search", "Social", "Email", "Direct", "Partners")
+
+
+@cache
+def channel_signups(weeks: int = 26) -> tuple[tuple[str, ...], tuple[tuple[float, ...], ...]]:
+    rng = seeded(13)
+    bases = (420, 260, 180, 150, 90)
+    growth = (0.018, 0.032, 0.006, 0.011, 0.024)
+
+    series = tuple(
+        tuple(
+            round(
+                (
+                    base * (1 + rate) ** week * (1 + 0.08 * math.sin(week / 3.1 + base))
+                    + rng.uniform(-base * 0.04, base * 0.04)
+                )
+                / 1000,
+                3,
+            )
+            for week in range(weeks)
+        )
+        for base, rate in zip(bases, growth)
+    )
+
+    return tuple(f"W{week + 1}" for week in range(weeks)), series
+
+
+@cache
+def channel_share() -> Samples:
+    _, series = channel_signups()
+
+    return Samples(
+        categories=CHANNELS,
+        values=tuple(round(sum(values), 2) for values in series),
+    )
+
+
+@cache
+def channel_growth(span: int = 4) -> Samples:
+    _, series = channel_signups()
+    growth = (round(100 * (sum(values[-span:]) / sum(values[:span]) - 1)) for values in series)
+
+    return Samples(categories=CHANNELS, values=tuple(growth))
+
+
+@cache
+def channel_months(span: int = 4) -> tuple[tuple[str, ...], tuple[tuple[float, ...], ...]]:
+    _, series = channel_signups()
+    count = len(series[0]) // span
+
+    months = tuple(
+        tuple(round(sum(values[month * span : (month + 1) * span]), 2) for month in range(count))
+        for values in series
+    )
+
+    return MONTHS[:count], months
+
+
+CONTINENTS = {
+    "Europe": (78, 9),
+    "Americas": (61, 14),
+    "Asia": (52, 18),
+    "Oceania": (66, 16),
+    "Africa": (31, 12),
+    "Territories": (64, 14),
+}
+
+
+@cache
+def world_index(continents: tuple[tuple[str, tuple[str, ...]], ...]) -> Samples:
+    rng = seeded(29)
+    scores: dict[str, float] = {}
+
+    for continent, codes in continents:
+        centre, spread = CONTINENTS[continent]
+
+        for code in codes:
+            score = rng.gauss(centre, spread)
+            scores.setdefault(code, round(min(98.0, max(6.0, score)), 1))
+
+    return Samples(
+        categories=tuple(scores),
+        values=tuple(scores.values()),
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class Stream:
+    weeks: tuple[float, ...]
+    regions: tuple[str, ...]
+    series: tuple[tuple[float, ...], ...]
+    events: tuple[int, ...]
+
+
+REGIONS = {
+    "Europe": (40.0, 0.22, 5.0, 0.0),
+    "Americas": (28.0, 0.12, 3.0, 1.3),
+    "Asia": (18.0, 0.28, 4.0, 2.1),
+}
+
+CAMPAIGN = (96, 104, 14.0)
+
+DIP = (52, 56, -9.0)
+
+
+@cache
+def region_revenue(weeks: int = 156) -> Stream:
+    rng = seeded(5)
+
+    def lift(week: int, region: str) -> float:
+        start, end, size = CAMPAIGN
+
+        if region == "Europe" and start <= week < end:
+            return size
+
+        start, end, size = DIP
+
+        if region == "Americas" and start <= week < end:
+            return size
+
+        return 0.0
+
+    series = tuple(
+        tuple(
+            round(
+                base
+                + growth * week
+                + swing * math.sin(week / 8.0 + phase)
+                + rng.gauss(0, 1.2)
+                + lift(week, region),
+                2,
+            )
+            for week in range(weeks)
+        )
+        for region, (base, growth, swing, phase) in REGIONS.items()
+    )
+
+    return Stream(
+        weeks=tuple(float(week + 1) for week in range(weeks)),
+        regions=tuple(REGIONS),
+        series=series,
+        events=(DIP[0], CAMPAIGN[0]),
+    )

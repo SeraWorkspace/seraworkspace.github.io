@@ -9,19 +9,21 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from .facts import Facts
+from .highlight import colour
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
 
 REQUIRED_GROUPS = (
     "hero",
+    "maps",
     "gallery",
     "variants",
     "twins",
     "methods",
     "themes",
     "loops",
+    "pulse",
     "demos",
-    "core",
     "tooling",
 )
 
@@ -95,6 +97,7 @@ class Site:
         environment.filters["num"] = number
         environment.filters["listing"] = listing
         environment.filters["json"] = to_json
+        environment.filters["colour"] = colour
 
         return environment
 

@@ -1,69 +1,51 @@
 {
-  "hero-map": {
-    "group": "hero",
-    "name": "hero-map",
+  "explore-a-trace": {
+    "group": "demos",
+    "name": "explore-a-trace",
     "title": "Title",
     "family": "bar",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for hero-map",
-    "code": "sp.flow_map(variant=\"arc\")",
-    "width": 1200,
-    "height": 627,
-    "images": {
-      "plate": "/assets/charts/hero-map-plate.webp"
-    },
-    "order": 1,
-    "extra": {}
-  },
-  "hero-surface": {
-    "group": "hero",
-    "name": "hero-surface",
-    "title": "Title",
-    "family": "bar",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for hero-surface",
+    "alt": "Alt text for explore-a-trace",
     "code": "sp.chart()",
     "width": 760,
     "height": 624,
     "images": {
-      "plate": "/assets/charts/hero-surface-plate.webp"
+      "page": "/demos/explore-a-trace.html"
     },
     "order": 2,
     "extra": {}
   },
-  "hero-stream": {
-    "group": "hero",
-    "name": "hero-stream",
+  "follow-a-flow": {
+    "group": "demos",
+    "name": "follow-a-flow",
     "title": "Title",
     "family": "bar",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for hero-stream",
+    "alt": "Alt text for follow-a-flow",
     "code": "sp.chart()",
     "width": 760,
     "height": 624,
     "images": {
-      "plate": "/assets/charts/hero-stream-plate.webp"
+      "page": "/demos/follow-a-flow.html"
     },
     "order": 3,
     "extra": {}
   },
-  "flow-map": {
-    "group": "gallery",
-    "name": "flow-map",
-    "title": "Flow map",
+  "revenue-by-quarter": {
+    "group": "demos",
+    "name": "revenue-by-quarter",
+    "title": "chart.html",
     "family": "bar",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for flow-map",
+    "alt": "Alt text for revenue-by-quarter",
     "code": "sp.chart()",
-    "width": 1280,
-    "height": 640,
+    "width": 760,
+    "height": 624,
     "images": {
-      "light": "/assets/charts/flow-map-light.webp",
-      "dark": "/assets/charts/flow-map-dark.webp"
+      "page": "/demos/revenue-by-quarter.html"
     },
     "order": 1,
     "extra": {}
@@ -86,138 +68,55 @@
     "order": 2,
     "extra": {}
   },
-  "bar-basic": {
-    "group": "variants",
-    "name": "bar-basic",
-    "title": "basic",
+  "hero-growth": {
+    "group": "hero",
+    "name": "hero-growth",
+    "title": "Bars",
     "family": "bar",
     "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for bar-basic",
-    "code": "sp.chart()",
-    "width": 760,
-    "height": 624,
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/bar.html",
+    "alt": "SeraPlot bar chart of sign-up growth per channel over six months",
+    "code": "sp.bar(show_values=True)",
+    "width": 640,
+    "height": 500,
     "images": {
-      "light": "/assets/charts/bar-basic-light.webp",
-      "dark": "/assets/charts/bar-basic-dark.webp"
+      "plate": "/assets/charts/hero-growth-plate.webp"
     },
-    "order": 1,
-    "extra": {
-      "variant": "basic",
-      "total": 17
-    }
-  },
-  "bar-horizontal": {
-    "group": "variants",
-    "name": "bar-horizontal",
-    "title": "horizontal",
-    "family": "bar",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for bar-horizontal",
-    "code": "sp.chart()",
-    "width": 760,
-    "height": 624,
-    "images": {
-      "light": "/assets/charts/bar-horizontal-light.webp",
-      "dark": "/assets/charts/bar-horizontal-dark.webp"
-    },
-    "order": 2,
-    "extra": {
-      "variant": "horizontal",
-      "total": 17
-    }
-  },
-  "twin-2d": {
-    "group": "twins",
-    "name": "twin-2d",
-    "title": "sp.bar",
-    "family": "bar",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for twin-2d",
-    "code": "sp.chart()",
-    "width": 760,
-    "height": 624,
-    "images": {
-      "light": "/assets/charts/twin-2d-light.webp",
-      "dark": "/assets/charts/twin-2d-dark.webp"
-    },
-    "order": 1,
+    "order": 2100,
     "extra": {}
   },
-  "twin-3d": {
-    "group": "twins",
-    "name": "twin-3d",
-    "title": "sp.bar3d",
-    "family": "bar",
+  "hero-share": {
+    "group": "hero",
+    "name": "hero-share",
+    "title": "Donut",
+    "family": "pie",
     "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for twin-3d",
-    "code": "sp.chart()",
-    "width": 760,
-    "height": 624,
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/pie.html",
+    "alt": "SeraPlot donut chart of each channel's share of sign-ups",
+    "code": "sp.pie(variant=\"donut\")",
+    "width": 640,
+    "height": 500,
     "images": {
-      "light": "/assets/charts/twin-3d-light.webp",
-      "dark": "/assets/charts/twin-3d-dark.webp"
+      "plate": "/assets/charts/hero-share-plate.webp"
     },
-    "order": 2,
+    "order": 2000,
     "extra": {}
   },
-  "method-before": {
-    "group": "methods",
-    "name": "method-before",
-    "title": "Before",
-    "family": "bar",
+  "hero-signups": {
+    "group": "hero",
+    "name": "hero-signups",
+    "title": "Stacked area",
+    "family": "area",
     "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for method-before",
-    "code": "sp.chart()",
-    "width": 760,
-    "height": 624,
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/2d/area.html",
+    "alt": "SeraPlot stacked area chart of weekly sign-ups across five channels",
+    "code": "sp.area(variant=\"stacked\")",
+    "width": 1280,
+    "height": 600,
     "images": {
-      "light": "/assets/charts/method-before-light.webp",
-      "dark": "/assets/charts/method-before-dark.webp"
+      "plate": "/assets/charts/hero-signups-plate.webp"
     },
-    "order": 1,
-    "extra": {}
-  },
-  "method-annotate-max": {
-    "group": "methods",
-    "name": "method-annotate-max",
-    "title": "annotate_max",
-    "family": "bar",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for method-annotate-max",
-    "code": "chart.annotate_max(label=\"best month\")",
-    "width": 760,
-    "height": 624,
-    "images": {
-      "light": "/assets/charts/method-annotate-max-light.webp",
-      "dark": "/assets/charts/method-annotate-max-dark.webp"
-    },
-    "order": 2,
-    "extra": {
-      "method": "annotate_max",
-      "topic": "Annotations"
-    }
-  },
-  "theme-none": {
-    "group": "themes",
-    "name": "theme-none",
-    "title": "default",
-    "family": "bar",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for theme-none",
-    "code": "sp.chart()",
-    "width": 760,
-    "height": 624,
-    "images": {
-      "light": "/assets/charts/theme-none-light.webp"
-    },
-    "order": 1,
+    "order": 1900,
     "extra": {}
   },
   "loop-hover": {
@@ -260,71 +159,154 @@
     "order": 2,
     "extra": {}
   },
-  "revenue-by-quarter": {
-    "group": "demos",
-    "name": "revenue-by-quarter",
-    "title": "chart.html",
+  "map-bubble": {
+    "group": "maps",
+    "name": "map-bubble",
+    "title": "Bubble map",
+    "family": "bubble_map",
+    "kind": "Map",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/bubble-map.html",
+    "alt": "World bubble map with one circle per country sized by its population",
+    "code": "sp.bubble_map()",
+    "width": 1160,
+    "height": 725,
+    "images": {
+      "light": "/assets/charts/map-bubble-light.webp",
+      "dark": "/assets/charts/map-bubble-dark.webp"
+    },
+    "order": 2700,
+    "extra": {}
+  },
+  "map-choropleth": {
+    "group": "maps",
+    "name": "map-choropleth",
+    "title": "Choropleth",
+    "family": "choropleth",
+    "kind": "Map",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/choropleth.html",
+    "alt": "World choropleth with every country shaded in seven quantile classes",
+    "code": "sp.choropleth(map=\"world\", variant=\"binned\")",
+    "width": 1160,
+    "height": 725,
+    "images": {
+      "light": "/assets/charts/map-choropleth-light.webp",
+      "dark": "/assets/charts/map-choropleth-dark.webp"
+    },
+    "order": 2600,
+    "extra": {}
+  },
+  "map-flow": {
+    "group": "maps",
+    "name": "map-flow",
+    "title": "Flow map",
+    "family": "flow_map",
+    "kind": "Map",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html",
+    "alt": "Flow map with tapered ribbons between twelve trade hubs",
+    "code": "sp.flow_map(variant=\"ribbon\")",
+    "width": 1160,
+    "height": 725,
+    "images": {
+      "light": "/assets/charts/map-flow-light.webp",
+      "dark": "/assets/charts/map-flow-dark.webp"
+    },
+    "order": 2900,
+    "extra": {}
+  },
+  "map-globe": {
+    "group": "maps",
+    "name": "map-globe",
+    "title": "Globe",
+    "family": "globe",
+    "kind": "Map 3D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/3d/globe3d.html",
+    "alt": "3D globe with pins standing on fifteen cities",
+    "code": "sp.globe3d()",
+    "width": 1160,
+    "height": 685,
+    "images": {
+      "light": "/assets/charts/map-globe-light.webp",
+      "dark": "/assets/charts/map-globe-dark.webp"
+    },
+    "order": 2800,
+    "extra": {}
+  },
+  "method-annotate-max": {
+    "group": "methods",
+    "name": "method-annotate-max",
+    "title": "annotate_max",
     "family": "bar",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for revenue-by-quarter",
+    "alt": "Alt text for method-annotate-max",
+    "code": "chart.annotate_max(label=\"best month\")",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/method-annotate-max-light.webp",
+      "dark": "/assets/charts/method-annotate-max-dark.webp"
+    },
+    "order": 2,
+    "extra": {
+      "method": "annotate_max",
+      "topic": "Annotations"
+    }
+  },
+  "method-before": {
+    "group": "methods",
+    "name": "method-before",
+    "title": "Before",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for method-before",
     "code": "sp.chart()",
     "width": 760,
     "height": 624,
     "images": {
-      "page": "/demos/revenue-by-quarter.html"
+      "light": "/assets/charts/method-before-light.webp",
+      "dark": "/assets/charts/method-before-dark.webp"
     },
     "order": 1,
     "extra": {}
   },
-  "explore-a-trace": {
-    "group": "demos",
-    "name": "explore-a-trace",
-    "title": "Title",
+  "pulse-revenue": {
+    "group": "pulse",
+    "name": "pulse-revenue",
+    "title": "Weekly revenue, streamed and replayed",
+    "family": "line",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html",
+    "alt": "Sera Pulse replay: weekly revenue for three regions drawn week by week, pausing on the campaign spike in Europe",
+    "code": "chart.export_video(\"revenue.mp4\", \"session.spls\", reveal=True)",
+    "width": 1280,
+    "height": 720,
+    "images": {
+      "webm": "/assets/video/pulse-revenue.webm",
+      "mp4": "/assets/video/pulse-revenue.mp4",
+      "poster": "/assets/video/pulse-revenue.webp"
+    },
+    "order": 3200,
+    "extra": {
+      "breakpoints": [
+        8000,
+        14769
+      ]
+    }
+  },
+  "theme-none": {
+    "group": "themes",
+    "name": "theme-none",
+    "title": "default",
     "family": "bar",
     "kind": "2D",
     "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for explore-a-trace",
+    "alt": "Alt text for theme-none",
     "code": "sp.chart()",
     "width": 760,
     "height": 624,
     "images": {
-      "page": "/demos/explore-a-trace.html"
-    },
-    "order": 2,
-    "extra": {}
-  },
-  "follow-a-flow": {
-    "group": "demos",
-    "name": "follow-a-flow",
-    "title": "Title",
-    "family": "bar",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for follow-a-flow",
-    "code": "sp.chart()",
-    "width": 760,
-    "height": 624,
-    "images": {
-      "page": "/demos/follow-a-flow.html"
-    },
-    "order": 3,
-    "extra": {}
-  },
-  "pipeline": {
-    "group": "core",
-    "name": "pipeline",
-    "title": "Pipeline",
-    "family": "bar",
-    "kind": "2D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/",
-    "alt": "Alt text for pipeline",
-    "code": "sp.chart()",
-    "width": 1200,
-    "height": 560,
-    "images": {
-      "light": "/assets/charts/pipeline-light.webp",
-      "dark": "/assets/charts/pipeline-dark.webp"
+      "light": "/assets/charts/theme-none-light.webp"
     },
     "order": 1,
     "extra": {}
@@ -396,5 +378,83 @@
     },
     "order": 4,
     "extra": {}
+  },
+  "twin-2d": {
+    "group": "twins",
+    "name": "twin-2d",
+    "title": "sp.bar",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for twin-2d",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/twin-2d-light.webp",
+      "dark": "/assets/charts/twin-2d-dark.webp"
+    },
+    "order": 1,
+    "extra": {}
+  },
+  "twin-3d": {
+    "group": "twins",
+    "name": "twin-3d",
+    "title": "sp.bar3d",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for twin-3d",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/twin-3d-light.webp",
+      "dark": "/assets/charts/twin-3d-dark.webp"
+    },
+    "order": 2,
+    "extra": {}
+  },
+  "bar-basic": {
+    "group": "variants",
+    "name": "bar-basic",
+    "title": "basic",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for bar-basic",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/bar-basic-light.webp",
+      "dark": "/assets/charts/bar-basic-dark.webp"
+    },
+    "order": 1,
+    "extra": {
+      "variant": "basic",
+      "total": 17
+    }
+  },
+  "bar-horizontal": {
+    "group": "variants",
+    "name": "bar-horizontal",
+    "title": "horizontal",
+    "family": "bar",
+    "kind": "2D",
+    "docs": "https://seraworkspace.github.io/Sera-workspace/",
+    "alt": "Alt text for bar-horizontal",
+    "code": "sp.chart()",
+    "width": 760,
+    "height": 624,
+    "images": {
+      "light": "/assets/charts/bar-horizontal-light.webp",
+      "dark": "/assets/charts/bar-horizontal-dark.webp"
+    },
+    "order": 2,
+    "extra": {
+      "variant": "horizontal",
+      "total": 17
+    }
   }
 }

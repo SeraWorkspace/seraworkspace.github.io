@@ -21,7 +21,7 @@
 
   <link rel="preload" href="/fonts/sera-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/charts/hero-map-plate.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="/assets/charts/hero-signups-plate.webp" as="image" type="image/webp" media="(min-width: 1000px)" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
 
   <meta property="og:site_name" content="SeraPlot">
@@ -31,15 +31,15 @@
   <meta property="og:description" content="SeraPlot: Rust charting library for Python, JavaScript, C#, Java, C++. 107 interactive chart families, offline HTML. A Plotly and Matplotlib alternative.">
   <meta property="og:image" content="https://seraworkspace.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SeraPlot: a stacked area, a donut and a bar chart rendered by SeraPlot, with the counts of chart families, variants and chart methods">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SeraPlot – Rust charting library: Python, JS, C#, Java, C++">
   <meta name="twitter:description" content="SeraPlot: Rust charting library for Python, JavaScript, C#, Java, C++. 107 interactive chart families, offline HTML. A Plotly and Matplotlib alternative.">
   <meta name="twitter:image" content="https://seraworkspace.github.io/assets/og.png">
-  <meta name="twitter:image:alt" content="SeraPlot: a flow map rendered by SeraPlot, with the counts of chart families, variants and chart methods">
+  <meta name="twitter:image:alt" content="SeraPlot: a stacked area, a donut and a bar chart rendered by SeraPlot, with the counts of chart families, variants and chart methods">
 
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
@@ -164,6 +164,7 @@
         <li><a href="#methods">Methods</a></li>
         <li><a href="#languages">Languages</a></li>
         <li><a href="#output">Output</a></li>
+        <li><a href="#pulse">Pulse</a></li>
         <li><a href="#performance">Performance</a></li>
         <li><a href="#tooling">Tooling</a></li>
       </ul>
@@ -185,6 +186,7 @@
           <li><a href="#methods">Methods</a></li>
           <li><a href="#languages">Languages</a></li>
           <li><a href="#output">Output</a></li>
+          <li><a href="#pulse">Pulse</a></li>
           <li><a href="#performance">Performance</a></li>
           <li><a href="#tooling">Tooling</a></li>
           <li><a href="https://seraworkspace.github.io/Sera-workspace/">Documentation</a></li>
@@ -263,7 +265,7 @@ tabindex="-1">C++</button>
             role="tabpanel"
             aria-labelledby="tab-python">
             <span class="install-name">Python</span>
-            <code class="install-command is-shell">pip install seraplot</code>
+            <code class="install-command is-shell"><span class="nf">pip</span><span class="w"> </span>install<span class="w"> </span>seraplot</code>
             <button class="copy" type="button" data-copy="pip install seraplot">Copy</button>
             <a class="install-registry" href="https://pypi.org/project/seraplot/">seraplot on PyPI</a>
           </div>
@@ -273,7 +275,7 @@ tabindex="-1">C++</button>
             role="tabpanel"
             aria-labelledby="tab-javascript">
             <span class="install-name">JavaScript</span>
-            <code class="install-command is-shell">npm install seraplot</code>
+            <code class="install-command is-shell"><span class="nf">npm</span><span class="w"> </span>install<span class="w"> </span>seraplot</code>
             <button class="copy" type="button" data-copy="npm install seraplot">Copy</button>
             <a class="install-registry" href="https://www.npmjs.com/package/seraplot">seraplot on npm</a>
           </div>
@@ -283,7 +285,7 @@ tabindex="-1">C++</button>
             role="tabpanel"
             aria-labelledby="tab-csharp">
             <span class="install-name">C#</span>
-            <code class="install-command is-shell">dotnet add package SeraPlot</code>
+            <code class="install-command is-shell"><span class="nf">dotnet</span><span class="w"> </span>add<span class="w"> </span>package<span class="w"> </span>SeraPlot</code>
             <button class="copy" type="button" data-copy="dotnet add package SeraPlot">Copy</button>
             <a class="install-registry" href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a>
           </div>
@@ -303,7 +305,7 @@ tabindex="-1">C++</button>
             role="tabpanel"
             aria-labelledby="tab-cpp">
             <span class="install-name">C++</span>
-            <code class="install-command">#include &#34;chart.hpp&#34;</code>
+            <code class="install-command"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;chart.hpp&quot;</span></code>
             <button class="copy" type="button" data-copy="#include &#34;chart.hpp&#34;">Copy</button>
             <a class="install-registry" href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">seraplot.g.h on GitHub</a>
           </div>
@@ -321,44 +323,44 @@ tabindex="-1">C++</button>
         <div class="plate-cell plate-cell-1">
           <picture>
   <img
-    src="/assets/charts/hero-map-plate.webp"
-    width="1200"
-    height="627"
+    src="/assets/charts/hero-signups-plate.webp"
+    width="1280"
+    height="600"
     sizes="(min-width: 1000px) 620px, 100vw"
-    alt="SeraPlot flow map: arcs between twelve trade hubs on a dark world map"
+    alt="SeraPlot stacked area chart of weekly sign-ups across five channels"
     fetchpriority="high"
     decoding="async">
 </picture>
 
-          <code class="plate-code">sp.flow_map(variant=&#34;arc&#34;)</code>
+          <code class="plate-code"><span class="n">sp</span><span class="o">.</span><span class="nf">area</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">&quot;stacked&quot;</span><span class="p">)</span></code>
         </div>
         <div class="plate-cell plate-cell-2">
           <picture>
   <img
-    src="/assets/charts/hero-globe-plate.webp"
-    width="600"
-    height="491"
+    src="/assets/charts/hero-share-plate.webp"
+    width="640"
+    height="500"
     sizes="(min-width: 1000px) 620px, 100vw"
-    alt="SeraPlot 3D globe with pins standing on fifteen cities"
+    alt="SeraPlot donut chart of each channel&#39;s share of sign-ups"
     loading="lazy"
     decoding="async">
 </picture>
 
-          <code class="plate-code">sp.globe3d()</code>
+          <code class="plate-code"><span class="n">sp</span><span class="o">.</span><span class="nf">pie</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">&quot;donut&quot;</span><span class="p">)</span></code>
         </div>
         <div class="plate-cell plate-cell-3">
           <picture>
   <img
-    src="/assets/charts/hero-chord-plate.webp"
-    width="600"
-    height="491"
+    src="/assets/charts/hero-growth-plate.webp"
+    width="640"
+    height="500"
     sizes="(min-width: 1000px) 620px, 100vw"
-    alt="SeraPlot chord diagram of exchanges between five world regions"
+    alt="SeraPlot bar chart of sign-up growth per channel over six months"
     loading="lazy"
     decoding="async">
 </picture>
 
-          <code class="plate-code">sp.chord()</code>
+          <code class="plate-code"><span class="n">sp</span><span class="o">.</span><span class="nf">bar</span><span class="p">(</span><span class="n">show_values</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
         </div>
       </div>
 
@@ -451,15 +453,6 @@ tabindex="-1">C++</button>
 
       </li>
     </ul>
-
-    <div class="check">
-      <p class="check-title">Count them yourself</p>
-<pre class="code"><code>&gt;&gt;&gt; import seraplot as sp
-&gt;&gt;&gt; len(sp.chart_variants())
-107
-&gt;&gt;&gt; sum(len(f["variants"]) for f in sp.chart_variants().values())
-774</code></pre>
-    </div>
   </div>
 </section>
 <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
@@ -472,27 +465,6 @@ tabindex="-1">C++</button>
 
 
     <ul class="gallery">
-      <li class="tile tile-wide">
-        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html">
-          <picture>
-  <source srcset="/assets/charts/flow-map-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/flow-map-light.webp"
-    width="1280"
-    height="640"
-    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
-    alt="Flow map of a world map with weighted arcs between twelve trade hubs"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-          <span class="tile-meta">
-            <span class="tile-title">Flow map</span>
-            <span class="tile-kind">Map</span>
-          </span>
-          <code class="tile-code">sp.flow_map(variant=&#34;arc&#34;)</code>
-        </a>
-      </li>
       <li class="tile">
         <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/3d/scatter3d.html">
           <picture>
@@ -511,7 +483,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Scatter 3D</span>
             <span class="tile-kind">3D</span>
           </span>
-          <code class="tile-code">sp.scatter3d()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">scatter3d</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -532,7 +504,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Violin</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.violin(variant=&#34;box&#34;)</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">violin</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">&quot;box&quot;</span><span class="p">)</span></code>
         </a>
       </li>
       <li class="tile">
@@ -553,7 +525,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Sankey</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.sankey()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">sankey</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -574,7 +546,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Dendrogram</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.dendrogram()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">dendrogram</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -595,7 +567,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Candlestick</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.candlestick()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">candlestick</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -616,28 +588,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Hexbin</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.hexbin()</code>
-        </a>
-      </li>
-      <li class="tile">
-        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/choropleth.html">
-          <picture>
-  <source srcset="/assets/charts/choropleth-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/choropleth-light.webp"
-    width="760"
-    height="624"
-    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
-    alt="Choropleth of the United States with states shaded in population bins"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-          <span class="tile-meta">
-            <span class="tile-title">Choropleth</span>
-            <span class="tile-kind">Map</span>
-          </span>
-          <code class="tile-code">sp.choropleth(map=&#34;usa_states&#34;)</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">hexbin</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -658,7 +609,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Pie 3D</span>
             <span class="tile-kind">3D</span>
           </span>
-          <code class="tile-code">sp.pie3d()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">pie3d</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -679,7 +630,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Ridgeline</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.ridgeline()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">ridgeline</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -700,28 +651,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Radar</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.radar(variant=&#34;filled&#34;)</code>
-        </a>
-      </li>
-      <li class="tile">
-        <a class="tile-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/cartogram.html">
-          <picture>
-  <source srcset="/assets/charts/cartogram-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/cartogram-light.webp"
-    width="760"
-    height="624"
-    sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 100vw"
-    alt="Dorling cartogram with one circle per country sized by its value"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-          <span class="tile-meta">
-            <span class="tile-title">Dorling cartogram</span>
-            <span class="tile-kind">Map</span>
-          </span>
-          <code class="tile-code">sp.cartogram(variant=&#34;dorling&#34;)</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">radar</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">&quot;filled&quot;</span><span class="p">)</span></code>
         </a>
       </li>
       <li class="tile">
@@ -742,7 +672,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Venn diagram</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.venn()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">venn</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -763,7 +693,7 @@ tabindex="-1">C++</button>
             <span class="tile-title">Waterfall</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.waterfall()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">waterfall</span><span class="p">()</span></code>
         </a>
       </li>
       <li class="tile">
@@ -784,10 +714,108 @@ tabindex="-1">C++</button>
             <span class="tile-title">Word cloud</span>
             <span class="tile-kind">2D</span>
           </span>
-          <code class="tile-code">sp.wordcloud()</code>
+          <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">wordcloud</span><span class="p">()</span></code>
         </a>
       </li>
     </ul>
+
+    <div class="atlas" id="maps">
+      <div class="atlas-copy">
+        <h3>Maps, from a country to the whole globe</h3>
+        <p>
+          15 map families draw on 193 built-in region sets,
+          4,215 regions from world countries down to states and provinces.
+          No shapefile to download and no tile server to call.
+        </p>
+      </div>
+
+      <ul class="atlas-grid">
+        <li class="atlas-item">
+          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/choropleth.html">
+            <picture>
+  <source srcset="/assets/charts/map-choropleth-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/map-choropleth-light.webp"
+    width="1160"
+    height="725"
+    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
+    alt="World choropleth with every country shaded in seven quantile classes"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+            <span class="tile-meta">
+              <span class="tile-title">Choropleth</span>
+              <span class="tile-kind">Map</span>
+            </span>
+            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">choropleth</span><span class="p">(</span><span class="nb">map</span><span class="o">=</span><span class="s2">&quot;world&quot;</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;binned&quot;</span><span class="p">)</span></code>
+          </a>
+        </li>
+        <li class="atlas-item">
+          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/bubble-map.html">
+            <picture>
+  <source srcset="/assets/charts/map-bubble-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/map-bubble-light.webp"
+    width="1160"
+    height="725"
+    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
+    alt="World bubble map with one circle per country sized by its population"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+            <span class="tile-meta">
+              <span class="tile-title">Bubble map</span>
+              <span class="tile-kind">Map</span>
+            </span>
+            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">bubble_map</span><span class="p">()</span></code>
+          </a>
+        </li>
+        <li class="atlas-item">
+          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/3d/globe3d.html">
+            <picture>
+  <source srcset="/assets/charts/map-globe-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/map-globe-light.webp"
+    width="1160"
+    height="685"
+    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
+    alt="3D globe with pins standing on fifteen cities"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+            <span class="tile-meta">
+              <span class="tile-title">Globe</span>
+              <span class="tile-kind">Map 3D</span>
+            </span>
+            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">globe3d</span><span class="p">()</span></code>
+          </a>
+        </li>
+        <li class="atlas-item">
+          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html">
+            <picture>
+  <source srcset="/assets/charts/map-flow-dark.webp" media="(prefers-color-scheme: dark)">
+  <img
+    src="/assets/charts/map-flow-light.webp"
+    width="1160"
+    height="725"
+    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
+    alt="Flow map with tapered ribbons between twelve trade hubs"
+    loading="lazy"
+    decoding="async">
+</picture>
+
+            <span class="tile-meta">
+              <span class="tile-title">Flow map</span>
+              <span class="tile-kind">Map</span>
+            </span>
+            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">flow_map</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">&quot;ribbon&quot;</span><span class="p">)</span></code>
+          </a>
+        </li>
+      </ul>
+    </div>
 
     <p class="note">
       <span>Sample data, rendered by seraplot 2.8.9.post5.</span>
@@ -953,7 +981,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <figcaption><code>sp.bar(&#34;Sales&#34;, variant=&#34;grouped&#34;, ...)</code></figcaption>
+          <figcaption><code><span class="n">sp</span><span class="o">.</span><span class="nf">bar</span><span class="p">(</span><span class="s2">&quot;Sales&quot;</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;grouped&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span></code></figcaption>
         </figure>
         <figure class="twin">
           <picture>
@@ -968,7 +996,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <figcaption><code>sp.bar3d(&#34;Sales&#34;, variant=&#34;grouped&#34;, ...)</code></figcaption>
+          <figcaption><code><span class="n">sp</span><span class="o">.</span><span class="nf">bar3d</span><span class="p">(</span><span class="s2">&quot;Sales&quot;</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;grouped&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span></code></figcaption>
         </figure>
       </div>
     </div>
@@ -998,7 +1026,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-        <figcaption><code>chart = sp.bar(&#34;Orders per month&#34;, labels=months, values=orders)</code></figcaption>
+        <figcaption><code><span class="n">chart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="nf">bar</span><span class="p">(</span><span class="s2">&quot;Orders per month&quot;</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">months</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">orders</span><span class="p">)</span></code></figcaption>
       </figure>
 
       <ul class="compare-after">
@@ -1016,7 +1044,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <code>chart.annotate_max(label=&#34;best month&#34;)</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">annotate_max</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;best month&quot;</span><span class="p">)</span></code>
         </li>
         <li class="compare-item">
           <p class="compare-label">Trends</p>
@@ -1032,7 +1060,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <code>chart.trendline()</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">trendline</span><span class="p">()</span></code>
         </li>
         <li class="compare-item">
           <p class="compare-label">Statistics</p>
@@ -1048,7 +1076,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <code>chart.reference_band(low=350, high=450)</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">reference_band</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mi">350</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mi">450</span><span class="p">)</span></code>
         </li>
         <li class="compare-item">
           <p class="compare-label">Statistics</p>
@@ -1064,7 +1092,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <code>chart.moving_average(window=3)</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">moving_average</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span></code>
         </li>
         <li class="compare-item">
           <p class="compare-label">Emphasis</p>
@@ -1080,7 +1108,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <code>chart.highlight(index=6)</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">highlight</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span></code>
         </li>
         <li class="compare-item">
           <p class="compare-label">Labels</p>
@@ -1096,7 +1124,7 @@ tabindex="-1">C++</button>
     decoding="async">
 </picture>
 
-          <code>chart.callout(index=3, text=&#34;spring promo&#34;)</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">callout</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">&quot;spring promo&quot;</span><span class="p">)</span></code>
         </li>
       </ul>
     </div>
@@ -1118,14 +1146,14 @@ tabindex="-1">C++</button>
 </header>
 
 
-<pre class="code"><code>import seraplot as sp
+<pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seraplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
 
-sp.bar(
-    "Sales by region",
-    labels=regions,
-    values=sales,
-    theme="aurora",
-)</code></pre>
+<span class="n">sp</span><span class="o">.</span><span class="nf">bar</span><span class="p">(</span>
+    <span class="s2">&quot;Sales by region&quot;</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="n">regions</span><span class="p">,</span>
+    <span class="n">values</span><span class="o">=</span><span class="n">sales</span><span class="p">,</span>
+    <span class="n">theme</span><span class="o">=</span><span class="s2">&quot;aurora&quot;</span><span class="p">,</span>
+<span class="p">)</span></code></pre>
 
       <a class="more" href="https://seraworkspace.github.io/Sera-workspace/config/themes.html">Themes and global config in the docs</a>
     </div>
@@ -1282,13 +1310,13 @@ tabindex="-1">C++</button>
               <span class="snippet-name">Python</span>
               <a href="https://pypi.org/project/seraplot/">seraplot on PyPI</a>
             </p>
-<pre class="code"><code>import seraplot as sp
+<pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seraplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
 
-sp.bar(
-    &#34;Revenue by quarter&#34;,
-    labels=[&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
-    values=[24, 38, 17, 42],
-).save(&#34;chart.html&#34;)</code></pre>
+<span class="n">sp</span><span class="o">.</span><span class="nf">bar</span><span class="p">(</span>
+    <span class="s2">&quot;Revenue by quarter&quot;</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Q1&quot;</span><span class="p">,</span> <span class="s2">&quot;Q2&quot;</span><span class="p">,</span> <span class="s2">&quot;Q3&quot;</span><span class="p">,</span> <span class="s2">&quot;Q4&quot;</span><span class="p">],</span>
+    <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">24</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">42</span><span class="p">],</span>
+<span class="p">)</span><span class="o">.</span><span class="nf">save</span><span class="p">(</span><span class="s2">&quot;chart.html&quot;</span><span class="p">)</span></code></pre>
           </div>
           <div
             class="snippet"
@@ -1299,13 +1327,13 @@ sp.bar(
               <span class="snippet-name">JavaScript</span>
               <a href="https://www.npmjs.com/package/seraplot">seraplot on npm</a>
             </p>
-<pre class="code"><code>const sp = require(&#34;seraplot&#34;);
+<pre class="code"><code><span class="kd">const</span><span class="w"> </span><span class="nx">sp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="s2">&quot;seraplot&quot;</span><span class="p">);</span>
 
-sp.call(&#34;bar&#34;, JSON.stringify({
-  title: &#34;Revenue by quarter&#34;,
-  labels: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
-  values: [24, 38, 17, 42],
-})).save(&#34;chart.html&#34;);</code></pre>
+<span class="nx">sp</span><span class="p">.</span><span class="nf">call</span><span class="p">(</span><span class="s2">&quot;bar&quot;</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Revenue by quarter&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">labels</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Q1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Q2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Q3&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Q4&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">values</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">24</span><span class="p">,</span><span class="w"> </span><span class="mf">38</span><span class="p">,</span><span class="w"> </span><span class="mf">17</span><span class="p">,</span><span class="w"> </span><span class="mf">42</span><span class="p">],</span>
+<span class="p">})).</span><span class="nf">save</span><span class="p">(</span><span class="s2">&quot;chart.html&quot;</span><span class="p">);</span></code></pre>
           </div>
           <div
             class="snippet"
@@ -1316,13 +1344,13 @@ sp.call(&#34;bar&#34;, JSON.stringify({
               <span class="snippet-name">C#</span>
               <a href="https://www.nuget.org/packages/SeraPlot">SeraPlot on NuGet</a>
             </p>
-<pre class="code"><code>using SeraPlot;
+<pre class="code"><code><span class="k">using</span><span class="w"> </span><span class="nn">SeraPlot</span><span class="p">;</span>
 
-Api.Call(&#34;Bar&#34;, &#34;&#34;&#34;
+<span class="n">Api</span><span class="p">.</span><span class="nf">Call</span><span class="p">(</span><span class="s">&quot;Bar&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;&#34;&#34;
 {&#34;title&#34;: &#34;Revenue by quarter&#34;,
  &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
  &#34;values&#34;: [24, 38, 17, 42]}
-&#34;&#34;&#34;).Save(&#34;chart.html&#34;);</code></pre>
+&#34;&#34;&#34;</span><span class="p">).</span><span class="nf">Save</span><span class="p">(</span><span class="s">&quot;chart.html&quot;</span><span class="p">);</span></code></pre>
           </div>
           <div
             class="snippet"
@@ -1333,14 +1361,14 @@ Api.Call(&#34;Bar&#34;, &#34;&#34;&#34;
               <span class="snippet-name">Java</span>
               <a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">io.github.feur25:seraplot on Maven Central</a>
             </p>
-<pre class="code"><code>import io.github.feur25.seraplot.*;
+<pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">io.github.feur25.seraplot.*</span><span class="p">;</span>
 
-try (Chart chart = Api.call(&#34;bar&#34;, &#34;&#34;&#34;
+<span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Chart</span><span class="w"> </span><span class="n">chart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Api</span><span class="p">.</span><span class="nf">call</span><span class="p">(</span><span class="s">&quot;bar&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;&#34;&#34;
     {&#34;title&#34;: &#34;Revenue by quarter&#34;,
      &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
-     &#34;values&#34;: [24, 38, 17, 42]}&#34;&#34;&#34;)) {
-    chart.save(&#34;chart.html&#34;);
-}</code></pre>
+     &#34;values&#34;: [24, 38, 17, 42]}&#34;&#34;&#34;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">chart</span><span class="p">.</span><span class="nf">save</span><span class="p">(</span><span class="s">&quot;chart.html&quot;</span><span class="p">);</span>
+<span class="p">}</span></code></pre>
           </div>
           <div
             class="snippet"
@@ -1351,15 +1379,15 @@ try (Chart chart = Api.call(&#34;bar&#34;, &#34;&#34;&#34;
               <span class="snippet-name">C++</span>
               <a href="https://github.com/SeraWorkspace/Sera-workspace/tree/main/v2/cpp">seraplot.g.h on GitHub</a>
             </p>
-<pre class="code"><code>#include &#34;chart.hpp&#34;
+<pre class="code"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;chart.hpp&quot;</span>
 
-int main() {
-    seraplot::Chart chart(seraplot::call_by_name(&#34;bar&#34;, R&#34;({
-        &#34;title&#34;: &#34;Revenue by quarter&#34;,
-        &#34;labels&#34;: [&#34;Q1&#34;, &#34;Q2&#34;, &#34;Q3&#34;, &#34;Q4&#34;],
-        &#34;values&#34;: [24, 38, 17, 42]})&#34;));
-    chart.save(&#34;chart.html&#34;);
-}</code></pre>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">seraplot</span><span class="o">::</span><span class="n">Chart</span><span class="w"> </span><span class="nf">chart</span><span class="p">(</span><span class="n">seraplot</span><span class="o">::</span><span class="nf">call_by_name</span><span class="p">(</span><span class="s">&quot;bar&quot;</span><span class="p">,</span><span class="w"> </span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">{</span>
+<span class="s">        &quot;title&quot;: &quot;Revenue by quarter&quot;,</span>
+<span class="s">        &quot;labels&quot;: [&quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;, &quot;Q4&quot;],</span>
+<span class="s">        &quot;values&quot;: [24, 38, 17, 42]}</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">chart</span><span class="p">.</span><span class="nf">save</span><span class="p">(</span><span class="s">&quot;chart.html&quot;</span><span class="p">);</span>
+<span class="p">}</span></code></pre>
           </div>
         </div>
       </div>
@@ -1399,7 +1427,7 @@ int main() {
 
     <dl class="outputs">
       <div class="output-row">
-        <dt><code>chart.save("chart.html")</code></dt>
+        <dt><code><span class="n">chart</span><span class="o">.</span><span class="nf">save</span><span class="p">(</span><span class="s2">&quot;chart.html&quot;</span><span class="p">)</span></code></dt>
         <dd>
           One self-contained HTML file, about 34.9 KB for a bar chart, with no CDN and no server.
           <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
@@ -1408,12 +1436,12 @@ int main() {
       </div>
 
       <div class="output-row">
-        <dt><code>chart.html</code></dt>
+        <dt><code><span class="n">chart</span><span class="o">.</span><span class="n">html</span></code></dt>
         <dd>The markup as a string, to embed the chart in your own page, report or web app.</dd>
       </div>
 
       <div class="output-row">
-        <dt><code>chart.export_svg("chart.svg")</code></dt>
+        <dt><code><span class="n">chart</span><span class="o">.</span><span class="nf">export_svg</span><span class="p">(</span><span class="s2">&quot;chart.svg&quot;</span><span class="p">)</span></code></dt>
         <dd>
           Files in 11 formats: HTML, SVG, PNG, PDF, DOCX, GIF, MP4, WEBM, MOV, MKV and AVI.
           <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: dir(sp.Chart)">Source: dir(sp.Chart)</a>
@@ -1422,7 +1450,7 @@ int main() {
       </div>
 
       <div class="output-row">
-        <dt><code>chart</code> in a notebook</dt>
+        <dt><code><span class="n">chart</span></code> in a notebook</dt>
         <dd>
           The chart displays inline in Jupyter, VS Code and Colab cells.
           <a href="https://seraworkspace.github.io/Sera-workspace/config/auto-display.html">Auto display</a>
@@ -1459,7 +1487,7 @@ int main() {
         <div class="loop-copy">
           <h3>Hover</h3>
           <p>A crosshair follows the cursor, and every mark carries its own tooltip.</p>
-          <code>chart.crosshair()</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">crosshair</span><span class="p">()</span></code>
           <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
         </div>
       </li>
@@ -1481,7 +1509,7 @@ int main() {
         <div class="loop-copy">
           <h3>Zoom and pan</h3>
           <p>Scroll to zoom, drag to pan, double-click to reset.</p>
-          <code>chart.zoom()</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">zoom</span><span class="p">()</span></code>
           <a class="more" href="/demos/explore-a-trace.html">Try it live</a>
         </div>
       </li>
@@ -1503,7 +1531,7 @@ int main() {
         <div class="loop-copy">
           <h3>Linked highlight</h3>
           <p>Hover a node and every flow attached to it lights up.</p>
-          <code>chart.hover_family()</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">hover_family</span><span class="p">()</span></code>
           <a class="more" href="/demos/follow-a-flow.html">Try it live</a>
         </div>
       </li>
@@ -1525,11 +1553,89 @@ int main() {
         <div class="loop-copy">
           <h3>Live data</h3>
           <p>Sera Pulse pushes new points into a chart that is already on screen.</p>
-          <code>chart.push(x, y)</code>
+          <code><span class="n">chart</span><span class="o">.</span><span class="nf">push</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span></code>
           <a class="more" href="https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html">Sera Pulse in the docs</a>
         </div>
       </li>
     </ul>
+  </div>
+</section>
+<section class="section pulse" id="pulse" aria-labelledby="pulse-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="pulse-label">Sera Pulse</p>
+  <h2 id="pulse-title">Stream data into a chart, then replay the session</h2>
+  <p class="lead">Sera Pulse is the live layer of every native chart. Push points into a chart that is already on screen, record the session, then export it as a video that pauses on the moments that matter. It ships in the same free package.</p>
+</header>
+
+
+    <div class="pulse-grid">
+      <figure class="pulse-player">
+        <video
+          class="pulse-video"
+          controls
+          muted
+          playsinline
+          preload="none"
+          width="800"
+          height="450"
+          poster="/assets/video/pulse-revenue.webp"
+          aria-describedby="pulse-caption">
+          <source src="/assets/video/pulse-revenue.webm" type="video/webm">
+          <source src="/assets/video/pulse-revenue.mp4" type="video/mp4">
+          <a href="/assets/video/pulse-revenue.mp4">Download the Sera Pulse replay (MP4)</a>
+        </video>
+
+        <figcaption id="pulse-caption">Sera Pulse replay: weekly revenue for three regions drawn week by week, pausing on the campaign spike in Europe. Rendered by seraplot 2.8.9.post5, sample data.</figcaption>
+      </figure>
+
+      <div class="pulse-copy">
+        <ul class="pulse-points">
+          <li>
+            <code><span class="n">chart</span><span class="o">.</span><span class="nf">push</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span></code>
+            <span>updates a chart in place, from a loop, a socket or a sensor.</span>
+          </li>
+          <li>
+            <code><span class="n">chart</span><span class="o">.</span><span class="nf">record</span><span class="p">(</span><span class="s2">&quot;session.spls&quot;</span><span class="p">)</span></code>
+            <span>keeps every push, so the session can be replayed later.</span>
+          </li>
+          <li>
+            <code><span class="n">chart</span><span class="o">.</span><span class="nf">on_anomaly</span><span class="p">(</span><span class="n">callback</span><span class="p">)</span></code>
+            <span>calls you back when a value leaves its rolling window.</span>
+          </li>
+          <li>
+            <code><span class="n">chart</span><span class="o">.</span><span class="nf">export_video</span><span class="p">(</span><span class="s2">&quot;clip.mp4&quot;</span><span class="p">,</span> <span class="s2">&quot;session.spls&quot;</span><span class="p">)</span></code>
+            <span>writes MP4, WebM or GIF from the recording.</span>
+          </li>
+        </ul>
+
+        <details class="pulse-code">
+          <summary>The code behind this clip</summary>
+<pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seraplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">chart</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="nf">line</span><span class="p">(</span>
+    <span class="s2">&quot;Weekly revenue by region&quot;</span><span class="p">,</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">weeks</span><span class="p">,</span>
+    <span class="n">series</span><span class="o">=</span><span class="p">[</span><span class="n">europe</span><span class="p">,</span> <span class="n">americas</span><span class="p">,</span> <span class="n">asia</span><span class="p">],</span>
+    <span class="n">series_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Europe&quot;</span><span class="p">,</span> <span class="s2">&quot;Americas&quot;</span><span class="p">,</span> <span class="s2">&quot;Asia&quot;</span><span class="p">],</span>
+    <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;multi&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">chart</span><span class="o">.</span><span class="nf">record</span><span class="p">(</span><span class="s2">&quot;session.spls&quot;</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="nf">push_vector</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="p">[</span><span class="n">europe</span><span class="p">,</span> <span class="n">americas</span><span class="p">,</span> <span class="n">asia</span><span class="p">])</span>
+<span class="n">chart</span><span class="o">.</span><span class="nf">stop_record</span><span class="p">()</span>
+
+<span class="n">chart</span><span class="o">.</span><span class="nf">export_video</span><span class="p">(</span>
+    <span class="s2">&quot;revenue.mp4&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;session.spls&quot;</span><span class="p">,</span>
+    <span class="n">reveal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">breakpoint_at_ms</span><span class="o">=</span><span class="p">[</span><span class="mi">8000</span><span class="p">,</span> <span class="mi">14769</span><span class="p">],</span>
+<span class="p">)</span></code></pre>
+        </details>
+
+        <a class="more" href="https://seraworkspace.github.io/Sera-workspace/seraplot/pulse.html">Sera Pulse in the docs</a>
+      </div>
+    </div>
   </div>
 </section>
 <section class="section performance" id="performance" aria-labelledby="performance-title">
@@ -1603,21 +1709,83 @@ int main() {
 </header>
 
 
-    <figure class="diagram">
-      <picture>
-  <source srcset="/assets/charts/pipeline-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/pipeline-light.webp"
-    width="1200"
-    height="560"
-    sizes="(min-width: 1100px) 1100px, 100vw"
-    alt="Sankey diagram drawn with SeraPlot: Python, JavaScript, C#, Java, C++ flow into one Rust core, which writes HTML, SVG, PNG, PDF, GIF, MP4 and notebook output"
-    loading="lazy"
-    decoding="async">
-</picture>
+    <ol class="route">
+      <li class="stage">
+        <p class="stage-label"><span class="stage-index">1</span> Your code</p>
+        <ul class="stage-list">
+          <li>
+            <span class="stage-name">Python</span>
+            <span class="stage-note">Python extension built with PyO3</span>
+          </li>
+          <li>
+            <span class="stage-name">JavaScript</span>
+            <span class="stage-note">WebAssembly module</span>
+          </li>
+          <li>
+            <span class="stage-name">C#</span>
+            <span class="stage-note">Native library over the C ABI</span>
+          </li>
+          <li>
+            <span class="stage-name">Java</span>
+            <span class="stage-note">Native library over the C ABI</span>
+          </li>
+          <li>
+            <span class="stage-name">C++</span>
+            <span class="stage-note">Native library over the C ABI</span>
+          </li>
+        </ul>
+      </li>
 
-      <figcaption>This diagram is a SeraPlot sankey chart, drawn from the languages and export formats of the 2.8.9.post5 release.</figcaption>
-    </figure>
+      <li class="stage stage-core">
+        <p class="stage-label"><span class="stage-index">2</span> One Rust engine</p>
+        <ol class="stage-list">
+          <li>
+            <span class="stage-name">Read</span>
+            <span class="stage-note">Columns, lists or arrays arrive as one typed call, whatever the language.</span>
+          </li>
+          <li>
+            <span class="stage-name">Lay out</span>
+            <span class="stage-note">Scales, axes, legend and labels are measured and placed in Rust.</span>
+          </li>
+          <li>
+            <span class="stage-name">Draw</span>
+            <span class="stage-note">Marks become SVG, or canvas past the point count where SVG slows down.</span>
+          </li>
+          <li>
+            <span class="stage-name">Wire</span>
+            <span class="stage-note">A few kilobytes of script are inlined for hover, zoom and selection.</span>
+          </li>
+        </ol>
+      </li>
+
+      <li class="stage">
+        <p class="stage-label"><span class="stage-index">3</span> A finished file</p>
+        <ul class="stage-list">
+          <li>
+            <span class="stage-name">Documents</span>
+            <span class="stage-note">HTML · SVG · PDF · DOCX</span>
+          </li>
+          <li>
+            <span class="stage-name">Images</span>
+            <span class="stage-note">PNG · GIF</span>
+          </li>
+          <li>
+            <span class="stage-name">Video</span>
+            <span class="stage-note">MP4 · WEBM · MOV · MKV · AVI</span>
+          </li>
+          <li>
+            <span class="stage-name">Size</span>
+            <span class="stage-note">About 34.9 KB of HTML for a bar chart, with no CDN.</span>
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <p class="note">
+      <span>Languages and formats are read from the seraplot 2.8.9.post5 release.</span>
+      <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
+
+    </p>
   </div>
 </section>
 <section class="section tooling" id="tooling" aria-labelledby="tooling-title">
