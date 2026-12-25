@@ -1,0 +1,50 @@
+{% macro window(chart) %}
+{% set figure = chart.figure %}
+<figure class="window downloads-chart" id="chart-{{ figure.name }}">
+  <p class="window-bar">
+    <span class="window-name">{{ figure.name }}.html</span>
+    <span class="window-meta">SeraPlot, ledger theme</span>
+  </p>
+
+  <div class="window-viewport">
+    <iframe
+      class="window-frame"
+      src="{{ chart.href }}"
+      title="{{ figure.title }}"
+      loading="lazy"
+      width="{{ chart.width }}"
+      height="{{ chart.height }}"></iframe>
+  </div>
+
+  <figcaption>
+    <p>{{ figure.caption }} <a href="{{ chart.href }}">Open the chart on its own</a>.</p>
+
+    <details class="downloads-table">
+      <summary>Table view{% if figure.kind != "bars" %}, last 30 days{% endif %}</summary>
+
+      <div class="downloads-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ "Registry" if figure.kind == "bars" else "Day" }}</th>
+              {% for line in figure.lines %}
+              <th scope="col">{{ line.name }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for day, values in figure.rows() %}
+            <tr>
+              <th scope="row">{{ day }}</th>
+              {% for value in values %}
+              <td>{{ value | num }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figcaption>
+</figure>
+{% endmacro %}

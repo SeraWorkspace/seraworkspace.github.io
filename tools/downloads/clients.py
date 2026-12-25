@@ -1,0 +1,81 @@
+from dataclasses import dataclass
+
+SWEEP_VERSIONS = 15
+
+
+@dataclass(frozen=True, slots=True)
+class Client:
+    key: str
+    label: str
+    note: str
+    person: bool = False
+
+
+CLIENTS: dict[str, Client] = {
+    client.key: client
+    for client in (
+        Client(
+            key="mirror",
+            label="Mirror syncs",
+            note="bandersnatch, Nexus, devpi and Artifactory copy every new file of every package.",
+        ),
+        Client(
+            key="unknown",
+            label="No user agent",
+            note="Requests that name no client at all: caches, CDNs and crawlers.",
+        ),
+        Client(
+            key="browser",
+            label="Browsers, crawlers",
+            note="A browser user agent: mostly crawlers and link checkers, a few manual downloads.",
+        ),
+        Client(
+            key="script",
+            label="Scripts",
+            note="python-requests and other HTTP libraries: scanners, indexers and bots.",
+        ),
+        Client(
+            key="ci",
+            label="CI installs",
+            note="pip or uv running in a CI service, as flagged in the user agent.",
+        ),
+        Client(
+            key="sweep",
+            label="Version sweeps",
+            note=(
+                f"pip or uv from one location, OS and Python that fetched {SWEEP_VERSIONS} "
+                "or more releases: scanners and test rigs."
+            ),
+        ),
+        Client(
+            key="people",
+            label="Installs by people",
+            note="pip, uv, poetry or pdm outside CI and outside version sweeps.",
+            person=True,
+        ),
+    )
+}
+
+INSTALLERS = frozenset({"pip", "uv", "poetry", "pdm", "pipenv", "conda"})
+
+AGENTS: dict[str, str] = {
+    "bandersnatch": "mirror",
+    "Nexus": "mirror",
+    "devpi": "mirror",
+    "Artifactory": "mirror",
+    "z3c.pypimirror": "mirror",
+    "pep381client": "mirror",
+    "": "unknown",
+    "Browser": "browser",
+    "requests": "script",
+}
+
+
+def classify(installer: str, *, ci: bool = False, sweep: bool = False) -> str:
+    if installer not in INSTALLERS:
+        return AGENTS.get(installer, "script")
+
+    if ci:
+        return "ci"
+
+    return "sweep" if sweep else "people"

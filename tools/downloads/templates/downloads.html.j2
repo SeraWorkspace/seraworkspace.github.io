@@ -1,0 +1,206 @@
+{% import "macros.html.j2" as ui %}
+{% import "chart.html.j2" as plot %}
+{% set page = site ~ "downloads.html" %}
+{% set title = "SeraPlot downloads: PyPI, npm, NuGet, VS Code and GitHub, bots separated" %}
+{% set description = "Daily SeraPlot downloads from every registry, drawn with SeraPlot. PyPI downloads are split by client to separate mirrors, crawlers and CI from people." %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ page }}">
+
+  <meta name="theme-color" content="#e1e1db" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161923" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <link rel="preload" href="/fonts/sera-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/downloads.css">
+
+  <meta property="og:site_name" content="SeraPlot">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ site }}assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  {% include "masthead.html.j2" %}
+
+  <main id="content">
+    <section class="section downloads-intro" aria-labelledby="downloads-title">
+      <div class="wrap">
+        {{ ui.heading(
+          "downloads",
+          "Downloads",
+          "Who downloads SeraPlot",
+          "Counts from the public statistics of every registry, refreshed every day and drawn with SeraPlot. Most PyPI downloads come from mirrors and bots, so the PyPI numbers are split by the client that asked for the file."
+        ) }}
+
+        <ul class="figures downloads-figures">
+          {% for tile in tiles %}
+          <li class="figure">
+            <span class="figure-value">{{ tile.value }}</span>
+            <span class="figure-label">{{ tile.label }}</span>
+            <span class="downloads-note">{{ tile.note }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <p class="downloads-updated">Data up to {{ updated }}.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pypistats" aria-labelledby="pypistats-title">
+      <div class="wrap">
+        {{ ui.heading(
+          "pypistats",
+          "PyPI",
+          "The pypistats.org charts, drawn with SeraPlot",
+          "The same daily series pypistats.org publishes, kept here past its 180-day window. Hover a chart for every series on that day; the arrow keys move along the days once a chart has focus."
+        ) }}
+
+        <div class="downloads-grid">
+          {% for chart in charts.pypistats %}
+          {{ plot.window(chart) }}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clients" aria-labelledby="clients-title">
+      <div class="wrap">
+        {{ ui.heading(
+          "clients",
+          "Who downloads",
+          "Mirrors, crawlers and CI, then people",
+          "PyPI logs the client behind each download. Grouped by client, the public ClickPy dataset shows how few downloads are people installing the package."
+        ) }}
+
+        <div class="downloads-split">
+          {% for chart in charts.clients %}
+          {{ plot.window(chart) }}
+          {% endfor %}
+
+          <dl class="downloads-clients">
+            {% for client, total in clients %}
+            <div class="downloads-client">
+              <dt>{{ client.label }}</dt>
+              <dd class="downloads-count">{{ total | num }}</dd>
+              <dd class="downloads-note">{{ client.note }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+        </div>
+
+        <div class="pillars downloads-estimate">
+          <article class="pillar">
+            <h3>Bots and people, estimated</h3>
+            <p>
+              Of {{ estimate.every | num }} PyPI downloads since the first release,
+              {{ estimate.bots | num }} ({{ estimate.percent(estimate.bots) }} %) come from
+              mirrors, clients without a user agent, browsers, crawlers and scripts: bots.
+              {{ estimate.people | num }} ({{ estimate.percent(estimate.people) }} %) look like
+              people. The {{ estimate.unsure | num }} CI installs and version sweeps
+              ({{ estimate.percent(estimate.unsure) }} %) could go either way, so people account
+              for {{ estimate.percent(estimate.people) }} to
+              {{ estimate.percent(estimate.people + estimate.unsure) }} % of the files.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <h3>What pypistats.org says on its own</h3>
+            <p>
+              Over the last {{ estimate.days }} days pypistats.org counted
+              {{ estimate.served | num }} downloads with mirrors.
+              Mirror syncs were {{ estimate.synced | num }} of them
+              ({{ estimate.percent(estimate.synced, estimate.served) }} %). Of the
+              {{ estimate.unsynced | num }} left, {{ estimate.versionless | num }}
+              ({{ estimate.percent(estimate.versionless, estimate.unsynced) }} %) sent no
+              Python version, which pip and uv always send. Both sources lead to the same
+              picture: a small share of the counts are people.
+            </p>
+          </article>
+        </div>
+
+        <article class="pillar downloads-null">
+          <h3>What the null band on pypistats.org is</h3>
+          <p>
+            pypistats.org leaves mirror syncs out of its Python and system charts, then files
+            every download that sent no Python version under null. Those downloads come from
+            browsers and crawlers, from python-requests scripts and from repository caches such
+            as Nexus and Artifactory: pip and uv always send a Python version. Here the band is
+            called Unknown / mirrors, and its hover says what it holds.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="registries" aria-labelledby="registries-title">
+      <div class="wrap">
+        {{ ui.heading(
+          "registries",
+          "Every registry",
+          "PyPI, npm, NuGet, the VS Code Marketplace and GitHub",
+          "npm, NuGet and GitHub publish totals without a client breakdown, so their bots stay in. Totals with no daily history are recorded every day from now on."
+        ) }}
+
+        <div class="downloads-grid">
+          {% for chart in charts.registries %}
+          {{ plot.window(chart) }}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        {{ ui.heading("method", "Method", "Where the numbers come from") }}
+
+        <div class="pillars downloads-method">
+          <article class="pillar">
+            <h3>Sources</h3>
+            <ul>
+              <li><a href="https://pypistats.org/packages/seraplot">pypistats.org</a>: daily PyPI series, with and without mirrors, by Python version and by system.</li>
+              <li><a href="https://clickpy.clickhouse.com/dashboard/seraplot">ClickPy</a>: every PyPI download since the first release, with its installer and CI flag.</li>
+              <li><a href="https://www.npmjs.com/package/seraplot">npm</a>: the downloads API, one count per day.</li>
+              <li><a href="https://www.nuget.org/packages/SeraPlot">NuGet</a>, the <a href="https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode">VS Code Marketplace</a> and GitHub releases: running totals, recorded once a day.</li>
+              <li><a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">Maven Central</a>: version {{ maven.latest or "unknown" }} is published, and Maven Central keeps download counts private.</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <h3>How people are told apart from bots</h3>
+            <p>
+              A download counts as a person when pip, uv, poetry or pdm asked for it outside CI,
+              and not from a source that fetched fifteen or more releases from the same location,
+              system and Python version. That rule keeps the estimate on the low side: it drops a
+              person who upgraded fifteen times, and keeps a bot that runs pip once.
+              Of {{ every | num }} PyPI downloads, {{ clients[-1][1] | num }} pass it.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/footer.html.j2" %}
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
