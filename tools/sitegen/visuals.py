@@ -7,13 +7,25 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import catalog, core, demos, gallery, hero, loops, methods, share, themes, tooling
+from . import catalog, demos, gallery, hero, loops, maps, methods, pulse, share, themes, tooling
 from .encode import WebP
 from .facts import Facts
 from .scene import Entry, Paths, Scene, chosen
 from .studio import Studio
 
-MODULES = (catalog, core, demos, gallery, hero, loops, methods, share, themes, tooling)
+MODULES = (
+    catalog,
+    demos,
+    gallery,
+    hero,
+    loops,
+    maps,
+    methods,
+    pulse,
+    share,
+    themes,
+    tooling,
+)
 
 
 class VersionMismatch(RuntimeError):
