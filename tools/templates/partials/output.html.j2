@@ -12,7 +12,7 @@
 
     <dl class="outputs">
       <div class="output-row">
-        <dt><code>chart.save("chart.html")</code></dt>
+        <dt><code>{{ 'chart.save("chart.html")' | colour }}</code></dt>
         <dd>
           One self-contained HTML file, about {{ facts.bench.file_kb }} KB for a bar chart, with no CDN and no server.
           {{ ui.source(sources, "bench.file_kb") }}
@@ -20,12 +20,13 @@
       </div>
 
       <div class="output-row">
-        <dt><code>chart.html</code></dt>
+        <dt><code>{{ "chart.html" | colour }}</code></dt>
         <dd>The markup as a string, to embed the chart in your own page, report or web app.</dd>
       </div>
 
       <div class="output-row">
-        <dt><code>chart.export_{{ exports[0] if exports else "svg" }}("chart.{{ exports[0] if exports else "svg" }}")</code></dt>
+        {% set shown = exports[0] if exports else "svg" %}
+        <dt><code>{{ ("chart.export_" ~ shown ~ '("chart.' ~ shown ~ '")') | colour }}</code></dt>
         <dd>
           Files in {{ formats | length }} formats: {{ formats | map("upper") | list | listing }}.
           {{ ui.source(sources, "output.formats") }}
@@ -33,7 +34,7 @@
       </div>
 
       <div class="output-row">
-        <dt><code>chart</code> in a notebook</dt>
+        <dt><code>{{ "chart" | colour }}</code> in a notebook</dt>
         <dd>
           The chart displays inline in Jupyter, VS Code and Colab cells.
           <a href="{{ docs }}config/auto-display.html">Auto display</a>
