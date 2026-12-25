@@ -1,0 +1,81 @@
+{% import "macros.html.j2" as ui %}
+{% set clip = visuals.pulse[0] %}
+{% set session = 'import seraplot as sp
+
+chart = sp.line(
+    "Weekly revenue by region",
+    x=weeks,
+    series=[europe, americas, asia],
+    series_names=["Europe", "Americas", "Asia"],
+    variant="multi",
+)
+
+chart.record("session.spls")
+chart.push_vector(indices, [europe, americas, asia])
+chart.stop_record()
+
+chart.export_video(
+    "revenue.mp4",
+    "session.spls",
+    reveal=True,
+    breakpoint_at_ms=' ~ clip.extra.breakpoints ~ ',
+)' %}
+<section class="section pulse" id="pulse" aria-labelledby="pulse-title">
+  <div class="wrap">
+    {{ ui.heading(
+      "pulse",
+      "Sera Pulse",
+      "Stream data into a chart, then replay the session",
+      "Sera Pulse is the live layer of every native chart. Push points into a chart that is already on screen, record the session, then export it as a video that pauses on the moments that matter. It ships in the same free package."
+    ) }}
+
+    <div class="pulse-grid">
+      <figure class="pulse-player">
+        <video
+          class="pulse-video"
+          controls
+          muted
+          playsinline
+          preload="none"
+          width="{{ clip.width }}"
+          height="{{ clip.height }}"
+          poster="{{ clip.images.poster }}"
+          aria-describedby="pulse-caption">
+          <source src="{{ clip.images.webm }}" type="video/webm">
+          <source src="{{ clip.images.mp4 }}" type="video/mp4">
+          <a href="{{ clip.images.mp4 }}">Download the Sera Pulse replay (MP4)</a>
+        </video>
+
+        <figcaption id="pulse-caption">{{ clip.alt }}. Rendered by seraplot {{ release.version }}, sample data.</figcaption>
+      </figure>
+
+      <div class="pulse-copy">
+        <ul class="pulse-points">
+          <li>
+            <code>{{ "chart.push(indices, x, y)" | colour }}</code>
+            <span>updates a chart in place, from a loop, a socket or a sensor.</span>
+          </li>
+          <li>
+            <code>{{ 'chart.record("session.spls")' | colour }}</code>
+            <span>keeps every push, so the session can be replayed later.</span>
+          </li>
+          <li>
+            <code>{{ "chart.on_anomaly(callback)" | colour }}</code>
+            <span>calls you back when a value leaves its rolling window.</span>
+          </li>
+          <li>
+            <code>{{ 'chart.export_video("clip.mp4", "session.spls")' | colour }}</code>
+            <span>writes MP4, WebM or GIF from the recording.</span>
+          </li>
+        </ul>
+
+        <details class="pulse-code">
+          <summary>The code behind this clip</summary>
+<pre class="code"><code>{{ session | colour }}</code></pre>
+        </details>
+
+        <a class="more" href="{{ docs }}seraplot/pulse.html">Sera Pulse in the docs</a>
+      </div>
+    </div>
+  </div>
+</section>
