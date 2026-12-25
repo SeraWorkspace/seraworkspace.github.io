@@ -1,6 +1,6 @@
 {% macro window(chart) %}
 {% set figure = chart.figure %}
-<figure class="window downloads-chart" id="{{ figure.name }}">
+<figure class="window downloads-chart" id="chart-{{ figure.name }}">
   <p class="window-bar">
     <span class="window-name">{{ figure.name }}.html</span>
     <span class="window-meta">SeraPlot, ledger theme</span>
