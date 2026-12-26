@@ -42,6 +42,7 @@ def issue(number: int, repository: str, **extra: Any) -> dict[str, Any]:
         "title": f"Issue {number}",
         "html_url": f"https://github.com/o/{repository}/issues/{number}",
         "updated_at": f"2026-12-{number:02}T00:00:00Z",
+        "labels": [],
         **extra,
     }
 
@@ -76,6 +77,7 @@ class FakeWeb:
                 issue(1, repository),
                 issue(2, repository),
                 issue(3, repository, pull_request={}),
+                issue(4, repository, labels=[{"name": "Bug"}]),
             ]
 
         return {
@@ -97,6 +99,8 @@ def test_the_team_and_the_issues_come_from_github(tmp_path: Path) -> None:
     assert (tmp_path / "assets" / "team" / "ada.webp").exists()
     assert [board["total"] for board in boards] == [4, 4]
     assert len(shown) == len(set(shown))
+    assert not any(url.endswith("/4") for url in shown)
+    assert all("-label%3Abug" in board["url"] for board in boards)
 
 
 def test_a_github_failure_keeps_the_last_section(tmp_path: Path) -> None:

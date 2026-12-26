@@ -18,6 +18,8 @@ from .words import listing
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
 
+STYLES = Path(__file__).resolve().parents[2]
+
 REQUIRED_GROUPS = (
     "hero",
     "gallery",
@@ -79,6 +81,7 @@ class Site:
     root: Path
     facts: Facts
     templates: Path = TEMPLATES
+    styles: Path = STYLES
     targets: tuple[Target, ...] = TARGETS
     required: tuple[str, ...] = REQUIRED_GROUPS
     manifest: Path | None = None
@@ -99,8 +102,12 @@ class Site:
         environment.filters["listing"] = listing
         environment.filters["json"] = to_json
         environment.filters["colour"] = colour
+        environment.globals["stylesheet"] = self.stylesheet
 
         return environment
+
+    def stylesheet(self, name: str) -> Markup:
+        return Markup((self.styles / name).read_text(encoding="utf-8"))
 
     def load_visuals(self) -> dict[str, list[dict[str, Any]]]:
         path = self.manifest or self.root / "data" / "visuals.json"
