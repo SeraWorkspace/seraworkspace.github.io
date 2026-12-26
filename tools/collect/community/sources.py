@@ -147,6 +147,14 @@ class OpenIssues(Source):
 
     labels: ClassVar[tuple[str, ...]] = ("good first issue", "help wanted")
 
+    excluded: ClassVar[frozenset[str]] = frozenset({"bug"})
+
+    def is_idea(self, issue: dict[str, Any]) -> bool:
+        if "pull_request" in issue:
+            return False
+
+        return not any(label["name"].lower() in self.excluded for label in issue["labels"])
+
     def found(self, label: str) -> list[dict[str, Any]]:
         quoted = label.replace(" ", "%20")
         issues = [
@@ -162,7 +170,7 @@ class OpenIssues(Source):
                 labels=quoted,
                 state="open",
             )
-            if "pull_request" not in issue
+            if self.is_idea(issue)
         ]
 
         return sorted(issues, key=lambda issue: (issue["updated"], issue["url"]), reverse=True)
@@ -191,7 +199,13 @@ class OpenIssues(Source):
             issues = self.found(label)
             shown = self.spread(issues, taken)
             taken.update(issue["url"] for issue in shown)
-            search = f"org%3A{self.github.organization}+label%3A%22{label.replace(' ', '+')}%22"
+            search = "+".join(
+                (
+                    f"org%3A{self.github.organization}",
+                    f"label%3A%22{label.replace(' ', '+')}%22",
+                    *(f"-label%3A{name}" for name in sorted(self.excluded)),
+                )
+            )
 
             boards.append(
                 {
