@@ -62,6 +62,10 @@ def rule(selector: str, **declarations: str) -> str:
     return f"{selector}{{{body}}}"
 
 
+def flush() -> str:
+    return rule("div:has(> svg)", border_radius="0 !important", box_shadow="none !important")
+
+
 def inks(theme: Theme) -> tuple[str, ...]:
     strong = ",".join(f'svg text[fill="{color}"]' for color in ENGINE_INKS)
     soft = ",".join(f'svg text[fill="{color}"]' for color in ENGINE_MUTED)
