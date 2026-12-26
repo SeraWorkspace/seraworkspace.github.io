@@ -63,6 +63,7 @@ TONES: dict[str, Tone] = {
     "sweep": Tone(light=0x9B4DCA, dark=0xB489E4),
     "pypi": Tone(light=0x2B5FAF, dark=0x5B8FE0),
     "npm": Tone(light=0x0F8F7A, dark=0x1FB092),
+    "jsdelivr": Tone(light=0xC2417A, dark=0xE77BA8),
     "github": Tone(light=0x57504B, dark=0xC9CBE0),
     "marketplace": Tone(light=0x9B4DCA, dark=0xB489E4),
     "nuget": Tone(light=0xB8860B, dark=0xD3A22A),
