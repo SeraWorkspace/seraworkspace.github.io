@@ -22,7 +22,7 @@ SPLIT_NAMES: dict[str, str] = {
 SPLIT_NOTES: dict[str, str] = {
     "people": "Installs that look like a person at a keyboard.",
     "bots": "Mirrors, crawlers, scripts and CI.",
-    "unnamed": "The registry never says who downloads.",
+    "unnamed": "The registry does not say who downloads.",
 }
 
 
