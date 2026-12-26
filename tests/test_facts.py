@@ -5,9 +5,9 @@ from typing import ClassVar
 
 import pytest
 
-from sitegen.facts import Collector, Context, Fact, Facts, MissingFact, Origin
-from sitegen.facts.sources import SOURCES, Benchmarks, Catalog, Methods, PackageProbe, Source
-from sitegen.facts.web import SourceError, Web
+from collect.facts import Collector, Context, Fact, Facts, MissingFact, Origin
+from collect.facts.sources import SOURCES, Benchmarks, Catalog, Methods, PackageProbe, Source
+from collect.facts.web import SourceError, Web
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
