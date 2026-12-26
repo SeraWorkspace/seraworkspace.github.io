@@ -1,6 +1,6 @@
 import pytest
 
-from sitegen.highlight import colour
+from pages.highlight import colour
 
 SAMPLES = {
     "python": ('sp.bar("Sales", values=[1, 2])', ("nf", "s2", "mi")),
