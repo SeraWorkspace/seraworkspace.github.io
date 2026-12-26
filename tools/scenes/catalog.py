@@ -3,8 +3,9 @@ from typing import Any, ClassVar
 
 import seraplot as sp
 
+from collect.facts import Facts
+
 from . import samples
-from .facts import Facts
 from .scene import Frame, Scene, Spatial, families, register
 from .style import house, surface_only
 from .theme import Theme
