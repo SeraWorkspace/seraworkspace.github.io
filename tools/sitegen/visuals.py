@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import catalog, demos, gallery, hero, loops, maps, methods, pulse, share, themes, tooling
+from . import catalog, demos, gallery, hero, loops, methods, pulse, share, themes, tooling
 from .encode import WebP
 from .facts import Facts
 from .scene import Entry, Paths, Scene, chosen
@@ -19,7 +19,6 @@ MODULES = (
     gallery,
     hero,
     loops,
-    maps,
     methods,
     pulse,
     share,
