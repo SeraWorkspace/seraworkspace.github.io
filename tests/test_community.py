@@ -6,10 +6,10 @@ from typing import Any
 import pytest
 from PIL import Image
 
-from community.collection import Collection
-from community.model import Community
-from community.people import is_person
-from downloads.web import FetchError
+from collect.community.collection import Collection
+from collect.community.model import Community
+from collect.community.people import is_person
+from collect.web import FetchError
 
 
 @pytest.mark.parametrize(
