@@ -4,8 +4,9 @@ from typing import Any, ClassVar
 
 import seraplot as sp
 
+from collect.facts import Facts
+
 from . import samples
-from .facts import Facts
 from .scene import Frame, Scene, register
 from .style import house
 from .theme import Theme
