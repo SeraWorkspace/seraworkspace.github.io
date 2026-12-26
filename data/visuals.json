@@ -13,7 +13,7 @@
     "images": {
       "page": "/demos/explore-a-trace.html"
     },
-    "order": 12,
+    "order": 400,
     "extra": {}
   },
   "follow-a-flow": {
@@ -30,7 +30,7 @@
     "images": {
       "page": "/demos/follow-a-flow.html"
     },
-    "order": 600,
+    "order": 500,
     "extra": {}
   },
   "revenue-by-quarter": {
@@ -47,7 +47,7 @@
     "images": {
       "page": "/demos/revenue-by-quarter.html"
     },
-    "order": 11,
+    "order": 300,
     "extra": {}
   },
   "candlestick": {
@@ -65,7 +65,7 @@
       "light": "/assets/charts/candlestick-light.webp",
       "dark": "/assets/charts/candlestick-dark.webp"
     },
-    "order": 1200,
+    "order": 1000,
     "extra": {}
   },
   "dendrogram": {
@@ -83,7 +83,7 @@
       "light": "/assets/charts/dendrogram-light.webp",
       "dark": "/assets/charts/dendrogram-dark.webp"
     },
-    "order": 1100,
+    "order": 900,
     "extra": {}
   },
   "hexbin": {
@@ -101,7 +101,7 @@
       "light": "/assets/charts/hexbin-light.webp",
       "dark": "/assets/charts/hexbin-dark.webp"
     },
-    "order": 1300,
+    "order": 1100,
     "extra": {}
   },
   "pie-3d": {
@@ -119,7 +119,7 @@
       "light": "/assets/charts/pie-3d-light.webp",
       "dark": "/assets/charts/pie-3d-dark.webp"
     },
-    "order": 1500,
+    "order": 1200,
     "extra": {}
   },
   "radar": {
@@ -137,7 +137,7 @@
       "light": "/assets/charts/radar-light.webp",
       "dark": "/assets/charts/radar-dark.webp"
     },
-    "order": 1700,
+    "order": 1400,
     "extra": {}
   },
   "ridgeline": {
@@ -155,7 +155,7 @@
       "light": "/assets/charts/ridgeline-light.webp",
       "dark": "/assets/charts/ridgeline-dark.webp"
     },
-    "order": 1600,
+    "order": 1300,
     "extra": {}
   },
   "sankey": {
@@ -173,7 +173,7 @@
       "light": "/assets/charts/sankey-light.webp",
       "dark": "/assets/charts/sankey-dark.webp"
     },
-    "order": 1000,
+    "order": 800,
     "extra": {}
   },
   "scatter-3d": {
@@ -191,7 +191,7 @@
       "light": "/assets/charts/scatter-3d-light.webp",
       "dark": "/assets/charts/scatter-3d-dark.webp"
     },
-    "order": 800,
+    "order": 600,
     "extra": {}
   },
   "venn": {
@@ -209,7 +209,7 @@
       "light": "/assets/charts/venn-light.webp",
       "dark": "/assets/charts/venn-dark.webp"
     },
-    "order": 1900,
+    "order": 1500,
     "extra": {}
   },
   "violin": {
@@ -227,7 +227,7 @@
       "light": "/assets/charts/violin-light.webp",
       "dark": "/assets/charts/violin-dark.webp"
     },
-    "order": 900,
+    "order": 700,
     "extra": {}
   },
   "waterfall": {
@@ -245,7 +245,7 @@
       "light": "/assets/charts/waterfall-light.webp",
       "dark": "/assets/charts/waterfall-dark.webp"
     },
-    "order": 2000,
+    "order": 1600,
     "extra": {}
   },
   "wordcloud": {
@@ -263,7 +263,7 @@
       "light": "/assets/charts/wordcloud-light.webp",
       "dark": "/assets/charts/wordcloud-dark.webp"
     },
-    "order": 2100,
+    "order": 1700,
     "extra": {}
   },
   "hero-growth": {
@@ -340,7 +340,7 @@
       "dark": "/assets/charts/loop-hover-dark.webp",
       "dark-still": "/assets/charts/loop-hover-dark-still.webp"
     },
-    "order": 2500,
+    "order": 2100,
     "extra": {}
   },
   "loop-linked": {
@@ -360,7 +360,7 @@
       "dark": "/assets/charts/loop-linked-dark.webp",
       "dark-still": "/assets/charts/loop-linked-dark-still.webp"
     },
-    "order": 2700,
+    "order": 2300,
     "extra": {}
   },
   "loop-live": {
@@ -380,7 +380,7 @@
       "dark": "/assets/charts/loop-live-dark.webp",
       "dark-still": "/assets/charts/loop-live-dark-still.webp"
     },
-    "order": 2800,
+    "order": 2400,
     "extra": {}
   },
   "loop-zoom": {
@@ -400,7 +400,7 @@
       "dark": "/assets/charts/loop-zoom-dark.webp",
       "dark-still": "/assets/charts/loop-zoom-dark-still.webp"
     },
-    "order": 2600,
+    "order": 2200,
     "extra": {}
   },
   "method-annotate-max": {
@@ -418,7 +418,7 @@
       "light": "/assets/charts/method-annotate-max-light.webp",
       "dark": "/assets/charts/method-annotate-max-dark.webp"
     },
-    "order": 2800,
+    "order": 2600,
     "extra": {
       "method": "annotate_max",
       "topic": "Annotations"
@@ -439,7 +439,7 @@
       "light": "/assets/charts/method-before-light.webp",
       "dark": "/assets/charts/method-before-dark.webp"
     },
-    "order": 2700,
+    "order": 2500,
     "extra": {}
   },
   "method-callout": {
@@ -457,7 +457,7 @@
       "light": "/assets/charts/method-callout-light.webp",
       "dark": "/assets/charts/method-callout-dark.webp"
     },
-    "order": 2805,
+    "order": 2605,
     "extra": {
       "method": "callout",
       "topic": "Labels"
@@ -478,7 +478,7 @@
       "light": "/assets/charts/method-highlight-light.webp",
       "dark": "/assets/charts/method-highlight-dark.webp"
     },
-    "order": 2804,
+    "order": 2604,
     "extra": {
       "method": "highlight",
       "topic": "Emphasis"
@@ -499,7 +499,7 @@
       "light": "/assets/charts/method-moving-average-light.webp",
       "dark": "/assets/charts/method-moving-average-dark.webp"
     },
-    "order": 2803,
+    "order": 2603,
     "extra": {
       "method": "moving_average",
       "topic": "Statistics"
@@ -520,7 +520,7 @@
       "light": "/assets/charts/method-reference-band-light.webp",
       "dark": "/assets/charts/method-reference-band-dark.webp"
     },
-    "order": 2802,
+    "order": 2602,
     "extra": {
       "method": "reference_band",
       "topic": "Statistics"
@@ -541,7 +541,7 @@
       "light": "/assets/charts/method-trendline-light.webp",
       "dark": "/assets/charts/method-trendline-dark.webp"
     },
-    "order": 2801,
+    "order": 2601,
     "extra": {
       "method": "trendline",
       "topic": "Trends"
@@ -563,7 +563,7 @@
       "mp4": "/assets/video/pulse-revenue.mp4",
       "poster": "/assets/video/pulse-revenue.webp"
     },
-    "order": 3100,
+    "order": 2700,
     "extra": {
       "breakpoints": [
         8000,
@@ -585,7 +585,7 @@
     "images": {
       "png": "/assets/og.png"
     },
-    "order": 3200,
+    "order": 2800,
     "extra": {}
   },
   "theme-aurora": {
@@ -602,7 +602,7 @@
     "images": {
       "light": "/assets/charts/theme-aurora-light.webp"
     },
-    "order": 3203,
+    "order": 2903,
     "extra": {}
   },
   "theme-deluxe": {
@@ -619,7 +619,7 @@
     "images": {
       "light": "/assets/charts/theme-deluxe-light.webp"
     },
-    "order": 3201,
+    "order": 2901,
     "extra": {}
   },
   "theme-frost": {
@@ -636,7 +636,7 @@
     "images": {
       "light": "/assets/charts/theme-frost-light.webp"
     },
-    "order": 3205,
+    "order": 2905,
     "extra": {}
   },
   "theme-inferno": {
@@ -653,7 +653,7 @@
     "images": {
       "light": "/assets/charts/theme-inferno-light.webp"
     },
-    "order": 3204,
+    "order": 2904,
     "extra": {}
   },
   "theme-none": {
@@ -670,7 +670,7 @@
     "images": {
       "light": "/assets/charts/theme-none-light.webp"
     },
-    "order": 3200,
+    "order": 2900,
     "extra": {}
   },
   "theme-prism": {
@@ -687,7 +687,7 @@
     "images": {
       "light": "/assets/charts/theme-prism-light.webp"
     },
-    "order": 3202,
+    "order": 2902,
     "extra": {}
   },
   "desktop-chart": {
@@ -704,7 +704,7 @@
     "images": {
       "light": "/assets/charts/desktop-chart-light.webp"
     },
-    "order": 3100,
+    "order": 3000,
     "extra": {}
   },
   "desktop-dashboard": {
@@ -721,7 +721,7 @@
     "images": {
       "light": "/assets/charts/desktop-dashboard-light.webp"
     },
-    "order": 3200,
+    "order": 3100,
     "extra": {}
   },
   "desktop-notebook": {
@@ -738,7 +738,7 @@
     "images": {
       "light": "/assets/charts/desktop-notebook-light.webp"
     },
-    "order": 3300,
+    "order": 3200,
     "extra": {}
   },
   "vscode-preview": {
@@ -755,7 +755,7 @@
     "images": {
       "light": "/assets/charts/vscode-preview-light.webp"
     },
-    "order": 3400,
+    "order": 3300,
     "extra": {}
   },
   "twin-2d": {
