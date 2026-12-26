@@ -4,9 +4,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import ClassVar, TypeVar
 
-from .figures import registry_totals
 from .history import History
-from .page import Estimate
+from .registries import REGISTRIES, Totals
 
 BadgeType = TypeVar("BadgeType", bound=type["Badge"])
 
@@ -57,7 +56,7 @@ class Badge(ABC):
     def write(self, folder: Path) -> Path:
         path = folder / f"{self.name}.json"
         text = json.dumps(self.payload(), ensure_ascii=False)
-        path.write_text(text + "\n", encoding="utf-8")
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
 
         return path
 
@@ -70,10 +69,7 @@ class Downloads(Badge):
     color: ClassVar[str] = "blue"
 
     def count(self) -> int:
-        pypi = Estimate.of(self.history).every
-        others = registry_totals(self.history)[1:]
-
-        return pypi + sum(total for _, total, _ in others)
+        return Totals.of(self.history).every
 
 
 @badge
@@ -84,7 +80,7 @@ class Installs(Badge):
     color: ClassVar[str] = "brightgreen"
 
     def count(self) -> int:
-        return Estimate.of(self.history).people
+        return REGISTRIES["pypi"].people(self.history)
 
 
 def publish(history: History, folder: Path) -> list[Path]:
