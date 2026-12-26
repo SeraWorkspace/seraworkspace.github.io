@@ -8,9 +8,10 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any, ClassVar, TypeVar
 
+from collect.web import Web
+
 from .clients import CLIENTS, INSTALLERS, SWEEP_VERSIONS, classify
 from .history import Daily, Fact, Record, Snapshot
-from .web import Web
 
 SourceType = TypeVar("SourceType", bound=type["Source"])
 
