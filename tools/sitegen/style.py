@@ -27,24 +27,9 @@ class Face:
         )
 
 
-ENGINE_COLORS = (
-    "rgb(99,102,241)",
-    "rgb(244,63,94)",
-    "rgb(16,185,129)",
-    "rgb(245,158,11)",
-    "rgb(139,92,246)",
-    "rgb(6,182,212)",
-)
-
 ENGINE_INKS = ("#1a202c", "#111827", "#0f172a", "#1e293b", "#334155", "#374151")
 
 ENGINE_MUTED = ("#4b5563", "#475569", "#64748b", "#6b7280")
-
-LAND = {
-    "light": ("#ddd3cb", "#fdf7f5"),
-    "dark": ("#2a3043", "#1d2130"),
-    "plate": ("#252c40", "#141826"),
-}
 
 FACES = (
     Face(family=FAMILY, weight=400, url="/fonts/ibm-plex-sans-400.woff2"),
@@ -110,28 +95,6 @@ def surface_only(chart: Chart, theme: Theme, *, title: bool = False) -> Chart:
     styled = chart.set_bg(theme.surface).font(FAMILY).inject_css(chart_css(theme))
 
     return styled if title else styled.no_title()
-
-
-def recolor(theme: Theme) -> str:
-    rules: list[str] = []
-
-    for index, engine in enumerate(ENGINE_COLORS):
-        color = f"#{theme.palette[index % len(theme.palette)]:06x}"
-        rules.append(rule(f'[stroke="{engine}"]', stroke=color))
-        rules.append(rule(f'[fill="{engine}"]', fill=color))
-
-    return "".join(rules)
-
-
-def land(theme: Theme) -> str:
-    fill, edge = LAND[theme.name]
-
-    return "".join(
-        (
-            rule('path[fill="#151b23"]', fill=fill, stroke=edge, stroke_width=".5"),
-            rule('circle[stroke="white"]', stroke=theme.surface),
-        )
-    )
 
 
 def keep_inside(html: str, width: int, *, reach: int = 48, shift: int = 22) -> str:
