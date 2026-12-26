@@ -4,8 +4,10 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, ClassVar, TypeVar
 
+from collect.facts import Facts
+from layout import Layout
+
 from .encode import Video, WebP
-from .facts import Facts
 from .studio import Move, Shot, Studio
 from .theme import DARK, LIGHT, Theme
 
@@ -27,34 +29,6 @@ class Frame:
     width: int
     height: int
     output: int
-
-
-@dataclass(frozen=True, slots=True)
-class Paths:
-    root: Path
-
-    @property
-    def scratch(self) -> Path:
-        return self.root / ".render"
-
-    @property
-    def charts(self) -> Path:
-        return self.root / "assets" / "charts"
-
-    @property
-    def demos(self) -> Path:
-        return self.root / "demos"
-
-    @property
-    def videos(self) -> Path:
-        return self.root / "assets" / "video"
-
-    @property
-    def manifest(self) -> Path:
-        return self.root / "data" / "visuals.json"
-
-    def site(self, path: Path) -> str:
-        return "/" + path.relative_to(self.root).as_posix()
 
 
 @dataclass(frozen=True, slots=True)
@@ -121,23 +95,23 @@ class Scene(ABC):
             trim=self.trim,
         )
 
-    def draft(self, theme: Theme, paths: Paths) -> Path:
-        path = paths.scratch / f"{self.key}-{theme.name}.html"
+    def draft(self, theme: Theme, layout: Layout) -> Path:
+        path = layout.scratch / f"{self.key}-{theme.name}.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         self.build(theme, self.frame).save(str(path))
 
         return path
 
-    def target(self, theme: Theme, paths: Paths, *, suffix: str = "") -> Path:
-        return paths.charts / f"{self.key}-{theme.name}{suffix}.webp"
+    def target(self, theme: Theme, layout: Layout, *, suffix: str = "") -> Path:
+        return layout.charts / f"{self.key}-{theme.name}{suffix}.webp"
 
-    def produce(self, studio: Studio, paths: Paths, encoder: WebP) -> dict[str, str]:
+    def produce(self, studio: Studio, layout: Layout, encoder: WebP) -> dict[str, str]:
         images: dict[str, str] = {}
 
         for theme in self.themes:
-            image = studio.still(self.shot(self.draft(theme, paths)))
-            saved = encoder.still(image, self.target(theme, paths), width=self.frame.output)
-            images[theme.name] = paths.site(saved)
+            image = studio.still(self.shot(self.draft(theme, layout)))
+            saved = encoder.still(image, self.target(theme, layout), width=self.frame.output)
+            images[theme.name] = layout.site(saved)
 
         return images
 
@@ -184,22 +158,22 @@ class Loop(Scene):
     def route(self, html: str) -> tuple[Move, ...]:
         return self.moves
 
-    def produce(self, studio: Studio, paths: Paths, encoder: WebP) -> dict[str, str]:
+    def produce(self, studio: Studio, layout: Layout, encoder: WebP) -> dict[str, str]:
         images: dict[str, str] = {}
 
         for theme in self.themes:
-            draft = self.draft(theme, paths)
+            draft = self.draft(theme, layout)
             moves = self.route(draft.read_text(encoding="utf-8"))
             frames = list(studio.frames(self.shot(draft), moves))
             poster, _ = frames[self.still_at]
-            moving = encoder.loop(frames, self.target(theme, paths), width=self.frame.output)
+            moving = encoder.loop(frames, self.target(theme, layout), width=self.frame.output)
             still = encoder.still(
                 poster,
-                self.target(theme, paths, suffix="-still"),
+                self.target(theme, layout, suffix="-still"),
                 width=self.frame.output,
             )
-            images[theme.name] = paths.site(moving)
-            images[f"{theme.name}-still"] = paths.site(still)
+            images[theme.name] = layout.site(moving)
+            images[f"{theme.name}-still"] = layout.site(still)
 
         return images
 
@@ -218,9 +192,9 @@ class Clip(Scene):
     def export(self, chart: Any, recording: Path) -> dict[str, Any]:
         raise NotImplementedError
 
-    def record(self, theme: Theme, paths: Paths) -> Path:
-        recording = paths.scratch / f"{self.key}.spls"
-        raw = paths.scratch / f"{self.key}-raw.mp4"
+    def record(self, theme: Theme, layout: Layout) -> Path:
+        recording = layout.scratch / f"{self.key}.spls"
+        raw = layout.scratch / f"{self.key}-raw.mp4"
         recording.parent.mkdir(parents=True, exist_ok=True)
         recording.unlink(missing_ok=True)
 
@@ -232,10 +206,10 @@ class Clip(Scene):
 
         return raw
 
-    def produce(self, studio: Studio, paths: Paths, encoder: WebP) -> dict[str, str]:
+    def produce(self, studio: Studio, layout: Layout, encoder: WebP) -> dict[str, str]:
         theme = self.themes[0]
-        raw = self.record(theme, paths)
-        stem = paths.videos / self.key
+        raw = self.record(theme, layout)
+        stem = layout.videos / self.key
         clips = self.video.encode(raw, stem)
         moment = max(0.0, self.video.length(raw) - self.poster_from_end)
         poster = self.poster.still(
@@ -245,20 +219,20 @@ class Clip(Scene):
         )
 
         return {
-            **{suffix: paths.site(path) for suffix, path in clips.items()},
-            "poster": paths.site(poster),
+            **{suffix: layout.site(path) for suffix, path in clips.items()},
+            "poster": layout.site(poster),
         }
 
 
 class Page(Scene):
     themes: ClassVar[tuple[Theme, ...]] = (LIGHT,)
 
-    def produce(self, studio: Studio, paths: Paths, encoder: WebP) -> dict[str, str]:
-        path = paths.demos / f"{self.key}.html"
+    def produce(self, studio: Studio, layout: Layout, encoder: WebP) -> dict[str, str]:
+        path = layout.demos / f"{self.key}.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         self.build(self.themes[0], self.frame).save(str(path))
 
-        return {"page": paths.site(path)}
+        return {"page": layout.site(path)}
 
 
 def chosen(
