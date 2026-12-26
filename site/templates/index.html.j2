@@ -29,7 +29,8 @@
   {% set lead = visuals.hero[0].images %}
   <link rel="preload" href="{{ lead.light }}" as="image" type="image/webp" media="(min-width: 1000px) and (prefers-color-scheme: light)" fetchpriority="high">
   <link rel="preload" href="{{ lead.dark }}" as="image" type="image/webp" media="(min-width: 1000px) and (prefers-color-scheme: dark)" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+{{ stylesheet("assets/site.css") }}  </style>
 
   <meta property="og:site_name" content="SeraPlot">
   <meta property="og:type" content="website">

@@ -99,8 +99,12 @@ class Site:
         environment.filters["listing"] = listing
         environment.filters["json"] = to_json
         environment.filters["colour"] = colour
+        environment.globals["stylesheet"] = self.stylesheet
 
         return environment
+
+    def stylesheet(self, name: str) -> Markup:
+        return Markup((self.layout.static / name).read_text(encoding="utf-8"))
 
     def load_visuals(self) -> dict[str, list[dict[str, Any]]]:
         records = json.loads(self.layout.visuals.read_text(encoding="utf-8"))
