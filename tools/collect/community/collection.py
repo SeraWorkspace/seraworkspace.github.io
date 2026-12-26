@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from downloads.web import FetchError, Web
+from collect.web import FetchError, Web
 
 from .model import Community, Section
 from .sources import SOURCES, GitHub
