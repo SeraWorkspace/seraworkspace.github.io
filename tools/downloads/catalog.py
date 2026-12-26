@@ -1,8 +1,8 @@
-from . import breakdowns
+from . import breakdowns, growth
 from .figures import FIGURES, Figure
 from .history import History
 
-MODULES = (breakdowns,)
+MODULES = (breakdowns, growth)
 
 
 def build_all(history: History) -> list[Figure]:
