@@ -1,21 +1,23 @@
 import json
-import shutil
-from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
+from downloads import dress
 from downloads.badges import BADGES, humanise, publish
-from downloads.charts import PAINTERS, Capabilities, MissingFeature, Renderer
+from downloads.breakdowns import newest
+from downloads.catalog import build_all
+from downloads.charts import CANVASES, COMPACT, PAINTERS, Capabilities, MissingFeature, Renderer
 from downloads.clients import CLIENTS, SWEEP_VERSIONS, classify
-from downloads.figures import FIGURES, Line, build_all, calendar, fold
-from downloads.history import Daily, Fact, History, Snapshot
-from downloads.page import Estimate, Page
-from downloads.sources import ClickPy, Project
-
-FIXTURES = Path(__file__).parent / "fixtures"
+from downloads.collection import Collection
+from downloads.figures import FIGURES, Line, calendar, fold
+from downloads.history import Daily, Fact, History, Snapshot, Stamp
+from downloads.registries import REGISTRIES, Totals
+from downloads.sources import SOURCES, ClickPy, Project
+from downloads.view import GROUPS, JOINED, View
+from downloads.web import FetchError
 
 
 def history() -> History:
@@ -42,6 +44,9 @@ def history() -> History:
         Snapshot("marketplace.installs", "2026-12-05", 12),
         Snapshot("github.Sera-workspace", "2026-12-05", 30),
         Fact("maven", {"latest": "2.8.9", "versions": 1, "downloads": None}),
+        Fact("pypi.countries", {"France": {"total": 9, "people": 4}}),
+        Fact("pypi.people_systems", {"Linux": 3, "unknown": 1}),
+        Fact("pypi.versions", {"2.9.0": {"total": 9, "people": 4}}),
         *(
             Daily("pypi.python_minor", category, {day: count for day in days})
             for category, count in minor.items()
@@ -146,9 +151,12 @@ def test_clickpy_splits_version_sweeps_from_people() -> None:
     ]
     sweep = [install("2026-12-01", f"1.{n}", place="SG") for n in range(SWEEP_VERSIONS)]
     people = [install("2026-12-01", "1.0"), install("2026-12-02", "1.1")]
+    versions = [{"key": "1.0", "downloads": "60"}, {"key": "", "downloads": "2"}]
+    countries = [{"code": "FR", "name": "France"}]
+    places = [{"key": "FR", "downloads": "70"}]
     source = ClickPy(
         project=Project(),
-        web=FakeWeb([agents, sweep + people]),
+        web=FakeWeb([agents, sweep + people, versions, countries, places]),
         today="2026-12-02",
     )
 
@@ -161,6 +169,8 @@ def test_clickpy_splits_version_sweeps_from_people() -> None:
     assert totals["people"] == 2
     assert set(totals) == set(CLIENTS)
     assert store.facts["pypi.sweep_groups"] == 1
+    assert store.facts["pypi.versions"] == {"1.0": {"total": 60, "people": 1}}
+    assert store.facts["pypi.countries"] == {"France": {"total": 70, "people": 2}}
 
 
 def test_calendar_fills_every_day() -> None:
@@ -190,9 +200,8 @@ def test_every_figure_is_built_from_the_history() -> None:
 
     minor = figures["pypi-python-minor"]
 
-    assert minor.lines[0].name == "Unknown / mirrors"
+    assert minor.lines[0].name == "Not sent"
     assert "crawlers" in minor.lines[0].note
-    assert "Nexus" in minor.lines[0].note
     assert len(minor.lines) == 8
 
     overall = figures["pypi-overall"]
@@ -219,37 +228,80 @@ def test_capabilities_name_what_is_missing() -> None:
     assert Capabilities.of(new).missing == []
 
 
-@pytest.fixture
-def site(tmp_path: Path) -> Iterator[Path]:
-    (tmp_path / "data").mkdir()
-    shutil.copy(FIXTURES / "facts.json", tmp_path / "data" / "facts.json")
+def test_every_figure_has_a_place_on_the_page() -> None:
+    placed = [*JOINED, *(name for group in GROUPS for name in group.figures)]
 
-    yield tmp_path
+    assert sorted(placed) == sorted(FIGURES)
 
 
-def test_the_page_embeds_every_chart_with_a_table_view(site: Path) -> None:
-    figures = build_all(history())
-    html = Page(root=site, history=history(), figures=figures).render().read_text("utf-8")
+def test_the_joined_charts_hold_every_registry_with_a_count() -> None:
+    view = View(history=history()).context()
+    labels = {split.label for split in view["totals"].splits}
 
-    for figure in figures:
-        assert f'src="/assets/downloads/{figure.name}.html"' in html
+    assert labels == {kind.label for kind in REGISTRIES.values()}
 
-    assert html.count("<details class=\"downloads-table\">") == len(figures)
-    assert '<link rel="canonical" href="https://seraworkspace.github.io/downloads.html">' in html
-    assert "Installs by people" in html
-    assert "null" in html
+    for chart in view["joined"]:
+        assert set(chart.figure.x) == labels
+        assert chart.figure.categorical
 
 
-def test_the_estimate_splits_bots_unsure_and_people() -> None:
-    estimate = Estimate.of(history())
-    per_client = {key: 10 * (i + 1) * 5 for i, key in enumerate(CLIENTS)}
+def test_running_totals_are_never_drawn_as_a_history() -> None:
+    figures = {figure.name: figure for figure in build_all(history())}
+    names = " ".join(figures["cumulative"].names)
 
-    assert estimate.people == per_client["people"]
-    assert estimate.unsure == per_client["ci"] + per_client["sweep"]
-    assert estimate.bots + estimate.unsure + estimate.people == estimate.every
-    assert estimate.served == 500
-    assert estimate.unsynced == 80
-    assert estimate.versionless == 75
+    assert all(word not in names for word in ("NuGet", "GitHub", "VS Code"))
+
+
+def test_people_bots_and_unnamed_add_up_to_the_total() -> None:
+    totals = Totals.of(history())
+    clients = {key: 10 * (i + 1) * 5 for i, key in enumerate(CLIENTS)}
+
+    assert totals.people + totals.bots + totals.unnamed == totals.every
+    assert totals.people == clients["people"] + 12
+    assert totals.bots == sum(clients.values()) - clients["people"]
+
+
+def test_a_failed_source_keeps_its_last_value_and_date() -> None:
+    class Offline:
+        def json(self, url: str, **options: Any) -> Any:
+            raise FetchError(url)
+
+        text = json
+
+    store = history()
+    store.sources["nuget"] = Stamp(updated="2026-12-05", url="https://example.org")
+    collection = Collection(today="2026-12-06", web=Offline())
+    collection.run(store)
+    nuget = REGISTRIES["nuget"].split(store)
+
+    assert len(collection.failures) == len(SOURCES)
+    assert store.updated == "2026-12-05"
+    assert (nuget.total, nuget.updated) == (40, "2026-12-05")
+
+
+def test_versions_are_ordered_by_number() -> None:
+    found = dict.fromkeys(("2.10.0", "2.9.0", "2.9.0.post1", "2.8.12"))
+
+    assert newest(found, keep=3) == ["2.9.0", "2.9.0.post1", "2.10.0"]
+
+
+@pytest.mark.parametrize("canvas", [canvas.width for canvas in CANVASES.values()])
+def test_the_legend_wraps_inside_the_chart(canvas: int) -> None:
+    names = [client.label for client in CLIENTS.values()]
+    placed = list(dress.slots(names, canvas))
+    seats = {(slot.row, slot.left) for slot in placed}
+
+    assert len(seats) == len(names)
+
+    for slot, name in zip(placed, names):
+        assert slot.left + dress.LETTER * len(name) < canvas
+
+
+def test_crowded_dates_are_hidden() -> None:
+    label = '<text x="{x}" y="9" class="sp-xt">2026-12-01</text>'
+    html = "".join(label.format(x=x) for x in (50, 80, 200))
+
+    assert list(dress.crowded(html)) == ["80"]
 
 
 def test_an_older_seraplot_leaves_the_committed_charts_alone(tmp_path: Path) -> None:
@@ -262,7 +314,12 @@ def test_an_older_seraplot_leaves_the_committed_charts_alone(tmp_path: Path) -> 
     )
 
     with pytest.raises(MissingFeature, match="ledger"):
-        Renderer(folder=tmp_path, sp=old).render(build_all(history()))
+        Renderer(
+            folder=tmp_path,
+            sp=old,
+            day="2026-12-05",
+            record=tmp_path / "charts.json",
+        ).render(build_all(history()))
 
     assert kept.read_text(encoding="utf-8") == "ledger chart"
     assert [path.name for path in tmp_path.iterdir()] == ["pypi-overall.html"]
@@ -314,5 +371,5 @@ def test_the_installs_badge_counts_only_people() -> None:
     store = history()
     badge = BADGES["installs"](history=store)
 
-    assert badge.count() == Estimate.of(store).people
+    assert badge.count() == Totals.of(store).people - 12
     assert badge.payload()["message"] == "350"
