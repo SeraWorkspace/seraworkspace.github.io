@@ -1,0 +1,58 @@
+{
+  "contributors": {
+    "updated": "2026-12-05",
+    "url": "https://example.org",
+    "value": [
+      {
+        "login": "ada",
+        "name": "Ada",
+        "url": "https://example.org/ada",
+        "avatar": "/assets/team/ada.webp",
+        "commits": 12,
+        "repositories": [
+          "plots"
+        ]
+      }
+    ]
+  },
+  "discussions": {
+    "updated": "2026-12-05",
+    "url": "https://example.org/discussions",
+    "value": {
+      "total": 0,
+      "shown": []
+    }
+  },
+  "issues": {
+    "updated": "2026-12-05",
+    "url": "https://example.org",
+    "value": [
+      {
+        "label": "good first issue",
+        "total": 7,
+        "url": "https://example.org/first",
+        "shown": [
+          {
+            "title": "Draw chart 1",
+            "url": "https://example.org/issues/1",
+            "repository": "plots",
+            "updated": "2026-12-04"
+          }
+        ]
+      },
+      {
+        "label": "help wanted",
+        "total": 9,
+        "url": "https://example.org/help",
+        "shown": [
+          {
+            "title": "Draw chart 2",
+            "url": "https://example.org/issues/2",
+            "repository": "plots",
+            "updated": "2026-12-04"
+          }
+        ]
+      }
+    ]
+  }
+}
