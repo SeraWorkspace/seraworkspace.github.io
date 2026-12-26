@@ -1,8 +1,9 @@
 from dataclasses import dataclass, field
 
+from collect.web import FetchError, Web
+
 from .history import Checked, History, Stamp
 from .sources import SOURCES, Project
-from .web import FetchError, Web
 
 FAILURES = (FetchError, KeyError, IndexError, TypeError, ValueError, SyntaxError)
 
