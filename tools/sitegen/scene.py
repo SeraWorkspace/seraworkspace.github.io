@@ -53,6 +53,10 @@ class Paths:
     def manifest(self) -> Path:
         return self.root / "data" / "visuals.json"
 
+    @property
+    def drawn(self) -> Path:
+        return self.root / "data" / "images.json"
+
     def site(self, path: Path) -> str:
         return "/" + path.relative_to(self.root).as_posix()
 
