@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+from layout import HERE
 
-PAGES = sorted(TEMPLATES.rglob("*.html.j2"))
+PAGES = sorted(HERE.templates.rglob("*.html.j2"))
 
 HIDDEN = re.compile(r"<(script|style|pre|code)\b.*?</\1>", re.DOTALL)
 
@@ -16,7 +16,7 @@ TAG = re.compile(r"<[^>]*>")
 
 LITERAL = re.compile(r"\"([^\"]*)\"|'([^']*)'")
 
-NAMES = re.compile(r"\b(?:[23]D|PyO3|MP4)\b")
+NAMES = re.compile(r"\b(?:[23]D|PyO3|MP4|404)\b")
 
 NOT_PROSE = ("/", "(", "<", "=", "_", "#")
 
