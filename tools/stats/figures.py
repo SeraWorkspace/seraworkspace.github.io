@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from itertools import accumulate
 
-from .clients import CLIENTS
-from .history import History
+from collect.downloads.clients import CLIENTS
+from collect.downloads.history import History
 
 PALETTE_SLOTS = 8
 
