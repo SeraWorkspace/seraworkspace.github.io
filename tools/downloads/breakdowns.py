@@ -165,7 +165,7 @@ def versions(history: History) -> Figure | None:
     return categories(
         "versions",
         title="PyPI downloads of the latest versions",
-        caption="A new version draws a wave of mirrors within hours, whoever installs it.",
+        caption="Mirrors copy every new version, whoever installs it.",
         x=picked,
         lines=[
             Line(key="people", name=SPLIT_NAMES["people"], values=people),
