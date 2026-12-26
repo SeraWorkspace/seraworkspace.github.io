@@ -302,6 +302,7 @@ class WordCloud(Scene):
         chart = sp.wordcloud(
             "Words",
             **samples.demo(params, next(iter(params))),
+            palette=theme.series(len(theme.palette)),
             width=frame.width,
             height=frame.height,
         )
