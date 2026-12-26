@@ -1,20 +1,20 @@
 import json
 import subprocess
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from community.model import Community
-from downloads.history import History
-from downloads.view import View
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 
-from .facts import Facts
-from .highlight import colour
+from collect.community.model import Community
+from collect.downloads.history import History
+from collect.facts import Facts
+from layout import Layout, Settings
+from stats.view import View
 
-TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+from .highlight import colour
 
 REQUIRED_GROUPS = (
     "hero",
@@ -42,6 +42,9 @@ class Target:
 
 TARGETS = (
     Target(template="index.html.j2", output="index.html"),
+    Target(template="404.html.j2", output="404.html"),
+    Target(template="downloads.html.j2", output="downloads.html"),
+    Target(template="robots.txt.j2", output="robots.txt"),
     Target(template="sitemap-root.xml.j2", output="sitemap-root.xml"),
     Target(template="sitemap.xml.j2", output="sitemap.xml"),
 )
@@ -83,18 +86,15 @@ def last_change(root: Path, *paths: str) -> str:
 
 @dataclass(slots=True)
 class Site:
-    root: Path
+    layout: Layout
+    settings: Settings
     facts: Facts
-    templates: Path = TEMPLATES
     targets: tuple[Target, ...] = TARGETS
     required: tuple[str, ...] = REQUIRED_GROUPS
-    manifest: Path | None = None
-    data: Path | None = None
-    visuals: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
     def environment(self) -> Environment:
         environment = Environment(
-            loader=FileSystemLoader(self.templates),
+            loader=FileSystemLoader(self.layout.templates),
             undefined=StrictUndefined,
             autoescape=select_autoescape(("html", "xml", "j2")),
             trim_blocks=True,
@@ -110,8 +110,7 @@ class Site:
         return environment
 
     def load_visuals(self) -> dict[str, list[dict[str, Any]]]:
-        path = self.manifest or self.root / "data" / "visuals.json"
-        records = json.loads(path.read_text(encoding="utf-8"))
+        records = json.loads(self.layout.visuals.read_text(encoding="utf-8"))
         groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
         for record in sorted(records.values(), key=lambda item: item.get("order", 0)):
@@ -124,33 +123,35 @@ class Site:
 
         return dict(groups)
 
-    def record(self, name: str) -> Path:
-        return (self.data or self.root / "data") / name
-
     def updated(self) -> str:
-        design = last_change(self.root, "tools/templates", "assets/site.css", "assets/site.js")
+        design = last_change(self.layout.root, "site")
 
         return max(self.facts.value("release.date"), design)
 
     def context(self) -> dict[str, Any]:
         return {
+            "site": self.settings.url,
+            "docs": self.settings.docs,
+            "repo": self.settings.repository,
+            "organization": self.settings.organization,
+            "data": f"{self.settings.source}/blob/main/data/",
             "facts": self.facts.tree(),
             "sources": self.facts.sources(),
-            "visuals": self.visuals or self.load_visuals(),
+            "visuals": self.load_visuals(),
             "updated": self.updated(),
-            "downloads": View(history=History.load(self.record("downloads.json"))).context(),
-            "drawn": json.loads(self.record("charts.json").read_text(encoding="utf-8")),
-            "community": Community.load(self.record("community.json")).tree(),
+            "downloads": View(history=History.load(self.layout.downloads)).context(),
+            "drawn": json.loads(self.layout.drawn.read_text(encoding="utf-8")),
+            "community": Community.load(self.layout.community).tree(),
         }
 
-    def render(self) -> list[Path]:
+    def render(self, output: Path) -> list[Path]:
         environment = self.environment()
         context = self.context()
         written: list[Path] = []
 
         for target in self.targets:
             html = environment.get_template(target.template).render(**context)
-            path = self.root / target.output
+            path = output / target.output
             path.write_text(html, encoding="utf-8", newline="\n")
             written.append(path)
 
