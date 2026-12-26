@@ -1,6 +1,6 @@
 {
   "audit.claims": {
-    "value": 33,
+    "value": 42,
     "source": {
       "label": "Chart audit on Sera-workspace main",
       "url": "https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/metric.rs"
@@ -29,6 +29,10 @@
       {
         "name": "1m",
         "points": 1000000
+      },
+      {
+        "name": "10k",
+        "points": 10000
       }
     ],
     "source": {
