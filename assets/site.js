@@ -85,30 +85,129 @@ class CopyButton {
 
 
 class FittedFrame {
+  static NARROW = 520;
+
+  static LARGEST = 1.4;
+
   constructor(frame) {
     this.frame = frame;
-    this.width = Number(frame.getAttribute("width"));
-    this.height = Number(frame.getAttribute("height"));
+    this.holder = frame.parentElement;
+    this.limit = "grow" in frame.dataset ? FittedFrame.LARGEST : 1;
+
+    this.wide = {
+      src: frame.getAttribute("src"),
+      width: Number(frame.getAttribute("width")),
+      height: Number(frame.getAttribute("height")),
+    };
+
+    this.compact = frame.dataset.compact
+      ? {
+          src: frame.dataset.compact,
+          width: Number(frame.dataset.compactWidth),
+          height: Number(frame.dataset.compactHeight),
+        }
+      : this.wide;
   }
 
   mount() {
-    const holder = this.frame.parentElement;
+    new ResizeObserver(([entry]) => this.fit(entry.contentRect.width)).observe(this.holder);
+  }
+
+  use(canvas) {
+    if (this.canvas === canvas) {
+      return;
+    }
+
+    this.canvas = canvas;
+
+    if (this.frame.getAttribute("src") !== canvas.src) {
+      this.frame.setAttribute("src", canvas.src);
+    }
 
     Object.assign(this.frame.style, {
-      width: `${this.width}px`,
-      height: `${this.height}px`,
+      width: `${canvas.width}px`,
+      height: `${canvas.height}px`,
       aspectRatio: "auto",
       transformOrigin: "0 0",
     });
-
-    new ResizeObserver(([entry]) => this.fit(holder, entry.contentRect.width)).observe(holder);
   }
 
-  fit(holder, available) {
-    const scale = Math.min(1, available / this.width);
+  fit(available) {
+    if (!available) {
+      return;
+    }
+
+    this.use(available < FittedFrame.NARROW ? this.compact : this.wide);
+
+    const scale = Math.min(this.limit, available / this.canvas.width);
 
     this.frame.style.transform = `scale(${scale})`;
-    holder.style.height = `${this.height * scale}px`;
+    this.holder.style.height = `${this.canvas.height * scale}px`;
+  }
+}
+
+
+const CALM = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+
+class Counter {
+  static DURATION = 1100;
+
+  constructor(element) {
+    this.element = element;
+    this.text = element.textContent.trim();
+    this.match = this.text.match(/^\d[\d,]*(?:\.(\d+))?$/);
+  }
+
+  mount() {
+    if (!this.match || CALM.matches || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    this.target = Number(this.text.replace(/,/g, ""));
+    this.decimals = (this.match[1] || "").length;
+    this.grouped = this.text.includes(",");
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        this.run();
+      }
+    });
+
+    observer.observe(this.element);
+  }
+
+  format(value) {
+    return value.toLocaleString("en-US", {
+      minimumFractionDigits: this.decimals,
+      maximumFractionDigits: this.decimals,
+      useGrouping: this.grouped,
+    });
+  }
+
+  run() {
+    const start = performance.now();
+    const width = this.element.getBoundingClientRect().width;
+
+    this.element.style.minWidth = `${width}px`;
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / Counter.DURATION);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      this.element.textContent = this.format(this.target * eased);
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+        return;
+      }
+
+      this.element.textContent = this.text;
+      this.element.style.minWidth = "";
+    };
+
+    window.requestAnimationFrame(step);
   }
 }
 
@@ -117,6 +216,7 @@ const REGISTRY = [
   ["[data-tabs]", Tabs],
   ["[data-copy]", CopyButton],
   [".window-frame", FittedFrame],
+  ["[data-count]", Counter],
 ];
 
 
