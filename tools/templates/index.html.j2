@@ -2,6 +2,7 @@
 {% set site = "https://seraworkspace.github.io/" %}
 {% set docs = "https://seraworkspace.github.io/Sera-workspace/" %}
 {% set repo = "https://github.com/SeraWorkspace/Sera-workspace" %}
+{% set data = "https://github.com/SeraWorkspace/seraworkspace.github.io/blob/main/data/" %}
 {% set catalog = facts.catalog %}
 {% set release = facts.release %}
 {% set title = "SeraPlot – Rust charting library: Python, JS, C#, Java, C++" %}
@@ -29,7 +30,9 @@
 
   <link rel="preload" href="/fonts/sera-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ visuals.hero[0].images.plate }}" as="image" type="image/webp" media="(min-width: 1000px)" fetchpriority="high">
+  {% set lead = visuals.hero[0].images %}
+  <link rel="preload" href="{{ lead.light }}" as="image" type="image/webp" media="(min-width: 1000px) and (prefers-color-scheme: light)" fetchpriority="high">
+  <link rel="preload" href="{{ lead.dark }}" as="image" type="image/webp" media="(min-width: 1000px) and (prefers-color-scheme: dark)" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
 
   <meta property="og:site_name" content="SeraPlot">
@@ -64,6 +67,7 @@
     {% include "partials/hero.html.j2" %}
     {% include "partials/scope.html.j2" %}
     {% include "partials/catalog.html.j2" %}
+    {% include "partials/downloads.html.j2" %}
     {% include "partials/methods.html.j2" %}
     {% include "partials/themes.html.j2" %}
     {% include "partials/languages.html.j2" %}
