@@ -5,6 +5,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from community.model import Community
+from downloads.history import History
+from downloads.view import View
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 
@@ -15,7 +18,6 @@ TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
 
 REQUIRED_GROUPS = (
     "hero",
-    "maps",
     "gallery",
     "variants",
     "twins",
@@ -46,7 +48,11 @@ TARGETS = (
 
 
 def number(value: int | float) -> str:
-    return f"{value:,}"
+    return f"{round(value):,}"
+
+
+def percent(part: float, whole: float) -> str:
+    return f"{part / whole:.1%}".removesuffix("%") if whole else "0"
 
 
 def listing(items: list[str], *, last: str = "and") -> str:
@@ -83,6 +89,7 @@ class Site:
     targets: tuple[Target, ...] = TARGETS
     required: tuple[str, ...] = REQUIRED_GROUPS
     manifest: Path | None = None
+    data: Path | None = None
     visuals: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
     def environment(self) -> Environment:
@@ -95,6 +102,7 @@ class Site:
             keep_trailing_newline=True,
         )
         environment.filters["num"] = number
+        environment.filters["pct"] = percent
         environment.filters["listing"] = listing
         environment.filters["json"] = to_json
         environment.filters["colour"] = colour
@@ -116,6 +124,9 @@ class Site:
 
         return dict(groups)
 
+    def record(self, name: str) -> Path:
+        return (self.data or self.root / "data") / name
+
     def updated(self) -> str:
         design = last_change(self.root, "tools/templates", "assets/site.css", "assets/site.js")
 
@@ -127,6 +138,8 @@ class Site:
             "sources": self.facts.sources(),
             "visuals": self.visuals or self.load_visuals(),
             "updated": self.updated(),
+            "downloads": View(history=History.load(self.record("downloads.json"))).context(),
+            "community": Community.load(self.record("community.json")).tree(),
         }
 
     def render(self) -> list[Path]:
@@ -137,7 +150,7 @@ class Site:
         for target in self.targets:
             html = environment.get_template(target.template).render(**context)
             path = self.root / target.output
-            path.write_text(html, encoding="utf-8")
+            path.write_text(html, encoding="utf-8", newline="\n")
             written.append(path)
 
         return written
