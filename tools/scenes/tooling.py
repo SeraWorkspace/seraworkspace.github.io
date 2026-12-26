@@ -3,9 +3,11 @@ from typing import Any, ClassVar
 
 from PIL import Image
 
+from collect.facts.web import Web
+from layout import Layout
+
 from .encode import WebP
-from .facts.web import Web
-from .scene import Frame, Paths, Scene, register
+from .scene import Frame, Scene, register
 from .studio import Studio
 from .theme import LIGHT, Theme
 
@@ -33,10 +35,10 @@ class Screenshot(Scene):
 
         return image.convert("RGB")
 
-    def produce(self, studio: Studio, paths: Paths, encoder: WebP) -> dict[str, str]:
-        saved = encoder.still(self.download(), self.target(LIGHT, paths), width=self.frame.output)
+    def produce(self, studio: Studio, layout: Layout, encoder: WebP) -> dict[str, str]:
+        saved = encoder.still(self.download(), self.target(LIGHT, layout), width=self.frame.output)
 
-        return {"light": paths.site(saved)}
+        return {"light": layout.site(saved)}
 
 
 @register
