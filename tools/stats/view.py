@@ -2,11 +2,12 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
 
+from collect.downloads.clients import CLIENTS
+from collect.downloads.history import History
+
 from .catalog import build_all
 from .charts import COMPACT, FOLDER, Canvas, canvas_of, file_name
-from .clients import CLIENTS
 from .figures import Figure
-from .history import History
 from .registries import Totals
 
 
