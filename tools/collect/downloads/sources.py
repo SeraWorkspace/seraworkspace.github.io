@@ -10,7 +10,8 @@ from typing import Any, ClassVar, TypeVar
 
 from collect.web import Web
 
-from .clients import CLIENTS, INSTALLERS, SWEEP_VERSIONS, UNNAMED, classify
+from .clients import CLIENTS, INSTALLERS, SWEEP_VERSIONS, UNNAMED, classify, nuget_client
+from .estimates import Asset, busiest_release
 from .history import Daily, Drop, Fact, Record, Snapshot
 
 SourceType = TypeVar("SourceType", bound=type["Source"])
@@ -39,6 +40,8 @@ class Project:
     repositories: tuple[str, ...] = (
         "SeraWorkspace/Sera-workspace",
         "SeraWorkspace/sera-desktop",
+        "SeraWorkspace/seraplot-extention-vsce",
+        "feur25/Sera",
     )
 
 
@@ -301,6 +304,41 @@ class NuGet(Source):
 
 @source
 @dataclass(frozen=True, slots=True)
+class NuGetClients(Source):
+    name: ClassVar[str] = "nuget-clients"
+    page_url: ClassVar[str] = (
+        "https://www.nuget.org/stats/packages/{project.nuget}?groupby=ClientName"
+    )
+
+    report: ClassVar[str] = "https://www.nuget.org/stats/reports/packages/{}?groupby=ClientName"
+
+    def records(self) -> Iterator[Record]:
+        found = Counter({"people": 0, "bots": 0})
+
+        for row in self.web.json(self.report.format(self.project.nuget))["Facts"]:
+            about = row["Dimensions"]
+            found[nuget_client(about["ClientName"], about["ClientVersion"])] += int(row["Amount"])
+
+        for part in ("people", "bots"):
+            yield Snapshot(metric=f"{part}.nuget", day=self.today, total=found[part])
+
+
+@source
+@dataclass(frozen=True, slots=True)
+class JsDelivr(Source):
+    name: ClassVar[str] = "jsdelivr"
+    page_url: ClassVar[str] = "https://www.jsdelivr.com/package/npm/{project.npm}"
+
+    def records(self) -> Iterator[Record]:
+        url = f"https://data.jsdelivr.com/v1/stats/packages/npm/{self.project.npm}?period=year"
+        found = self.web.json(url)["hits"]["dates"]
+        counts = {day: hits for day, hits in found.items() if hits}
+
+        yield Daily(metric="jsdelivr.daily", category="hits", counts=counts)
+
+
+@source
+@dataclass(frozen=True, slots=True)
 class Maven(Source):
     name: ClassVar[str] = "maven"
     page_url: ClassVar[str] = (
@@ -382,14 +420,23 @@ class GitHubReleases(Source):
 
     def records(self) -> Iterator[Record]:
         for repository in self.project.repositories:
-            total = sum(
-                int(asset["download_count"])
+            releases = [
+                tuple(
+                    Asset(name=asset["name"], downloads=int(asset["download_count"]))
+                    for asset in release.get("assets", [])
+                )
                 for release in self.releases(repository)
-                for asset in release.get("assets", [])
-            )
+            ]
+            total = sum(asset.downloads for assets in releases for asset in assets)
             name = repository.split("/")[-1]
 
             yield Snapshot(metric=f"github.{name}", day=self.today, total=total)
+
+            yield Snapshot(
+                metric=f"people.github.{name}",
+                day=self.today,
+                total=busiest_release(releases),
+            )
 
 
 @source

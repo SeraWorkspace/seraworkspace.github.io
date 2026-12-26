@@ -4,8 +4,8 @@
 {% set tiles = [
   (totals.every, "downloads on every registry", ""),
   (totals.bots, "by mirrors, crawlers, scripts and CI", totals.bots | pct(totals.every)),
-  (totals.unnamed, "from registries that never say who downloads", totals.unnamed | pct(totals.every)),
-  (totals.people, "installs that look like people", totals.people | pct(totals.every)),
+  (totals.unnamed, "that no registry can tell apart", totals.unnamed | pct(totals.every)),
+  (totals.people, "installs by people, estimated", totals.people | pct(totals.every)),
 ] %}
 <section class="section downloads" id="downloads" aria-labelledby="downloads-title">
   <div class="wrap">
@@ -44,6 +44,7 @@
             <th scope="col">Registry</th>
             <th scope="col">Downloads</th>
             <th scope="col">People</th>
+            <th scope="col">Basis</th>
             <th scope="col">Mirrors and bots</th>
             <th scope="col">Not told apart</th>
             <th scope="col">Counted on</th>
@@ -54,7 +55,8 @@
           <tr>
             <th scope="row"><a href="{{ split.url }}">{{ split.label }}</a></th>
             <td>{{ split.total | num }}</td>
-            <td>{{ split.people | num if split.people else "–" }}</td>
+            <td>{{ split.people | num if split.known else "–" }}</td>
+            <td>{{ split.basis }}</td>
             <td>{{ split.bots | num if split.bots else "–" }}</td>
             <td>{{ split.unnamed | num if split.unnamed else "–" }}</td>
             <td><time datetime="{{ split.updated }}">{{ split.updated }}</time></td>
@@ -128,6 +130,13 @@
           <dd>{{ split.method }}</dd>
         </div>
         {% endfor %}
+
+        {% if downloads.private_url %}
+        <div>
+          <dt>Maven Central</dt>
+          <dd>Only the publisher can read its counts, so nothing from Maven is in the total. Not known.</dd>
+        </div>
+        {% endif %}
 
         <div>
           <dt>Source</dt>

@@ -69,6 +69,7 @@ def everyone(history: History) -> list[Curve]:
     curves = (
         Curve("pypi", "pypi", added_up(history, "pypi.clients"), counted=True),
         Curve("npm", "npm", added_up(history, "npm.daily"), counted=True),
+        Curve("jsdelivr", "jsdelivr", added_up(history, "jsdelivr.daily"), counted=True),
         Curve("github", "github", readings(history, *github), counted=False),
         Curve("marketplace", "marketplace", readings(history, *marketplace), counted=False),
         Curve("nuget", "nuget", readings(history, "nuget.total"), counted=False),
@@ -164,12 +165,18 @@ def growth_close(history: History) -> Figure | None:
 def growth_people(history: History) -> Figure | None:
     curves = people(history)
     told = {curve.registry for curve in curves}
-    silent = [split.label for split in Totals.of(history).splits if split.key not in told]
-    reason = f"{listing(silent)} never say who downloads, so they have no line." if silent else ""
+    missing = [split for split in Totals.of(history).splits if split.key not in told]
+    silent = listing([split.label for split in missing if not split.known])
+    partial = listing([split.label for split in missing if split.known])
+
+    reasons = (
+        f"{silent} never say who downloads, so they have no line." if silent else "",
+        f"{partial} give an estimate of the total only: see the table." if partial else "",
+    )
 
     return drawing(
         "growth-people",
         curves,
         title="People only: running total of installs",
-        caption=f"{reason} {started(curves)}".strip(),
+        caption=" ".join(filter(None, (*reasons, started(curves)))),
     )

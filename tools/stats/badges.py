@@ -66,7 +66,7 @@ class Badge(ABC):
 @dataclass(frozen=True, slots=True)
 class Downloads(Badge):
     name: ClassVar[str] = "downloads"
-    label: ClassVar[str] = "installs by people"
+    label: ClassVar[str] = "installs by people (estimate)"
     color: ClassVar[str] = "brightgreen"
 
     def count(self) -> int:
@@ -77,7 +77,7 @@ class Downloads(Badge):
 @dataclass(frozen=True, slots=True)
 class Installs(Badge):
     name: ClassVar[str] = "installs"
-    label: ClassVar[str] = "pypi installs by people"
+    label: ClassVar[str] = "pypi installs by people (estimate)"
     color: ClassVar[str] = "brightgreen"
 
     def count(self) -> int:

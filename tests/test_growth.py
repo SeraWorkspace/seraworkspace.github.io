@@ -20,7 +20,14 @@ def drawn(name: str, *readings: Snapshot) -> Figure:
 def test_every_registry_has_a_line() -> None:
     figure = drawn("growth-everyone")
 
-    assert [line.key for line in figure.lines] == ["pypi", "npm", "github", "marketplace", "nuget"]
+    assert [line.key for line in figure.lines] == [
+        "pypi",
+        "npm",
+        "jsdelivr",
+        "github",
+        "marketplace",
+        "nuget",
+    ]
 
 
 def test_a_running_total_starts_at_the_first_reading() -> None:
@@ -43,10 +50,13 @@ def test_people_are_drawn_only_where_a_registry_names_them() -> None:
     figure = drawn("growth-people")
 
     assert [line.key for line in figure.lines] == ["people-pypi", "people-marketplace"]
-    assert "never say who downloads" in figure.caption
+    silent, partial = figure.caption.split(" never say who downloads")
 
-    for silent in ("npm", "NuGet", "GitHub"):
-        assert silent in figure.caption
+    for name in ("npm", "jsDelivr"):
+        assert name in silent
+
+    for name in ("NuGet", "GitHub"):
+        assert name in partial
 
 
 def test_the_drawn_line_is_cut_to_the_known_days() -> None:

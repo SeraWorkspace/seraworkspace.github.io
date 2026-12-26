@@ -40,6 +40,7 @@ def history() -> History:
         Daily("pypi.python_major", "3", {day: 5 for day in days}),
         Daily("pypi.system", "Linux", {day: 4 for day in days}),
         Daily("npm.daily", "downloads", {day: 3 for day in days}),
+        Daily("jsdelivr.daily", "hits", {"2026-12-04": 3}),
         Snapshot("nuget.total", "2026-12-05", 40),
         Snapshot("marketplace.installs", "2026-12-05", 12),
         Snapshot("marketplace.downloads", "2026-12-05", 8),
@@ -366,7 +367,7 @@ def test_the_downloads_badge_leaves_mirrors_and_bots_out() -> None:
 
     assert badge.count() == totals.people
     assert badge.count() < totals.every
-    assert badge.payload()["label"] == "installs by people"
+    assert badge.payload()["label"] == "installs by people (estimate)"
     assert badge.payload()["message"] == "362"
 
 
