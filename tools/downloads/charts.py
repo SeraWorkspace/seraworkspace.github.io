@@ -1,3 +1,4 @@
+import json
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -5,9 +6,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any, ClassVar, TypeVar
 
-from sitegen.style import rule
-from sitegen.theme import DARK, Theme
-
+from . import dress
 from .figures import Figure
 
 THEME = "ledger"
@@ -18,28 +17,15 @@ FOLDER = "assets/downloads"
 
 ROW_HEIGHT = 30
 
-ROWS_FRAME = 90
+ROWS_FRAME = 44
+
+LEGEND_COLUMN = 140
+
+NOTED_LINES = 3
 
 PainterType = TypeVar("PainterType", bound=type["Painter"])
 
 PAINTERS: dict[str, "Painter"] = {}
-
-TONES: dict[str, int] = {
-    "people": 0xD0602C,
-    "bots": 0x2B5FAF,
-    "unnamed": 0x8E9AAF,
-    "mirror": 0x2B5FAF,
-    "unknown": 0x5B8FE0,
-    "browser": 0x0F9A83,
-    "script": 0x6CC3B0,
-    "ci": 0xB8860B,
-    "sweep": 0x9B4DCA,
-    "pypi": 0x2B5FAF,
-    "npm": 0x0F9A83,
-    "with_mirrors": 0x8E9AAF,
-    "without_mirrors": 0x2B5FAF,
-}
-
 
 class MissingFeature(RuntimeError):
     pass
@@ -49,13 +35,12 @@ class MissingFeature(RuntimeError):
 class Canvas:
     width: int
     height: int
-    legend: str = "right"
 
 
 CANVASES: dict[str, Canvas] = {
     "wide": Canvas(width=1156, height=400),
-    "half": Canvas(width=570, height=360, legend="bottom"),
-    COMPACT: Canvas(width=360, height=320, legend="bottom"),
+    "half": Canvas(width=570, height=360),
+    COMPACT: Canvas(width=360, height=320),
 }
 
 
@@ -68,7 +53,6 @@ def canvas_of(figure: Figure, name: str) -> Canvas:
     return Canvas(
         width=canvas.width,
         height=ROWS_FRAME + ROW_HEIGHT * len(figure.x),
-        legend=canvas.legend,
     )
 
 
@@ -104,28 +88,51 @@ class Capabilities:
         return [name for name, present in wanted.items() if not present]
 
 
-def night(theme: Theme) -> str:
-    rules = (
-        rule("html,body,.chart-container", background=f"{theme.surface} !important"),
-        rule(".sp-bg", fill=f"{theme.surface} !important"),
-        rule(".sp-ttl", fill=f"{theme.ink} !important"),
-        rule(".sp-xt,.sp-yt,.sp-xl,.sp-yl", fill=f"{theme.muted} !important"),
-        rule("svg g[data-legend] text", fill=f"{theme.ink} !important"),
-        rule(".sp-ax-x,.sp-ax-y", stroke=f"{theme.rule} !important"),
-        rule(":root .sp-gl.sp-gl.sp-gl.sp-gl", stroke=f"{theme.rule} !important"),
-    )
+@dataclass(frozen=True, slots=True)
+class Sheet:
+    figure: Figure
+    canvas: Canvas
 
-    return f"@media (prefers-color-scheme:dark){{{''.join(rules)}}}"
+    @property
+    def names(self) -> list[str]:
+        return self.figure.names
 
+    @property
+    def tones(self) -> list[dress.Tone]:
+        return dress.tones_for([line.key for line in self.figure.lines])
 
-def dress() -> str:
-    flat = rule(
-        '[id^="spp"],.chart-container,.c3w,div:has(> svg)',
-        border_radius="0 !important",
-        box_shadow="none !important",
-    )
+    @property
+    def palette(self) -> list[int]:
+        return [tone.light for tone in self.tones]
 
-    return flat + night(DARK)
+    @property
+    def width(self) -> int:
+        if self.figure.kind == "rows":
+            return self.canvas.width - dress.VALUE_COLUMN
+
+        spare = LEGEND_COLUMN if len(self.names) > 1 else 0
+
+        return self.canvas.width + spare
+
+    @property
+    def height(self) -> int:
+        return self.canvas.height - dress.lift(self.names, self.canvas.width)
+
+    def labels(self, html: str) -> str:
+        if self.figure.kind == "rows":
+            return dress.direct()
+
+        return dress.lean(html) if self.figure.categorical else dress.thin(html)
+
+    def css(self, html: str) -> str:
+        parts = (
+            dress.frame(self.names, self.canvas.width, self.width),
+            dress.colors(self.tones),
+            dress.legend(html, self.names, self.canvas.width),
+            self.labels(html),
+        )
+
+        return "".join(parts)
 
 
 class Painter(ABC):
@@ -133,49 +140,41 @@ class Painter(ABC):
     unified: ClassVar[bool] = True
 
     @abstractmethod
-    def draw(self, sp: ModuleType, figure: Figure, canvas: Canvas) -> Any: ...
+    def draw(self, sp: ModuleType, sheet: Sheet) -> Any: ...
 
-    def colors(self, figure: Figure) -> list[int] | None:
-        known = [TONES[line.key] for line in figure.lines if line.key in TONES]
-
-        return known if len(known) == len(figure.lines) else None
-
-    def paint(self, sp: ModuleType, figure: Figure, canvas: Canvas) -> Any:
-        chart = self.draw(sp, figure, canvas).no_title().show_grid().nice_y_axis()
-        colors = self.colors(figure)
-
-        if colors:
-            chart = chart.palette(colors)
-
-        if len(figure.lines) > 1:
-            chart = chart.legend_position(canvas.legend)
+    def paint(self, sp: ModuleType, sheet: Sheet) -> Any:
+        figure = sheet.figure
+        chart = self.draw(sp, sheet).no_title().show_grid().nice_y_axis()
 
         if self.unified:
             chart = chart.hover_unified(
                 list(figure.x),
                 figure.series,
                 names=figure.names,
-                notes=figure.notes,
+                notes=figure.notes if len(figure.lines) <= NOTED_LINES else [],
                 total=figure.total,
                 sort="desc",
             )
 
-        return chart.inject_css(dress())
+        return chart.inject_css(sheet.css(str(chart)))
 
 
 @painter
 class LinePainter(Painter):
     kind = "line"
 
-    def draw(self, sp: ModuleType, figure: Figure, canvas: Canvas) -> Any:
+    def draw(self, sp: ModuleType, sheet: Sheet) -> Any:
+        figure = sheet.figure
+
         return sp.multiline(
             figure.title,
             x_labels=list(figure.x),
             series=figure.series,
             series_names=figure.names,
+            palette=sheet.palette,
             show_points=False,
-            width=canvas.width,
-            height=canvas.height,
+            width=sheet.width,
+            height=sheet.height,
         )
 
 
@@ -183,15 +182,18 @@ class LinePainter(Painter):
 class StackPainter(Painter):
     kind = "stacked"
 
-    def draw(self, sp: ModuleType, figure: Figure, canvas: Canvas) -> Any:
+    def draw(self, sp: ModuleType, sheet: Sheet) -> Any:
+        figure = sheet.figure
+
         return sp.area(
             figure.title,
             x_labels=list(figure.x),
             series=figure.series,
             series_names=figure.names,
+            palette=sheet.palette,
             variant="stacked",
-            width=canvas.width,
-            height=canvas.height,
+            width=sheet.width,
+            height=sheet.height,
         )
 
 
@@ -200,32 +202,39 @@ class RowPainter(Painter):
     kind = "rows"
     unified = False
 
-    def draw(self, sp: ModuleType, figure: Figure, canvas: Canvas) -> Any:
+    def draw(self, sp: ModuleType, sheet: Sheet) -> Any:
+        figure = sheet.figure
+
         return sp.bar(
             figure.title,
             labels=list(figure.x),
             values=figure.series[0],
             variant="horizontal",
-            color=f"#{TONES['people']:06x}",
-            width=canvas.width,
-            height=canvas.height,
-        )
+            show_values=True,
+            color=dress.hexed(sheet.palette[0]),
+            width=sheet.width,
+            height=sheet.height,
+        ).custom_js(dress.WHOLE_VALUES)
 
 
 @painter
 class StackedBarPainter(Painter):
     kind = "stacked-bars"
 
-    def draw(self, sp: ModuleType, figure: Figure, canvas: Canvas) -> Any:
+    def draw(self, sp: ModuleType, sheet: Sheet) -> Any:
+        figure = sheet.figure
+
         return sp.bar(
             figure.title,
             labels=list(figure.x),
             values=figure.series[0],
             series=figure.series,
             series_names=figure.names,
+            palette=sheet.palette,
             variant="stacked",
-            width=canvas.width,
-            height=canvas.height,
+            legend_position="right",
+            width=sheet.width,
+            height=sheet.height,
         )
 
 
@@ -233,6 +242,8 @@ class StackedBarPainter(Painter):
 class Renderer:
     folder: Path
     sp: ModuleType
+    day: str
+    record: Path
 
     def check(self) -> None:
         missing = Capabilities.of(self.sp).missing
@@ -251,16 +262,22 @@ class Renderer:
             self.sp.reset_theme()
 
         self.prune(written)
+        self.sign()
 
         return written
 
     def write(self, figure: Figure) -> Iterator[Path]:
         for name in (figure.layout, COMPACT):
-            chart = PAINTERS[figure.kind].paint(self.sp, figure, canvas_of(figure, name))
+            sheet = Sheet(figure=figure, canvas=canvas_of(figure, name))
+            chart = PAINTERS[figure.kind].paint(self.sp, sheet)
             path = self.folder / file_name(figure, compact=name == COMPACT)
-            path.write_text(str(chart), encoding="utf-8", newline="\n")
+            path.write_text(dress.plain(str(chart)), encoding="utf-8", newline="\n")
 
             yield path
+
+    def sign(self) -> None:
+        stamp = {"updated": self.day, "version": self.sp.__version__}
+        self.record.write_text(json.dumps(stamp) + "\n", encoding="utf-8", newline="\n")
 
     def prune(self, written: list[Path]) -> None:
         for path in self.folder.glob("*.html"):
