@@ -70,10 +70,12 @@
       {% for cell in cells %}
       <li class="scope-cell">
         <a class="scope-link" href="#{{ cell.anchor }}">
-          <span class="scope-value">{{ cell.value }}</span>
+          <span class="scope-value" data-count>{{ cell.value }}</span>
           <span class="scope-unit">{{ cell.unit }}</span>
         </a>
+
         <p class="scope-detail">{{ cell.detail }}</p>
+
         {{ ui.source(sources, cell.source) }}
       </li>
       {% endfor %}
