@@ -5,19 +5,19 @@ from typing import Any
 
 import pytest
 
-from downloads import dress
-from downloads.badges import BADGES, humanise, publish
-from downloads.breakdowns import newest
-from downloads.catalog import build_all
-from downloads.charts import CANVASES, COMPACT, PAINTERS, Capabilities, MissingFeature, Renderer
-from downloads.clients import CLIENTS, SWEEP_VERSIONS, classify
-from downloads.collection import Collection
-from downloads.figures import FIGURES, Line, calendar, fold
-from downloads.history import Daily, Fact, History, Snapshot, Stamp
-from downloads.registries import REGISTRIES, Totals
-from downloads.sources import SOURCES, ClickPy, Project
-from downloads.view import GROUPS, JOINED, View
-from downloads.web import FetchError
+from collect.downloads.clients import CLIENTS, SWEEP_VERSIONS, classify
+from collect.downloads.collection import Collection
+from collect.downloads.history import Daily, Fact, History, Snapshot, Stamp
+from collect.downloads.sources import SOURCES, ClickPy, Project
+from collect.web import FetchError
+from stats import dress
+from stats.badges import BADGES, humanise, publish
+from stats.breakdowns import newest
+from stats.catalog import build_all
+from stats.charts import CANVASES, PAINTERS, Capabilities, MissingFeature, Renderer
+from stats.figures import FIGURES, Line, calendar, fold
+from stats.registries import REGISTRIES, Totals
+from stats.view import GROUPS, JOINED, View
 
 
 def history() -> History:
