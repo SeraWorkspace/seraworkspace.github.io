@@ -1,8 +1,9 @@
 from collections.abc import Mapping
 from functools import cmp_to_key
 
+from collect.downloads.history import History
+
 from .figures import Figure, Line, figure, label
-from .history import History
 from .registries import Totals
 
 TOP_COUNTRIES = 10
