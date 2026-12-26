@@ -1,6 +1,7 @@
+from collect.downloads.history import History
+
 from . import breakdowns
 from .figures import FIGURES, Figure
-from .history import History
 
 MODULES = (breakdowns,)
 
