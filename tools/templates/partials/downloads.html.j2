@@ -65,7 +65,7 @@
     </div>
 
     {% if downloads.private_url %}
-    <p class="note">
+    <p class="note downloads-private">
       <span><a href="{{ downloads.private_url }}">Maven Central</a> has version {{ downloads.private.latest }} and keeps its download counts private.</span>
     </p>
     {% endif %}
@@ -141,7 +141,7 @@
     </details>
 
     <p class="note">
-      <span>Counts up to <time datetime="{{ downloads.updated }}">{{ downloads.updated }}</time>. Every chart is a SeraPlot file.</span>
+      <span>Counts up to <time datetime="{{ downloads.updated }}">{{ downloads.updated }}</time>. Every chart is a SeraPlot file{% if drawn.updated != downloads.updated %}, last drawn on <time datetime="{{ drawn.updated }}">{{ drawn.updated }}</time>{% endif %}.</span>
     </p>
   </div>
 </section>
