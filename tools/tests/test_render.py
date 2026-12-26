@@ -57,6 +57,7 @@ def build(tmp_path: Path, facts: Facts | None = None) -> Path:
         root=tmp_path,
         facts=facts or Facts.load(FIXTURES / "facts.json"),
         manifest=FIXTURES / "visuals.json",
+        data=FIXTURES,
     )
     site.render()
 
@@ -176,3 +177,41 @@ def test_code_is_highlighted_at_build_time(tmp_path: Path) -> None:
     assert '<span class="kn">import</span>' in html
     assert '<span class="nf">bar</span>' in html
     assert "Count them yourself" not in html
+
+
+def test_the_downloads_live_in_the_home_page(tmp_path: Path) -> None:
+    html = build(tmp_path).read_text(encoding="utf-8")
+
+    assert '<section class="section downloads" id="downloads"' in html
+    assert 'href="https://seraworkspace.github.io/#downloads"' in html
+    assert "downloads.html" not in html.replace('/assets/downloads', "")
+    assert "pypistats" not in html
+    assert "Maps, from a country" not in html
+
+
+def test_the_community_shows_people_and_open_issues(tmp_path: Path) -> None:
+    html = build(tmp_path).read_text(encoding="utf-8")
+    community = json.loads((FIXTURES / "community.json").read_text(encoding="utf-8"))
+
+    for person in community["contributors"]["value"]:
+        assert person["name"] in html
+
+    for board in community["issues"]["value"]:
+        assert f"{board['total']} open" in html
+        assert all(issue["url"] in html for issue in board["shown"])
+
+
+def test_charts_older_than_the_counts_say_so(tmp_path: Path) -> None:
+    data = tmp_path / "data"
+    shutil.copytree(FIXTURES, data)
+    (data / "charts.json").write_text('{"updated": "2026-11-30", "version": "2.8.9"}')
+    site = Site(
+        root=tmp_path,
+        facts=Facts.load(FIXTURES / "facts.json"),
+        manifest=FIXTURES / "visuals.json",
+        data=data,
+    )
+    site.render()
+
+    assert "last drawn on" in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "last drawn on" not in build(tmp_path / "data").read_text(encoding="utf-8")
