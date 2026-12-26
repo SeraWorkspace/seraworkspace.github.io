@@ -1,4 +1,4 @@
-name: Refresh the downloads page
+name: Refresh the counts
 
 on:
   schedule:
@@ -13,7 +13,7 @@ permissions:
   pages: write
 
 concurrency:
-  group: refresh-downloads
+  group: refresh
   cancel-in-progress: false
 
 jobs:
@@ -33,24 +33,32 @@ jobs:
       - name: Install the build tools
         run: python -m pip install -r tools/requirements.txt seraplot
 
-      - name: Collect the download counts
+      - name: Read the download counts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python tools/build_downloads.py collect
+        run: python tools/build_site.py counts
 
-      - name: Draw the charts, the page and the badges
+      - name: Read the team and the open issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/build_site.py community
+
+      - name: Draw the charts
         env:
           GLIBC_TUNABLES: glibc.rtld.optional_static_tls=4194304
-        run: python tools/build_downloads.py render --if-supported
+        run: python tools/build_site.py charts --if-supported
 
-      - name: Test the generator
+      - name: Render the pages
+        run: python tools/build_site.py render
+
+      - name: Test the build
         working-directory: tools
-        run: python -m pytest -q tests/test_downloads.py
+        run: python -m pytest -q
 
       - name: Commit what changed
         id: commit
         run: |
-          git add data/downloads.json assets/downloads downloads.html badges
+          git add --all data badges assets/downloads assets/team index.html sitemap.xml sitemap-root.xml
 
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -59,7 +67,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(downloads): refresh the download counts"
+          git commit -m "chore(downloads): refresh the counts and the charts"
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
