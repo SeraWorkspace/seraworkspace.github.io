@@ -12,7 +12,9 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from .facts import Facts
+from .drawn import Drawn
 from .highlight import colour
+from .words import listing
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
 
@@ -53,15 +55,6 @@ def number(value: int | float) -> str:
 
 def percent(part: float, whole: float) -> str:
     return f"{part / whole:.1%}".removesuffix("%") if whole else "0"
-
-
-def listing(items: list[str], *, last: str = "and") -> str:
-    words = [str(item) for item in items]
-
-    if len(words) < 2:
-        return "".join(words)
-
-    return f"{', '.join(words[:-1])} {last} {words[-1]}"
 
 
 def to_json(value: Any) -> Markup:
@@ -139,7 +132,8 @@ class Site:
             "visuals": self.visuals or self.load_visuals(),
             "updated": self.updated(),
             "downloads": View(history=History.load(self.record("downloads.json"))).context(),
-            "drawn": json.loads(self.record("charts.json").read_text(encoding="utf-8")),
+            "drawn": Drawn.load(self.record("charts.json")),
+            "images": Drawn.load(self.record("images.json")),
             "community": Community.load(self.record("community.json")).tree(),
         }
 
