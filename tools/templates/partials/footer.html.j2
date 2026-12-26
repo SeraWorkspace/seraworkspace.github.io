@@ -1,3 +1,7 @@
+{% set packages = [] %}
+{% for language in facts.languages.list if language.registry != "GitHub" %}
+{% set _ = packages.append((language.url, language.registry)) %}
+{% endfor %}
 {% set columns = [
   ("Library", [
     (docs, "Documentation"),
@@ -5,12 +9,7 @@
     (docs ~ "showcase.html", "Chart showcase"),
     (docs ~ "getting-started/chart-methods.html", "Chart methods"),
   ]),
-  ("Packages", [
-    ("https://pypi.org/project/seraplot/", "PyPI"),
-    ("https://www.npmjs.com/package/seraplot", "npm"),
-    ("https://www.nuget.org/packages/SeraPlot", "NuGet"),
-    ("https://central.sonatype.com/artifact/io.github.feur25/seraplot", "Maven Central"),
-  ]),
+  ("Packages", packages),
   ("Tools", [
     (docs ~ "tooling/desktop.html", "Sera Desktop"),
     (docs ~ "tooling/vscode.html", "VS Code extension"),
@@ -20,7 +19,8 @@
     (repo, "GitHub"),
     (repo ~ "/discussions", "Discussions"),
     ("https://github.com/SeraWorkspace", "SeraWorkspace"),
-    (site ~ "downloads.html", "Download statistics"),
+    (site ~ "#downloads", "Download statistics"),
+    (site ~ "#community", "Community"),
     (site ~ "sitemap.xml", "Sitemap"),
   ]),
 ] %}
@@ -31,7 +31,7 @@
         <img src="/assets/icon-192.png" alt="" width="28" height="28">
         <span>SeraPlot</span>
       </p>
-      <p>Interactive charts in Rust for Python, JavaScript, C#, Java and C++. MIT licensed.</p>
+      <p>Interactive charts in Rust for {{ facts.languages.list | map(attribute="name") | list | listing }}. MIT licensed.</p>
       <p class="footer-build">
         Built from seraplot {{ release.version }}, released {{ release.date }}.
       </p>
