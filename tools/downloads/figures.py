@@ -1,7 +1,7 @@
+import math
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import date, timedelta
-from itertools import accumulate
 
 from .clients import CLIENTS
 from .history import History
@@ -47,12 +47,34 @@ FIGURES: dict[str, FigureMaker] = {}
 class Line:
     key: str
     name: str
-    values: tuple[float, ...]
+    values: tuple[float | None, ...]
     note: str = ""
 
     @property
     def total(self) -> float:
-        return sum(self.values)
+        return sum(value for value in self.values if value is not None)
+
+    @property
+    def known(self) -> tuple[int, int]:
+        found = [index for index, value in enumerate(self.values) if value is not None]
+
+        return found[0], found[-1]
+
+    @property
+    def filled(self) -> list[float]:
+        first, _ = self.known
+        latest = float(self.values[first])
+        filled: list[float] = []
+
+        for value in self.values:
+            latest = latest if value is None else float(value)
+            filled.append(latest)
+
+        return filled
+
+    @property
+    def readings(self) -> list[float]:
+        return [math.nan if value is None else float(value) for value in self.values]
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,6 +89,7 @@ class Figure:
     total: bool = False
     unit: str = "Downloads"
     axis: str = "Day"
+    block: int = 0
 
     @property
     def categorical(self) -> bool:
@@ -78,13 +101,17 @@ class Figure:
 
     @property
     def series(self) -> list[list[float]]:
-        return [list(line.values) for line in self.lines]
+        return [line.filled for line in self.lines]
+
+    @property
+    def readings(self) -> list[list[float]]:
+        return [line.readings for line in self.lines]
 
     @property
     def notes(self) -> list[str]:
         return [line.note for line in self.lines]
 
-    def rows(self, *, last: int = TABLE_DAYS) -> list[tuple[str, list[float]]]:
+    def rows(self, *, last: int = TABLE_DAYS) -> list[tuple[str, list[float | None]]]:
         start = max(0, len(self.x) - last)
         newest = range(len(self.x) - 1, start - 1, -1)
         picked = range(len(self.x)) if self.categorical else newest
@@ -281,52 +308,4 @@ def clients(history: History) -> Figure | None:
         x=x,
         lines=lines,
         total=True,
-    )
-
-
-@figure("cumulative")
-def cumulative(history: History) -> Figure | None:
-    x = days_of(history, "pypi.clients", "npm.daily")
-
-    if not x:
-        return None
-
-    pypi = history.counts("pypi.clients")
-    npm = history.counts("npm.daily").get("downloads", {})
-
-    def running(per_day: Callable[[str], float]) -> tuple[float, ...]:
-        return tuple(accumulate(per_day(day) for day in x))
-
-    lines = (
-        Line(
-            key="pypi",
-            name="PyPI, everyone",
-            values=running(lambda day: sum(counts.get(day, 0) for counts in pypi.values())),
-            note="Mirrors, bots and people together.",
-        ),
-        Line(
-            key="npm",
-            name="npm, everyone",
-            values=running(lambda day: npm.get(day, 0)),
-            note="Every fetch of the package.",
-        ),
-        Line(
-            key="people",
-            name="PyPI, people",
-            values=running(lambda day: pypi.get("people", {}).get(day, 0)),
-            note=CLIENTS["people"].note,
-        ),
-    )
-
-    return Figure(
-        name="cumulative",
-        title="Running total since the first release",
-        caption=(
-            "Only PyPI and npm publish a count per day. The other registries publish a running "
-            "total, so they have no curve here."
-        ),
-        kind="line",
-        layout="wide",
-        x=x,
-        lines=lines,
     )
