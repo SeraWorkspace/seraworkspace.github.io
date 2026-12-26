@@ -1,0 +1,99 @@
+{
+  "contributors": {
+    "updated": "2026-12-25",
+    "url": "https://github.com/SeraWorkspace",
+    "value": [
+      {
+        "login": "feur25",
+        "name": "FeurKing",
+        "url": "https://github.com/feur25",
+        "avatar": "/assets/team/feur25.webp",
+        "commits": 8234,
+        "repositories": [
+          "sera-desktop",
+          "Sera-workspace",
+          "notebook-sera",
+          "seraworkspace.github.io",
+          ".github",
+          "seraplot-extention-vsce"
+        ]
+      }
+    ]
+  },
+  "discussions": {
+    "updated": "2026-12-25",
+    "url": "https://github.com/SeraWorkspace/Sera-workspace/discussions",
+    "value": {
+      "total": 0,
+      "shown": []
+    }
+  },
+  "issues": {
+    "updated": "2026-12-25",
+    "url": "https://github.com/SeraWorkspace",
+    "value": [
+      {
+        "label": "good first issue",
+        "total": 25,
+        "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22good+first+issue%22",
+        "shown": [
+          {
+            "title": "Sample datasets for analysts (C9)",
+            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/357",
+            "repository": "sera-desktop",
+            "updated": "2026-12-25"
+          },
+          {
+            "title": "Audit: tag marks in splom, correlogram, heatmap, sunburst and wordcloud variants",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/80",
+            "repository": "Sera-workspace",
+            "updated": "2026-12-25"
+          },
+          {
+            "title": "Copy a tile or dashboard for chat and email (C8)",
+            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/356",
+            "repository": "sera-desktop",
+            "updated": "2026-12-25"
+          },
+          {
+            "title": "Audit: tag gauge marks with data-idx / data-series",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/79",
+            "repository": "Sera-workspace",
+            "updated": "2026-12-25"
+          }
+        ]
+      },
+      {
+        "label": "help wanted",
+        "total": 45,
+        "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22",
+        "shown": [
+          {
+            "title": "Spreadsheet and cloud sources: Google Sheets, OneDrive, SharePoint (C7)",
+            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/355",
+            "repository": "sera-desktop",
+            "updated": "2026-12-25"
+          },
+          {
+            "title": "New variant: gantt / dependencies",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/99",
+            "repository": "Sera-workspace",
+            "updated": "2026-12-25"
+          },
+          {
+            "title": "Column dictionary (C5)",
+            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/354",
+            "repository": "sera-desktop",
+            "updated": "2026-12-25"
+          },
+          {
+            "title": "New variant: sankey / circular",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/98",
+            "repository": "Sera-workspace",
+            "updated": "2026-12-25"
+          }
+        ]
+      }
+    ]
+  }
+}
