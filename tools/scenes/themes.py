@@ -3,7 +3,8 @@ from typing import Any, ClassVar
 
 import seraplot as sp
 
-from .facts import Facts
+from collect.facts import Facts
+
 from .scene import Frame, Scene, register
 from .style import FAMILY, faces
 from .theme import LIGHT, Theme
