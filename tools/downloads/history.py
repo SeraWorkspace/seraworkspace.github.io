@@ -112,6 +112,14 @@ class Daily(Record):
 
 
 @dataclass(frozen=True, slots=True)
+class Drop(Record):
+    metric: str
+
+    def apply(self, history: History) -> None:
+        history.daily.pop(self.metric, None)
+
+
+@dataclass(frozen=True, slots=True)
 class Snapshot(Record):
     metric: str
     day: str
