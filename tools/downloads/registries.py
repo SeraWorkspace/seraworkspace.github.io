@@ -79,7 +79,8 @@ class Pypi(Registry):
     method = (
         "PyPI logs the program behind every download. pip, uv, poetry and pdm outside CI and "
         "outside version sweeps count as people; mirrors, crawlers, scripts, CI and requests "
-        "that name no program count as mirrors and bots."
+        "that name no program count as mirrors and bots. The estimate leans low: someone who tried "
+        "every version is left out."
     )
 
     @staticmethod
