@@ -2,8 +2,8 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from sitegen.style import rule
-from sitegen.theme import DARK, LIGHT, Theme
+from scenes.style import rule
+from scenes.theme import DARK, LIGHT, Theme
 
 LEGEND = re.compile(
     r'<g data-legend="1"[^>]*data-series="(?P<series>\d+)"[^>]*>'
