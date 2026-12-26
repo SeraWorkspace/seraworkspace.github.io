@@ -1,0 +1,51 @@
+{% set packages = [] %}
+{% for language in facts.languages.list if language.registry != "GitHub" %}
+{% set _ = packages.append((language.url, language.registry)) %}
+{% endfor %}
+{% set columns = [
+  ("Library", [
+    (docs, "Documentation"),
+    (docs ~ "getting-started/installation.html", "Installation"),
+    (docs ~ "showcase.html", "Chart showcase"),
+    (docs ~ "getting-started/chart-methods.html", "Chart methods"),
+  ]),
+  ("Packages", packages),
+  ("Tools", [
+    (docs ~ "tooling/desktop.html", "Sera Desktop"),
+    (docs ~ "tooling/vscode.html", "VS Code extension"),
+    (organization ~ "/notebook-sera", "Notebooks"),
+  ]),
+  ("Project", [
+    (repo, "GitHub"),
+    (repo ~ "/discussions", "Discussions"),
+    (organization, "SeraWorkspace"),
+    (site ~ "#downloads", "Download statistics"),
+    (site ~ "#community", "Community"),
+    (site ~ "sitemap.xml", "Sitemap"),
+  ]),
+] %}
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="brand">
+        <img src="/assets/mark-96.webp" alt="" width="28" height="28">
+        <span>SeraPlot</span>
+      </p>
+      <p>Interactive charts in Rust for {{ facts.languages.list | map(attribute="name") | list | listing }}. MIT licensed.</p>
+      <p class="footer-build">
+        Latest release: seraplot {{ release.version }}, {{ release.date }}.
+      </p>
+    </div>
+
+    {% for heading, links in columns %}
+    <nav class="footer-column" aria-label="{{ heading }}">
+      <p class="footer-heading">{{ heading }}</p>
+      <ul>
+        {% for url, label in links %}
+        <li><a href="{{ url }}">{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endfor %}
+  </div>
+</footer>

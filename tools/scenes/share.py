@@ -1,0 +1,61 @@
+from pathlib import Path
+from typing import Any, ClassVar
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+from collect.facts import Facts
+from layout import Layout
+
+from .encode import Png, WebP
+from .scene import Frame, Scene, register
+from .studio import Studio
+from .theme import PLATE, Theme
+
+HERO_PLATES = ("hero-signups", "hero-share", "hero-growth")
+
+
+@register
+class ShareCard(Scene):
+    name: ClassVar[str] = "share"
+    group: ClassVar[str] = "share"
+    title: ClassVar[str] = "Share image"
+    alt: ClassVar[str] = "SeraPlot: interactive charts for Python, JavaScript, C#, Java and C++"
+    frame: ClassVar[Frame] = Frame(width=1200, height=630, output=1200)
+    themes: ClassVar[tuple[Theme, ...]] = (PLATE,)
+
+    def __init__(self, facts: Facts | None = None) -> None:
+        self.facts = facts
+
+    @classmethod
+    def expand(cls, facts: Facts):
+        yield cls(facts)
+
+    def build(self, theme: Theme, frame: Frame) -> Any:
+        raise NotImplementedError
+
+    def plates(self, layout: Layout) -> list[str]:
+        return [layout.site(layout.charts / f"{name}-plate.webp") for name in HERO_PLATES]
+
+    def page(self, layout: Layout) -> Path:
+        environment = Environment(
+            loader=FileSystemLoader(layout.templates),
+            undefined=StrictUndefined,
+            autoescape=True,
+        )
+        html = environment.get_template("share.html.j2").render(
+            facts=self.facts.tree(),
+            theme=PLATE,
+            plates=self.plates(layout),
+        )
+        path = layout.scratch / "share.html"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(html, encoding="utf-8")
+
+        return path
+
+    def produce(self, studio: Studio, layout: Layout, encoder: WebP) -> dict[str, str]:
+        image = studio.document(self.page(layout), width=self.frame.width, height=self.frame.height)
+        image = encoder.fit(image, self.frame.output)
+        saved = Png(colors=256).save(image, layout.share)
+
+        return {"png": layout.site(saved)}
