@@ -4,14 +4,16 @@ import seraplot as sp
 
 from . import samples
 from .scene import Frame, Scene, register
-from .style import house, rule
-from .theme import PLATE, Theme
+from .style import flush, house, rule
+from .theme import DARK, LIGHT, PLATE, Theme
 
 HERO = "hero"
 
 WIDE = Frame(width=640, height=300, output=1280)
 
 CELL = Frame(width=320, height=250, output=640)
+
+PLATES = (LIGHT, DARK, PLATE)
 
 
 @register
@@ -24,7 +26,7 @@ class HeroSignups(Scene):
     alt: ClassVar[str] = "SeraPlot stacked area chart of weekly sign-ups across five channels"
     code: ClassVar[str] = 'sp.area(variant="stacked")'
     frame: ClassVar[Frame] = WIDE
-    themes: ClassVar[tuple[Theme, ...]] = (PLATE,)
+    themes: ClassVar[tuple[Theme, ...]] = PLATES
     settle: ClassVar[int] = 1600
 
     def build(self, theme: Theme, frame: Frame) -> Any:
@@ -40,8 +42,19 @@ class HeroSignups(Scene):
         )
 
         styled = house(chart, theme, ticks=11, title=True).no_tooltip()
+        dots = rule("circle[data-series]", display="none")
 
-        return styled.inject_css(rule("circle[data-series]", display="none"))
+        return styled.inject_css(dots + flush())
+
+
+def ring(theme: Theme) -> str:
+    return "".join(
+        (
+            rule('svg text[fill="#e2e8f0"]', fill=theme.ink),
+            rule('svg text[fill="#cbd5e1"]', fill=theme.muted),
+            rule('[stroke="#0d1117"]', stroke=theme.surface),
+        )
+    )
 
 
 @register
@@ -54,7 +67,7 @@ class HeroShare(Scene):
     alt: ClassVar[str] = "SeraPlot donut chart of each channel's share of sign-ups"
     code: ClassVar[str] = 'sp.pie(variant="donut")'
     frame: ClassVar[Frame] = CELL
-    themes: ClassVar[tuple[Theme, ...]] = (PLATE,)
+    themes: ClassVar[tuple[Theme, ...]] = PLATES
     settle: ClassVar[int] = 1800
 
     def build(self, theme: Theme, frame: Frame) -> Any:
@@ -68,7 +81,9 @@ class HeroShare(Scene):
             height=frame.height,
         )
 
-        return house(chart, theme, ticks=11, title=True)
+        styled = house(chart, theme, ticks=11, title=True)
+
+        return styled.inject_css(ring(theme) + flush())
 
 
 PERCENT = (
@@ -87,7 +102,7 @@ class HeroGrowth(Scene):
     alt: ClassVar[str] = "SeraPlot bar chart of sign-up growth per channel over six months"
     code: ClassVar[str] = "sp.bar(show_values=True)"
     frame: ClassVar[Frame] = CELL
-    themes: ClassVar[tuple[Theme, ...]] = (PLATE,)
+    themes: ClassVar[tuple[Theme, ...]] = PLATES
 
     def build(self, theme: Theme, frame: Frame) -> Any:
         growth = samples.channel_growth()
@@ -104,4 +119,4 @@ class HeroGrowth(Scene):
         hidden = rule(".sp-yt,.sp-ax-y", display="none")
         lifted = rule(".sp-ttl", transform="translateY(-9px)")
 
-        return styled.inject_css(hidden + lifted).custom_js(PERCENT)
+        return styled.inject_css(hidden + lifted + flush()).custom_js(PERCENT)
