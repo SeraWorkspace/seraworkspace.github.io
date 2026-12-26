@@ -65,11 +65,11 @@ class Badge(ABC):
 @dataclass(frozen=True, slots=True)
 class Downloads(Badge):
     name: ClassVar[str] = "downloads"
-    label: ClassVar[str] = "downloads"
-    color: ClassVar[str] = "blue"
+    label: ClassVar[str] = "installs by people"
+    color: ClassVar[str] = "brightgreen"
 
     def count(self) -> int:
-        return Totals.of(self.history).every
+        return Totals.of(self.history).people
 
 
 @badge
