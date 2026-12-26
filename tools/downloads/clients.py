@@ -71,6 +71,47 @@ AGENTS: dict[str, str] = {
 }
 
 
+NUGET_WINDOW_DAYS = 42
+
+NUGET_OLDEST = 6
+
+NUGET_CLIENTS: dict[str, str] = {
+    **dict.fromkeys(
+        (
+            "JetBrains ReSharper",
+            "MonoDevelop",
+            "NuGet",
+            "NuGet .NET Core MSBuild Task",
+            "NuGet Add Package Dialog",
+            "NuGet Client V3",
+            "NuGet Command Line",
+            "NuGet Cross-Platform Command Line",
+            "NuGet Desktop MSBuild Task",
+            "NuGet MSBuild Task",
+            "NuGet Package Manager Console",
+            "NuGet Shim",
+            "NuGet VS Packages Dialog - Solution",
+            "NuGet VS PowerShell Console",
+            "NuGet VS VSIX",
+            "NuGet Visual Studio Extension",
+            "Paket",
+            "Visual Studio",
+        ),
+        "people",
+    ),
+    **dict.fromkeys(
+        (
+            "(unknown)",
+            "Browsers",
+            "Browsers (Mobile)",
+            "Edge",
+            "NuGet Package Explorer",
+        ),
+        "unnamed",
+    ),
+}
+
+
 UNNAMED: frozenset[str] = frozenset(
     agent for agent, client in AGENTS.items() if client in {"mirror", "unknown"}
 )
@@ -84,3 +125,14 @@ def classify(installer: str, *, ci: bool = False, sweep: bool = False) -> str:
         return "ci"
 
     return "sweep" if sweep else "people"
+
+
+def nuget_client(name: str, version: str) -> str:
+    client = NUGET_CLIENTS.get(name, "bots")
+
+    if client != "people" or name == "Paket":
+        return client
+
+    major = version.split(".")[0]
+
+    return "people" if major.isdigit() and int(major) >= NUGET_OLDEST else "unnamed"
