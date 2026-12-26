@@ -44,10 +44,15 @@ class Project:
 @dataclass(frozen=True, slots=True)
 class Source(ABC):
     name: ClassVar[str]
+    page_url: ClassVar[str]
 
     project: Project
     web: Web
     today: str
+
+    @property
+    def home(self) -> str:
+        return self.page_url.format(project=self.project)
 
     @abstractmethod
     def records(self) -> Iterator[Record]: ...
@@ -57,6 +62,7 @@ class Source(ABC):
 @dataclass(frozen=True, slots=True)
 class PypiStats(Source):
     name: ClassVar[str] = "pypistats"
+    page_url: ClassVar[str] = "https://pypistats.org/packages/{project.pypi}"
 
     endpoints: ClassVar[dict[str, str]] = {
         "pypi.overall": "overall",
@@ -83,6 +89,7 @@ class PypiStats(Source):
 @dataclass(frozen=True, slots=True)
 class ClickPy(Source):
     name: ClassVar[str] = "clickpy"
+    page_url: ClassVar[str] = "https://clickpy.clickhouse.com/dashboard/{project.pypi}"
 
     endpoint: ClassVar[str] = "https://sql-clickhouse.clickhouse.com/"
 
@@ -108,6 +115,23 @@ class ClickPy(Source):
             AND ci != 'true'
         GROUP BY ALL
     """
+
+    breakdown_sql: ClassVar[dict[str, str]] = {
+        "places": """
+            SELECT country_code AS key, count() AS downloads
+            FROM pypi.pypi
+            WHERE project = {project:String}
+            GROUP BY ALL
+        """,
+        "versions": """
+            SELECT version AS key, count() AS downloads
+            FROM pypi.pypi
+            WHERE project = {project:String}
+            GROUP BY ALL
+        """,
+    }
+
+    countries_sql: ClassVar[str] = "SELECT code, name FROM pypi.countries"
 
     def page(self, sql: str, offset: int) -> list[dict[str, Any]]:
         params = {
@@ -143,6 +167,18 @@ class ClickPy(Source):
     def group(row: dict[str, Any]) -> tuple[str, ...]:
         return (row["installer"], row["place"], row["system"], row["python"])
 
+    def breakdown(self, name: str, people: Counter[str]) -> dict[str, dict[str, int]]:
+        rows = self.query(self.breakdown_sql[name])
+        totals = {row["key"]: int(row["downloads"]) for row in rows if row["key"]}
+
+        return {
+            key: {"total": total, "people": people[key]}
+            for key, total in sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+        }
+
+    def countries(self) -> dict[str, str]:
+        return {row["code"]: row["name"] for row in self.query(self.countries_sql)}
+
     def records(self) -> Iterator[Record]:
         agents = self.query(self.agents_sql)
         installs = self.query(self.installs_sql)
@@ -159,21 +195,45 @@ class ClickPy(Source):
             client = classify(row["installer"], ci=bool(row["ci"]))
             daily[client][row["day"]] += int(row["downloads"])
 
+        people: dict[str, Counter[str]] = {
+            "places": Counter(),
+            "versions": Counter(),
+            "systems": Counter(),
+        }
+
         for row in installs:
             client = classify(row["installer"], sweep=self.group(row) in sweepers)
             daily[client][row["day"]] += int(row["downloads"])
+
+            if client != "people":
+                continue
+
+            people["places"][row["place"]] += int(row["downloads"])
+            people["versions"][row["version"]] += int(row["downloads"])
+            people["systems"][row["system"] or "unknown"] += int(row["downloads"])
 
         for client, counts in daily.items():
             yield Daily(metric="pypi.clients", category=client, counts=counts, replace=True)
 
         yield Fact(key="pypi.installers", value=dict(installers.most_common()))
         yield Fact(key="pypi.sweep_groups", value=len(sweepers))
+        yield Fact(key="pypi.people_systems", value=dict(people["systems"].most_common()))
+        yield Fact(key="pypi.versions", value=self.breakdown("versions", people["versions"]))
+
+        names = self.countries()
+        places = self.breakdown("places", people["places"])
+
+        yield Fact(
+            key="pypi.countries",
+            value={names.get(code, code): counts for code, counts in places.items()},
+        )
 
 
 @source
 @dataclass(frozen=True, slots=True)
 class Npm(Source):
     name: ClassVar[str] = "npm"
+    page_url: ClassVar[str] = "https://www.npmjs.com/package/{project.npm}"
 
     def records(self) -> Iterator[Record]:
         end = date.fromisoformat(self.today)
@@ -190,6 +250,7 @@ class Npm(Source):
 @dataclass(frozen=True, slots=True)
 class NuGet(Source):
     name: ClassVar[str] = "nuget"
+    page_url: ClassVar[str] = "https://www.nuget.org/packages/{project.nuget}"
 
     def records(self) -> Iterator[Record]:
         query = urllib.parse.urlencode(
@@ -208,6 +269,7 @@ class NuGet(Source):
 @dataclass(frozen=True, slots=True)
 class Maven(Source):
     name: ClassVar[str] = "maven"
+    page_url: ClassVar[str] = "https://central.sonatype.com/artifact/{project.maven_group}/{project.maven_artifact}"
 
     def records(self) -> Iterator[Record]:
         group = self.project.maven_group.replace(".", "/")
@@ -232,6 +294,7 @@ class Maven(Source):
 @dataclass(frozen=True, slots=True)
 class Marketplace(Source):
     name: ClassVar[str] = "marketplace"
+    page_url: ClassVar[str] = "https://marketplace.visualstudio.com/items?itemName={project.extension}"
 
     statistics: ClassVar[dict[str, str]] = {
         "install": "marketplace.installs",
@@ -263,6 +326,7 @@ class Marketplace(Source):
 @dataclass(frozen=True, slots=True)
 class GitHubReleases(Source):
     name: ClassVar[str] = "github"
+    page_url: ClassVar[str] = "https://github.com/{project.repositories[0]}/releases"
 
     def releases(self, repository: str) -> Iterator[dict[str, Any]]:
         page = 1
@@ -281,10 +345,22 @@ class GitHubReleases(Source):
     def records(self) -> Iterator[Record]:
         for repository in self.project.repositories:
             total = sum(
-                asset["download_count"]
+                int(asset["download_count"])
                 for release in self.releases(repository)
                 for asset in release.get("assets", [])
             )
-            metric = f"github.{repository.split('/')[-1]}"
+            name = repository.split("/")[-1]
 
-            yield Snapshot(metric=metric, day=self.today, total=total)
+            yield Snapshot(metric=f"github.{name}", day=self.today, total=total)
+
+
+@source
+@dataclass(frozen=True, slots=True)
+class PypiRelease(Source):
+    name: ClassVar[str] = "pypi"
+    page_url: ClassVar[str] = "https://pypi.org/project/{project.pypi}/"
+
+    def records(self) -> Iterator[Record]:
+        info = self.web.json(f"https://pypi.org/pypi/{self.project.pypi}/json")["info"]
+
+        yield Fact(key="pypi.latest", value=info["version"])

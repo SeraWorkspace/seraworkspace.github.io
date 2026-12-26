@@ -1,9 +1,15 @@
 import json
 from abc import ABC, abstractmethod
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+
+
+@dataclass(frozen=True, slots=True)
+class Stamp:
+    updated: str
+    url: str
 
 
 @dataclass(slots=True)
@@ -12,6 +18,7 @@ class History:
     daily: dict[str, dict[str, dict[str, int]]] = field(default_factory=dict)
     snapshots: dict[str, dict[str, int]] = field(default_factory=dict)
     facts: dict[str, Any] = field(default_factory=dict)
+    sources: dict[str, Stamp] = field(default_factory=dict)
 
     def counts(self, metric: str) -> dict[str, dict[str, int]]:
         return self.daily.get(metric, {})
@@ -29,6 +36,11 @@ class History:
 
         return values[max(values)] if values else None
 
+    def as_of(self, source: str) -> str:
+        stamp = self.sources.get(source)
+
+        return stamp.updated if stamp else self.updated
+
     def apply(self, records: Iterable["Record"]) -> "History":
         for record in records:
             record.apply(self)
@@ -38,6 +50,7 @@ class History:
     def payload(self) -> dict[str, Any]:
         return {
             "updated": self.updated,
+            "sources": {name: asdict(stamp) for name, stamp in sorted(self.sources.items())},
             "daily": {
                 metric: {
                     category: dict(sorted(counts.items()))
@@ -55,7 +68,7 @@ class History:
     def save(self, path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(self.payload(), indent=1, ensure_ascii=False)
-        path.write_text(text + "\n", encoding="utf-8")
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
 
         return path
 
@@ -65,12 +78,14 @@ class History:
             return cls()
 
         payload = json.loads(path.read_text(encoding="utf-8"))
+        stamps = payload.get("sources", {})
 
         return cls(
             updated=payload.get("updated", ""),
             daily=payload.get("daily", {}),
             snapshots=payload.get("snapshots", {}),
             facts=payload.get("facts", {}),
+            sources={name: Stamp(**stamp) for name, stamp in stamps.items()},
         )
 
 
@@ -113,3 +128,12 @@ class Fact(Record):
 
     def apply(self, history: History) -> None:
         history.facts[self.key] = self.value
+
+
+@dataclass(frozen=True, slots=True)
+class Checked(Record):
+    source: str
+    stamp: Stamp
+
+    def apply(self, history: History) -> None:
+        history.sources[self.source] = self.stamp

@@ -1,7 +1,6 @@
 {% import "macros.html.j2" as ui %}
 {% set strip = visuals.variants %}
 {% set twins = visuals.twins %}
-{% set maps = visuals.maps %}
 <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
   <div class="wrap">
     {{ ui.heading(
@@ -25,32 +24,6 @@
       </li>
       {% endfor %}
     </ul>
-
-    <div class="atlas" id="maps">
-      <div class="atlas-copy">
-        <h3>Maps, from a country to the whole globe</h3>
-        <p>
-          {{ catalog.kinds["map"] }} map families draw on {{ facts.maps.region_sets }} built-in region sets,
-          {{ facts.maps.regions | num }} regions from world countries down to states and provinces.
-          No shapefile to download and no tile server to call.
-        </p>
-      </div>
-
-      <ul class="atlas-grid">
-        {% for entry in maps %}
-        <li class="atlas-item">
-          <a class="atlas-link" href="{{ entry.docs }}">
-            {{ ui.picture(entry, sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw") }}
-            <span class="tile-meta">
-              <span class="tile-title">{{ entry.title }}</span>
-              <span class="tile-kind">{{ entry.kind }}</span>
-            </span>
-            <code class="tile-code">{{ entry.code | colour }}</code>
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
 
     <p class="note">
       <span>Sample data, rendered by seraplot {{ release.version }}.</span>

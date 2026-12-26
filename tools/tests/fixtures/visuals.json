@@ -80,6 +80,8 @@
     "width": 640,
     "height": 500,
     "images": {
+      "light": "/assets/charts/hero-growth-light.webp",
+      "dark": "/assets/charts/hero-growth-dark.webp",
       "plate": "/assets/charts/hero-growth-plate.webp"
     },
     "order": 2100,
@@ -97,6 +99,8 @@
     "width": 640,
     "height": 500,
     "images": {
+      "light": "/assets/charts/hero-share-light.webp",
+      "dark": "/assets/charts/hero-share-dark.webp",
       "plate": "/assets/charts/hero-share-plate.webp"
     },
     "order": 2000,
@@ -114,6 +118,8 @@
     "width": 1280,
     "height": 600,
     "images": {
+      "light": "/assets/charts/hero-signups-light.webp",
+      "dark": "/assets/charts/hero-signups-dark.webp",
       "plate": "/assets/charts/hero-signups-plate.webp"
     },
     "order": 1900,
@@ -157,78 +163,6 @@
       "dark-still": "/assets/charts/loop-live-dark-still.webp"
     },
     "order": 2,
-    "extra": {}
-  },
-  "map-bubble": {
-    "group": "maps",
-    "name": "map-bubble",
-    "title": "Bubble map",
-    "family": "bubble_map",
-    "kind": "Map",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/bubble-map.html",
-    "alt": "World bubble map with one circle per country sized by its population",
-    "code": "sp.bubble_map()",
-    "width": 1160,
-    "height": 725,
-    "images": {
-      "light": "/assets/charts/map-bubble-light.webp",
-      "dark": "/assets/charts/map-bubble-dark.webp"
-    },
-    "order": 2700,
-    "extra": {}
-  },
-  "map-choropleth": {
-    "group": "maps",
-    "name": "map-choropleth",
-    "title": "Choropleth",
-    "family": "choropleth",
-    "kind": "Map",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/choropleth.html",
-    "alt": "World choropleth with every country shaded in seven quantile classes",
-    "code": "sp.choropleth(map=\"world\", variant=\"binned\")",
-    "width": 1160,
-    "height": 725,
-    "images": {
-      "light": "/assets/charts/map-choropleth-light.webp",
-      "dark": "/assets/charts/map-choropleth-dark.webp"
-    },
-    "order": 2600,
-    "extra": {}
-  },
-  "map-flow": {
-    "group": "maps",
-    "name": "map-flow",
-    "title": "Flow map",
-    "family": "flow_map",
-    "kind": "Map",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html",
-    "alt": "Flow map with tapered ribbons between twelve trade hubs",
-    "code": "sp.flow_map(variant=\"ribbon\")",
-    "width": 1160,
-    "height": 725,
-    "images": {
-      "light": "/assets/charts/map-flow-light.webp",
-      "dark": "/assets/charts/map-flow-dark.webp"
-    },
-    "order": 2900,
-    "extra": {}
-  },
-  "map-globe": {
-    "group": "maps",
-    "name": "map-globe",
-    "title": "Globe",
-    "family": "globe",
-    "kind": "Map 3D",
-    "docs": "https://seraworkspace.github.io/Sera-workspace/charts/3d/globe3d.html",
-    "alt": "3D globe with pins standing on fifteen cities",
-    "code": "sp.globe3d()",
-    "width": 1160,
-    "height": 685,
-    "images": {
-      "light": "/assets/charts/map-globe-light.webp",
-      "dark": "/assets/charts/map-globe-dark.webp"
-    },
-    "order": 2800,
     "extra": {}
   },
   "method-annotate-max": {

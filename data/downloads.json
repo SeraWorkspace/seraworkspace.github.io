@@ -1,5 +1,39 @@
 {
  "updated": "2026-12-25",
+ "sources": {
+  "clickpy": {
+   "updated": "2026-12-25",
+   "url": "https://clickpy.clickhouse.com/dashboard/seraplot"
+  },
+  "github": {
+   "updated": "2026-12-25",
+   "url": "https://github.com/SeraWorkspace/Sera-workspace/releases"
+  },
+  "marketplace": {
+   "updated": "2026-12-25",
+   "url": "https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode"
+  },
+  "maven": {
+   "updated": "2026-12-25",
+   "url": "https://central.sonatype.com/artifact/io.github.feur25/seraplot"
+  },
+  "npm": {
+   "updated": "2026-12-25",
+   "url": "https://www.npmjs.com/package/seraplot"
+  },
+  "nuget": {
+   "updated": "2026-12-25",
+   "url": "https://www.nuget.org/packages/SeraPlot"
+  },
+  "pypi": {
+   "updated": "2026-12-25",
+   "url": "https://pypi.org/project/seraplot/"
+  },
+  "pypistats": {
+   "updated": "2026-12-25",
+   "url": "https://pypistats.org/packages/seraplot"
+  }
+ },
  "daily": {
   "npm.daily": {
    "downloads": {
@@ -2913,6 +2947,456 @@
    "versions": 1,
    "downloads": null
   },
+  "pypi.countries": {
+   "United States": {
+    "total": 34092,
+    "people": 74
+   },
+   "China": {
+    "total": 5681,
+    "people": 7
+   },
+   "Hong Kong": {
+    "total": 4850,
+    "people": 1
+   },
+   "Germany": {
+    "total": 3675,
+    "people": 11
+   },
+   "Singapore": {
+    "total": 3657,
+    "people": 0
+   },
+   "France": {
+    "total": 3347,
+    "people": 239
+   },
+   "Ireland": {
+    "total": 3250,
+    "people": 0
+   },
+   "Korea": {
+    "total": 2715,
+    "people": 3
+   },
+   "Finland": {
+    "total": 1630,
+    "people": 1
+   },
+   "United Kingdom": {
+    "total": 1592,
+    "people": 2
+   },
+   "Russia": {
+    "total": 1443,
+    "people": 16
+   },
+   "Norway": {
+    "total": 1310,
+    "people": 0
+   },
+   "Netherlands": {
+    "total": 1203,
+    "people": 5
+   },
+   "Canada": {
+    "total": 1196,
+    "people": 0
+   },
+   "Japan": {
+    "total": 945,
+    "people": 17
+   },
+   "Sweden": {
+    "total": 753,
+    "people": 0
+   },
+   "Denmark": {
+    "total": 524,
+    "people": 0
+   },
+   "Australia": {
+    "total": 506,
+    "people": 0
+   },
+   "Israel": {
+    "total": 374,
+    "people": 1
+   },
+   "Austria": {
+    "total": 253,
+    "people": 0
+   },
+   "India": {
+    "total": 231,
+    "people": 33
+   },
+   "Iran": {
+    "total": 210,
+    "people": 8
+   },
+   "United Arab Emirates": {
+    "total": 200,
+    "people": 0
+   },
+   "Luxembourg": {
+    "total": 167,
+    "people": 0
+   },
+   "Estonia": {
+    "total": 148,
+    "people": 0
+   },
+   "Brazil": {
+    "total": 139,
+    "people": 5
+   },
+   "Spain": {
+    "total": 128,
+    "people": 6
+   },
+   "Taiwan, Province of China": {
+    "total": 122,
+    "people": 0
+   },
+   "Belgium": {
+    "total": 78,
+    "people": 0
+   },
+   "Switzerland": {
+    "total": 77,
+    "people": 4
+   },
+   "Pakistan": {
+    "total": 46,
+    "people": 38
+   },
+   "Nigeria": {
+    "total": 36,
+    "people": 32
+   },
+   "Mexico": {
+    "total": 32,
+    "people": 6
+   },
+   "Peru": {
+    "total": 32,
+    "people": 3
+   },
+   "Latvia": {
+    "total": 27,
+    "people": 0
+   },
+   "Chile": {
+    "total": 25,
+    "people": 0
+   },
+   "Algeria": {
+    "total": 25,
+    "people": 22
+   },
+   "Lithuania": {
+    "total": 23,
+    "people": 0
+   },
+   "Indonesia": {
+    "total": 22,
+    "people": 13
+   },
+   "Argentina": {
+    "total": 20,
+    "people": 2
+   },
+   "Hungary": {
+    "total": 20,
+    "people": 2
+   },
+   "Vietnam": {
+    "total": 20,
+    "people": 0
+   },
+   "Portugal": {
+    "total": 19,
+    "people": 13
+   },
+   "Rwanda": {
+    "total": 19,
+    "people": 19
+   },
+   "Turkey": {
+    "total": 19,
+    "people": 4
+   },
+   "Armenia": {
+    "total": 18,
+    "people": 0
+   },
+   "Poland": {
+    "total": 16,
+    "people": 1
+   },
+   "Colombia": {
+    "total": 15,
+    "people": 0
+   },
+   "Egypt": {
+    "total": 15,
+    "people": 11
+   },
+   "Italy": {
+    "total": 15,
+    "people": 7
+   },
+   "Kenya": {
+    "total": 15,
+    "people": 14
+   },
+   "Kazakhstan": {
+    "total": 15,
+    "people": 6
+   },
+   "Morocco": {
+    "total": 14,
+    "people": 6
+   },
+   "Bangladesh": {
+    "total": 13,
+    "people": 0
+   },
+   "Cameroon": {
+    "total": 13,
+    "people": 11
+   },
+   "New Zealand": {
+    "total": 13,
+    "people": 1
+   },
+   "South Africa": {
+    "total": 13,
+    "people": 0
+   },
+   "Czechia": {
+    "total": 12,
+    "people": 0
+   },
+   "Ukraine": {
+    "total": 12,
+    "people": 2
+   },
+   "Iraq": {
+    "total": 11,
+    "people": 11
+   },
+   "Malaysia": {
+    "total": 11,
+    "people": 8
+   },
+   "Slovakia": {
+    "total": 11,
+    "people": 0
+   },
+   "Greece": {
+    "total": 9,
+    "people": 4
+   },
+   "Thailand": {
+    "total": 9,
+    "people": 0
+   },
+   "Moldova, Republic of": {
+    "total": 8,
+    "people": 0
+   },
+   "Saudi Arabia": {
+    "total": 8,
+    "people": 1
+   },
+   "Venezuela": {
+    "total": 8,
+    "people": 2
+   },
+   "Philippines": {
+    "total": 7,
+    "people": 0
+   },
+   "Romania": {
+    "total": 7,
+    "people": 0
+   },
+   "Georgia": {
+    "total": 6,
+    "people": 0
+   },
+   "Ghana": {
+    "total": 6,
+    "people": 6
+   },
+   "Iceland": {
+    "total": 6,
+    "people": 0
+   },
+   "Macao": {
+    "total": 6,
+    "people": 0
+   },
+   "Yemen": {
+    "total": 6,
+    "people": 6
+   },
+   "Bulgaria": {
+    "total": 5,
+    "people": 0
+   },
+   "Malta": {
+    "total": 5,
+    "people": 0
+   },
+   "Panama": {
+    "total": 5,
+    "people": 2
+   },
+   "Andorra": {
+    "total": 4,
+    "people": 0
+   },
+   "Bahamas": {
+    "total": 4,
+    "people": 0
+   },
+   "Cyprus": {
+    "total": 4,
+    "people": 0
+   },
+   "Ecuador": {
+    "total": 4,
+    "people": 0
+   },
+   "Tanzania": {
+    "total": 4,
+    "people": 4
+   },
+   "Azerbaijan": {
+    "total": 3,
+    "people": 0
+   },
+   "Costa Rica": {
+    "total": 3,
+    "people": 2
+   },
+   "Croatia": {
+    "total": 3,
+    "people": 0
+   },
+   "Monaco": {
+    "total": 3,
+    "people": 0
+   },
+   "Montenegro": {
+    "total": 3,
+    "people": 0
+   },
+   "Malawi": {
+    "total": 3,
+    "people": 3
+   },
+   "Nepal": {
+    "total": 3,
+    "people": 3
+   },
+   "Qatar": {
+    "total": 3,
+    "people": 0
+   },
+   "Serbia": {
+    "total": 3,
+    "people": 0
+   },
+   "Virgin Islands (British)": {
+    "total": 3,
+    "people": 0
+   },
+   "Bolivia": {
+    "total": 2,
+    "people": 0
+   },
+   "Gabon": {
+    "total": 2,
+    "people": 0
+   },
+   "Guatemala": {
+    "total": 2,
+    "people": 0
+   },
+   "Cambodia": {
+    "total": 2,
+    "people": 0
+   },
+   "Kuwait": {
+    "total": 2,
+    "people": 0
+   },
+   "Mongolia": {
+    "total": 2,
+    "people": 0
+   },
+   "Slovenia": {
+    "total": 2,
+    "people": 0
+   },
+   "S. Sudan": {
+    "total": 2,
+    "people": 2
+   },
+   "Tunisia": {
+    "total": 2,
+    "people": 0
+   },
+   "Albania": {
+    "total": 1,
+    "people": 0
+   },
+   "Bosnia and Herzegovina": {
+    "total": 1,
+    "people": 0
+   },
+   "Burkina Faso": {
+    "total": 1,
+    "people": 0
+   },
+   "Belarus": {
+    "total": 1,
+    "people": 0
+   },
+   "Fiji": {
+    "total": 1,
+    "people": 0
+   },
+   "Isle of Man": {
+    "total": 1,
+    "people": 0
+   },
+   "Liechtenstein": {
+    "total": 1,
+    "people": 0
+   },
+   "Sri Lanka": {
+    "total": 1,
+    "people": 0
+   },
+   "North Macedonia": {
+    "total": 1,
+    "people": 0
+   },
+   "Paraguay": {
+    "total": 1,
+    "people": 0
+   },
+   "Senegal": {
+    "total": 1,
+    "people": 0
+   }
+  },
   "pypi.installers": {
    "none": 29833,
    "bandersnatch": 24414,
@@ -2922,6 +3406,710 @@
    "uv": 266,
    "Nexus": 259
   },
-  "pypi.sweep_groups": 8
+  "pypi.latest": "2.8.9.post5",
+  "pypi.people_systems": {
+   "Windows": 397,
+   "Linux": 291,
+   "Darwin": 12
+  },
+  "pypi.sweep_groups": 8,
+  "pypi.versions": {
+   "2.8.9.post5": {
+    "total": 3109,
+    "people": 25
+   },
+   "2.8.9.post4": {
+    "total": 2602,
+    "people": 259
+   },
+   "2.8.8.post1": {
+    "total": 2160,
+    "people": 18
+   },
+   "2.8.9.post2": {
+    "total": 2113,
+    "people": 6
+   },
+   "2.8.9": {
+    "total": 2106,
+    "people": 9
+   },
+   "2.8.8": {
+    "total": 2035,
+    "people": 4
+   },
+   "2.8.9.post3": {
+    "total": 2016,
+    "people": 5
+   },
+   "2.8.9.post1": {
+    "total": 1929,
+    "people": 3
+   },
+   "2.0.11": {
+    "total": 1327,
+    "people": 0
+   },
+   "2.8.5": {
+    "total": 791,
+    "people": 0
+   },
+   "2.7.13": {
+    "total": 683,
+    "people": 42
+   },
+   "2.8.4": {
+    "total": 682,
+    "people": 70
+   },
+   "2.7.10": {
+    "total": 677,
+    "people": 29
+   },
+   "2.3.89": {
+    "total": 669,
+    "people": 8
+   },
+   "2.4.2": {
+    "total": 632,
+    "people": 62
+   },
+   "2.4.1": {
+    "total": 623,
+    "people": 2
+   },
+   "2.8.7.post1": {
+    "total": 615,
+    "people": 55
+   },
+   "2.4.0": {
+    "total": 608,
+    "people": 1
+   },
+   "2.3.84": {
+    "total": 601,
+    "people": 0
+   },
+   "2.7.12": {
+    "total": 593,
+    "people": 5
+   },
+   "2.3.62": {
+    "total": 591,
+    "people": 0
+   },
+   "2.3.87": {
+    "total": 580,
+    "people": 0
+   },
+   "2.3.86": {
+    "total": 577,
+    "people": 0
+   },
+   "2.3.83": {
+    "total": 567,
+    "people": 0
+   },
+   "2.3.85": {
+    "total": 566,
+    "people": 0
+   },
+   "2.3.73": {
+    "total": 565,
+    "people": 0
+   },
+   "2.7.11": {
+    "total": 550,
+    "people": 2
+   },
+   "2.3.88": {
+    "total": 542,
+    "people": 0
+   },
+   "2.3.69": {
+    "total": 538,
+    "people": 0
+   },
+   "2.3.68": {
+    "total": 535,
+    "people": 6
+   },
+   "2.3.76": {
+    "total": 533,
+    "people": 0
+   },
+   "2.3.81": {
+    "total": 532,
+    "people": 0
+   },
+   "2.3.74": {
+    "total": 523,
+    "people": 0
+   },
+   "2.3.72": {
+    "total": 520,
+    "people": 0
+   },
+   "2.3.82": {
+    "total": 518,
+    "people": 0
+   },
+   "2.3.80": {
+    "total": 517,
+    "people": 0
+   },
+   "2.3.79": {
+    "total": 516,
+    "people": 0
+   },
+   "2.8.2": {
+    "total": 515,
+    "people": 2
+   },
+   "2.3.70": {
+    "total": 514,
+    "people": 0
+   },
+   "2.8.7": {
+    "total": 513,
+    "people": 50
+   },
+   "2.3.77": {
+    "total": 511,
+    "people": 0
+   },
+   "2.3.71": {
+    "total": 507,
+    "people": 0
+   },
+   "2.3.78": {
+    "total": 503,
+    "people": 0
+   },
+   "2.3.75": {
+    "total": 492,
+    "people": 0
+   },
+   "2.8.3": {
+    "total": 480,
+    "people": 1
+   },
+   "2.3.31": {
+    "total": 391,
+    "people": 0
+   },
+   "2.3.59": {
+    "total": 361,
+    "people": 0
+   },
+   "2.3.60": {
+    "total": 360,
+    "people": 0
+   },
+   "2.3.39": {
+    "total": 340,
+    "people": 0
+   },
+   "2.3.29": {
+    "total": 337,
+    "people": 2
+   },
+   "2.3.19": {
+    "total": 335,
+    "people": 0
+   },
+   "2.8.0": {
+    "total": 331,
+    "people": 4
+   },
+   "2.3.32": {
+    "total": 330,
+    "people": 0
+   },
+   "2.3.36": {
+    "total": 330,
+    "people": 0
+   },
+   "2.3.22": {
+    "total": 327,
+    "people": 0
+   },
+   "2.7.15": {
+    "total": 327,
+    "people": 0
+   },
+   "2.3.16": {
+    "total": 324,
+    "people": 0
+   },
+   "2.3.17": {
+    "total": 324,
+    "people": 0
+   },
+   "2.7.14": {
+    "total": 323,
+    "people": 0
+   },
+   "2.3.25": {
+    "total": 319,
+    "people": 0
+   },
+   "2.3.38": {
+    "total": 317,
+    "people": 0
+   },
+   "2.7.16": {
+    "total": 317,
+    "people": 0
+   },
+   "2.3.20": {
+    "total": 316,
+    "people": 0
+   },
+   "2.3.37": {
+    "total": 316,
+    "people": 0
+   },
+   "2.7.18": {
+    "total": 316,
+    "people": 0
+   },
+   "2.2.0": {
+    "total": 315,
+    "people": 0
+   },
+   "2.3.41": {
+    "total": 315,
+    "people": 0
+   },
+   "2.3.42": {
+    "total": 315,
+    "people": 0
+   },
+   "2.7.17": {
+    "total": 315,
+    "people": 0
+   },
+   "2.0.13": {
+    "total": 311,
+    "people": 0
+   },
+   "2.3.24": {
+    "total": 311,
+    "people": 0
+   },
+   "2.0.15": {
+    "total": 310,
+    "people": 0
+   },
+   "2.3.48": {
+    "total": 310,
+    "people": 0
+   },
+   "2.7.19": {
+    "total": 306,
+    "people": 0
+   },
+   "2.7.22": {
+    "total": 305,
+    "people": 8
+   },
+   "2.3.30": {
+    "total": 303,
+    "people": 0
+   },
+   "2.3.33": {
+    "total": 303,
+    "people": 0
+   },
+   "2.3.34": {
+    "total": 303,
+    "people": 0
+   },
+   "2.3.2": {
+    "total": 301,
+    "people": 0
+   },
+   "2.3.15": {
+    "total": 300,
+    "people": 0
+   },
+   "2.3.23": {
+    "total": 300,
+    "people": 0
+   },
+   "2.3.44": {
+    "total": 300,
+    "people": 0
+   },
+   "2.7.5": {
+    "total": 300,
+    "people": 0
+   },
+   "2.3.0": {
+    "total": 298,
+    "people": 0
+   },
+   "2.3.21": {
+    "total": 297,
+    "people": 0
+   },
+   "2.2.2": {
+    "total": 296,
+    "people": 0
+   },
+   "2.0.0": {
+    "total": 294,
+    "people": 0
+   },
+   "2.7.20": {
+    "total": 294,
+    "people": 0
+   },
+   "2.7.9": {
+    "total": 293,
+    "people": 0
+   },
+   "2.0.14": {
+    "total": 292,
+    "people": 0
+   },
+   "2.3.10": {
+    "total": 291,
+    "people": 0
+   },
+   "2.3.40": {
+    "total": 291,
+    "people": 0
+   },
+   "2.7.4": {
+    "total": 290,
+    "people": 2
+   },
+   "2.2.1": {
+    "total": 289,
+    "people": 0
+   },
+   "2.3.9": {
+    "total": 289,
+    "people": 0
+   },
+   "2.3.3": {
+    "total": 288,
+    "people": 0
+   },
+   "2.3.8": {
+    "total": 288,
+    "people": 0
+   },
+   "2.3.4": {
+    "total": 287,
+    "people": 0
+   },
+   "2.3.6": {
+    "total": 287,
+    "people": 0
+   },
+   "2.4.3": {
+    "total": 286,
+    "people": 2
+   },
+   "2.3.7": {
+    "total": 284,
+    "people": 0
+   },
+   "2.3.47": {
+    "total": 283,
+    "people": 0
+   },
+   "2.3.45": {
+    "total": 281,
+    "people": 0
+   },
+   "2.7.21": {
+    "total": 281,
+    "people": 0
+   },
+   "2.4.15": {
+    "total": 280,
+    "people": 0
+   },
+   "2.3.46": {
+    "total": 279,
+    "people": 0
+   },
+   "2.7.8": {
+    "total": 279,
+    "people": 0
+   },
+   "2.3.61": {
+    "total": 277,
+    "people": 0
+   },
+   "2.3.12": {
+    "total": 275,
+    "people": 0
+   },
+   "2.4.7": {
+    "total": 275,
+    "people": 0
+   },
+   "2.4.11": {
+    "total": 273,
+    "people": 0
+   },
+   "2.4.8": {
+    "total": 273,
+    "people": 0
+   },
+   "2.4.47": {
+    "total": 272,
+    "people": 8
+   },
+   "2.7.2": {
+    "total": 272,
+    "people": 3
+   },
+   "2.3.11": {
+    "total": 271,
+    "people": 0
+   },
+   "2.4.31": {
+    "total": 270,
+    "people": 0
+   },
+   "2.7.1": {
+    "total": 270,
+    "people": 2
+   },
+   "2.3.14": {
+    "total": 269,
+    "people": 0
+   },
+   "2.3.52": {
+    "total": 269,
+    "people": 0
+   },
+   "2.4.10": {
+    "total": 269,
+    "people": 0
+   },
+   "2.5.3": {
+    "total": 268,
+    "people": 0
+   },
+   "2.0.9": {
+    "total": 267,
+    "people": 0
+   },
+   "2.8.1": {
+    "total": 267,
+    "people": 0
+   },
+   "2.3.13": {
+    "total": 266,
+    "people": 0
+   },
+   "2.3.56": {
+    "total": 266,
+    "people": 0
+   },
+   "2.3.5": {
+    "total": 265,
+    "people": 0
+   },
+   "2.3.55": {
+    "total": 265,
+    "people": 0
+   },
+   "2.3.57": {
+    "total": 265,
+    "people": 0
+   },
+   "2.7.0": {
+    "total": 265,
+    "people": 0
+   },
+   "2.8.6": {
+    "total": 265,
+    "people": 1
+   },
+   "2.3.1": {
+    "total": 264,
+    "people": 0
+   },
+   "2.4.30": {
+    "total": 264,
+    "people": 0
+   },
+   "2.0.8": {
+    "total": 263,
+    "people": 0
+   },
+   "2.5.6": {
+    "total": 262,
+    "people": 0
+   },
+   "2.4.19": {
+    "total": 261,
+    "people": 0
+   },
+   "2.4.49": {
+    "total": 261,
+    "people": 0
+   },
+   "2.6.0": {
+    "total": 261,
+    "people": 2
+   },
+   "2.4.22": {
+    "total": 260,
+    "people": 0
+   },
+   "2.4.28": {
+    "total": 260,
+    "people": 0
+   },
+   "2.4.29": {
+    "total": 260,
+    "people": 0
+   },
+   "2.3.53": {
+    "total": 259,
+    "people": 0
+   },
+   "2.4.13": {
+    "total": 259,
+    "people": 0
+   },
+   "2.4.14": {
+    "total": 259,
+    "people": 0
+   },
+   "2.4.27": {
+    "total": 259,
+    "people": 0
+   },
+   "2.5.1": {
+    "total": 259,
+    "people": 2
+   },
+   "2.4.21": {
+    "total": 258,
+    "people": 0
+   },
+   "2.4.20": {
+    "total": 257,
+    "people": 0
+   },
+   "2.4.26": {
+    "total": 257,
+    "people": 0
+   },
+   "2.4.5": {
+    "total": 257,
+    "people": 0
+   },
+   "2.0.10": {
+    "total": 256,
+    "people": 0
+   },
+   "2.5.0": {
+    "total": 256,
+    "people": 0
+   },
+   "2.3.54": {
+    "total": 255,
+    "people": 0
+   },
+   "2.4.45": {
+    "total": 255,
+    "people": 0
+   },
+   "2.4.16": {
+    "total": 254,
+    "people": 0
+   },
+   "2.4.24": {
+    "total": 254,
+    "people": 0
+   },
+   "2.4.4": {
+    "total": 254,
+    "people": 0
+   },
+   "2.4.43": {
+    "total": 254,
+    "people": 0
+   },
+   "2.4.44": {
+    "total": 254,
+    "people": 0
+   },
+   "2.4.46": {
+    "total": 254,
+    "people": 0
+   },
+   "2.4.6": {
+    "total": 254,
+    "people": 0
+   },
+   "2.4.23": {
+    "total": 253,
+    "people": 0
+   },
+   "2.5.4": {
+    "total": 253,
+    "people": 0
+   },
+   "2.4.17": {
+    "total": 251,
+    "people": 0
+   },
+   "2.5.5": {
+    "total": 251,
+    "people": 0
+   },
+   "2.4.25": {
+    "total": 250,
+    "people": 0
+   },
+   "2.4.12": {
+    "total": 248,
+    "people": 0
+   },
+   "2.4.18": {
+    "total": 248,
+    "people": 0
+   },
+   "2.4.48": {
+    "total": 245,
+    "people": 0
+   },
+   "2.0.1": {
+    "total": 81,
+    "people": 0
+   },
+   "2.0.2": {
+    "total": 71,
+    "people": 0
+   },
+   "2.0.3": {
+    "total": 71,
+    "people": 0
+   },
+   "2.0.5": {
+    "total": 65,
+    "people": 0
+   },
+   "2.0.6": {
+    "total": 59,
+    "people": 0
+   },
+   "2.0.7": {
+    "total": 56,
+    "people": 0
+   }
+  }
  }
 }

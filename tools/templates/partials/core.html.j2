@@ -28,7 +28,7 @@
 
     <ol class="route">
       <li class="stage">
-        <p class="stage-label"><span class="stage-index">1</span> Your code</p>
+        <p class="stage-label">Your code</p>
         <ul class="stage-list">
           {% for language in facts.languages.list %}
           <li>
@@ -40,7 +40,7 @@
       </li>
 
       <li class="stage stage-core">
-        <p class="stage-label"><span class="stage-index">2</span> One Rust engine</p>
+        <p class="stage-label">One Rust engine</p>
         <ol class="stage-list">
           {% for verb, detail in steps %}
           <li>
@@ -52,7 +52,7 @@
       </li>
 
       <li class="stage">
-        <p class="stage-label"><span class="stage-index">3</span> A finished file</p>
+        <p class="stage-label">A finished file</p>
         <ul class="stage-list">
           {% for kind, members in kinds.items() %}
           {% set present = members | select("in", facts.output.formats) | list %}

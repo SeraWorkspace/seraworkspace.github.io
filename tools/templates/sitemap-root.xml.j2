@@ -10,7 +10,7 @@
     </image:image>
     {% for entry in visuals.hero + visuals.gallery %}
     <image:image>
-      <image:loc>https://seraworkspace.github.io{{ entry.images.plate if entry.images.plate is defined else entry.images.light }}</image:loc>
+      <image:loc>https://seraworkspace.github.io{{ entry.images.light }}</image:loc>
     </image:image>
     {% endfor %}
   </url>
