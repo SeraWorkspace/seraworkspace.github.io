@@ -57,7 +57,7 @@ GROUPS: tuple[Group, ...] = (
         key="pypi",
         label="PyPI per day",
         title="What PyPI serves each day",
-        lead="Peaks follow releases: mirrors copy every file of a new version within hours.",
+        lead="Every file PyPI served, then the same days by Python version and by system.",
         figures=("pypi-overall", "pypi-python-minor", "pypi-python-major", "pypi-system"),
     ),
     Group(
