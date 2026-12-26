@@ -16,6 +16,8 @@ DOWNLOADS = ROOT / "data" / "downloads.json"
 
 COMMUNITY = ROOT / "data" / "community.json"
 
+DRAWN = ROOT / "data" / "charts.json"
+
 CHARTS = ROOT / "assets" / "downloads"
 
 BADGES = ROOT / "badges"
@@ -99,14 +101,13 @@ def charts(args: argparse.Namespace) -> int:
     from downloads.charts import MissingFeature, Renderer
     from downloads.history import History
 
-    figures = build_all(History.load(DOWNLOADS))
+    history = History.load(DOWNLOADS)
+    renderer = Renderer(folder=CHARTS, sp=seraplot, day=history.updated, record=DRAWN)
 
     try:
-        written = Renderer(folder=CHARTS, sp=seraplot).render(figures)
+        written = renderer.render(build_all(history))
     except MissingFeature as missing:
-        print(f"error: {missing}", file=sys.stderr)
-
-        return 1
+        return report([str(missing)], strict=not args.if_supported)
 
     print(f"{len(written)} charts drawn by seraplot {seraplot.__version__}")
 
@@ -141,6 +142,12 @@ def options(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("names", nargs="*", help="scene names for the visuals command")
     parser.add_argument("--group", action="append", default=[], help="render one group of scenes")
     parser.add_argument("--strict", action="store_true", help="fail when a source fails")
+
+    parser.add_argument(
+        "--if-supported",
+        action="store_true",
+        help="keep the last charts when the installed seraplot cannot draw them",
+    )
 
     return parser.parse_args(argv)
 
