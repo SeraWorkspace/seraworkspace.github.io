@@ -1,36 +1,36 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "sources": {
   "clickpy": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://clickpy.clickhouse.com/dashboard/seraplot"
   },
   "github": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://github.com/SeraWorkspace/Sera-workspace/releases"
   },
   "marketplace": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode"
   },
   "maven": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://central.sonatype.com/artifact/io.github.feur25/seraplot"
   },
   "npm": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://www.npmjs.com/package/seraplot"
   },
   "nuget": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://www.nuget.org/packages/SeraPlot"
   },
   "pypi": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://pypi.org/project/seraplot/"
   },
   "pypistats": {
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "url": "https://pypistats.org/packages/seraplot"
   }
  },
@@ -292,7 +292,8 @@
     "2026-12-22": 0,
     "2026-12-23": 2,
     "2026-12-24": 6,
-    "2026-12-25": 0
+    "2026-12-25": 0,
+    "2026-12-26": 0
    }
   },
   "pypi.clients": {
@@ -570,7 +571,8 @@
     "2026-12-21": 7,
     "2026-12-22": 10,
     "2026-12-23": 34,
-    "2026-12-24": 19
+    "2026-12-24": 19,
+    "2026-12-25": 18
    },
    "ci": {
     "2026-04-20": 13,
@@ -856,7 +858,8 @@
     "2026-12-21": 140,
     "2026-12-22": 63,
     "2026-12-23": 81,
-    "2026-12-24": 149
+    "2026-12-24": 149,
+    "2026-12-25": 6
    },
    "people": {
     "2026-04-11": 2,
@@ -998,7 +1001,8 @@
     "2026-12-21": 9,
     "2026-12-22": 12,
     "2026-12-23": 4,
-    "2026-12-24": 5
+    "2026-12-24": 5,
+    "2026-12-25": 1
    },
    "script": {
     "2026-02-26": 184,
@@ -1236,7 +1240,8 @@
     "2026-12-17": 61,
     "2026-12-18": 2,
     "2026-12-23": 2,
-    "2026-12-24": 1
+    "2026-12-24": 1,
+    "2026-12-25": 1
    },
    "unknown": {
     "2026-02-26": 144,
@@ -1486,7 +1491,8 @@
     "2026-12-21": 9,
     "2026-12-22": 40,
     "2026-12-23": 88,
-    "2026-12-24": 46
+    "2026-12-24": 46,
+    "2026-12-25": 1
    }
   },
   "pypi.overall": {
@@ -2926,19 +2932,24 @@
  },
  "snapshots": {
   "github.Sera-workspace": {
-   "2026-12-25": 1337
+   "2026-12-25": 1337,
+   "2026-12-26": 1337
   },
   "github.sera-desktop": {
-   "2026-12-25": 12
+   "2026-12-25": 12,
+   "2026-12-26": 12
   },
   "marketplace.downloads": {
-   "2026-12-25": 780
+   "2026-12-25": 780,
+   "2026-12-26": 780
   },
   "marketplace.installs": {
-   "2026-12-25": 116
+   "2026-12-25": 116,
+   "2026-12-26": 116
   },
   "nuget.total": {
-   "2026-12-25": 564
+   "2026-12-25": 564,
+   "2026-12-26": 564
   }
  },
  "facts": {
@@ -2949,11 +2960,11 @@
   },
   "pypi.countries": {
    "United States": {
-    "total": 34092,
+    "total": 34106,
     "people": 74
    },
    "China": {
-    "total": 5681,
+    "total": 5684,
     "people": 7
    },
    "Hong Kong": {
@@ -2961,16 +2972,16 @@
     "people": 1
    },
    "Germany": {
-    "total": 3675,
+    "total": 3676,
     "people": 11
    },
    "Singapore": {
-    "total": 3657,
+    "total": 3663,
     "people": 0
    },
    "France": {
-    "total": 3347,
-    "people": 239
+    "total": 3349,
+    "people": 240
    },
    "Ireland": {
     "total": 3250,
@@ -3025,7 +3036,7 @@
     "people": 1
    },
    "Austria": {
-    "total": 253,
+    "total": 254,
     "people": 0
    },
    "India": {
@@ -3398,28 +3409,28 @@
    }
   },
   "pypi.installers": {
-   "none": 29833,
-   "bandersnatch": 24414,
-   "Browser": 11991,
+   "none": 29834,
+   "bandersnatch": 24420,
+   "Browser": 12009,
    "requests": 6873,
-   "pip": 1657,
-   "uv": 266,
+   "pip": 1658,
+   "uv": 267,
    "Nexus": 259
   },
   "pypi.latest": "2.8.9.post5",
   "pypi.people_systems": {
    "Windows": 397,
-   "Linux": 291,
+   "Linux": 292,
    "Darwin": 12
   },
   "pypi.sweep_groups": 8,
   "pypi.versions": {
    "2.8.9.post5": {
-    "total": 3109,
-    "people": 25
+    "total": 3127,
+    "people": 26
    },
    "2.8.9.post4": {
-    "total": 2602,
+    "total": 2605,
     "people": 259
    },
    "2.8.8.post1": {
@@ -3427,7 +3438,7 @@
     "people": 18
    },
    "2.8.9.post2": {
-    "total": 2113,
+    "total": 2115,
     "people": 6
    },
    "2.8.9": {
@@ -3451,7 +3462,7 @@
     "people": 0
    },
    "2.8.5": {
-    "total": 791,
+    "total": 792,
     "people": 0
    },
    "2.7.13": {
@@ -3714,11 +3725,11 @@
     "total": 305,
     "people": 8
    },
-   "2.3.30": {
-    "total": 303,
+   "2.3.33": {
+    "total": 304,
     "people": 0
    },
-   "2.3.33": {
+   "2.3.30": {
     "total": 303,
     "people": 0
    },
@@ -3759,7 +3770,7 @@
     "people": 0
    },
    "2.0.0": {
-    "total": 294,
+    "total": 295,
     "people": 0
    },
    "2.7.20": {
@@ -3914,6 +3925,10 @@
     "total": 266,
     "people": 0
    },
+   "2.8.6": {
+    "total": 266,
+    "people": 1
+   },
    "2.3.5": {
     "total": 265,
     "people": 0
@@ -3929,10 +3944,6 @@
    "2.7.0": {
     "total": 265,
     "people": 0
-   },
-   "2.8.6": {
-    "total": 265,
-    "people": 1
    },
    "2.3.1": {
     "total": 264,
