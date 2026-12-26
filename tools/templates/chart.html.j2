@@ -1,0 +1,54 @@
+{% macro window(chart) %}
+{% set figure = chart.figure %}
+<figure class="chart chart-{{ figure.layout }}" id="chart-{{ figure.name }}">
+  <figcaption class="chart-head">
+    <p class="chart-title">{{ figure.title }}</p>
+    <p class="chart-caption">{{ figure.caption }}</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="{{ chart.href }}"
+      title="{{ figure.title }}"
+      loading="lazy"
+      data-grow
+      data-compact="{{ chart.compact_href }}"
+      data-compact-width="{{ chart.compact.width }}"
+      data-compact-height="{{ chart.compact.height }}"
+      width="{{ chart.canvas.width }}"
+      height="{{ chart.canvas.height }}"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="{{ chart.href }}">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="{{ figure.title }}, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ figure.axis }}</th>
+              {% for line in figure.lines %}
+              <th scope="col">{{ line.name }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for name, values in figure.rows() %}
+            <tr>
+              <th scope="row">{{ name }}</th>
+              {% for value in values %}
+              <td>{{ value | num }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+{% endmacro %}
