@@ -9,6 +9,10 @@
    "updated": "2026-12-26",
    "url": "https://github.com/SeraWorkspace/Sera-workspace/releases"
   },
+  "jsdelivr": {
+   "updated": "2026-12-26",
+   "url": "https://www.jsdelivr.com/package/npm/seraplot"
+  },
   "marketplace": {
    "updated": "2026-12-26",
    "url": "https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode"
@@ -25,12 +29,48 @@
    "updated": "2026-12-26",
    "url": "https://www.nuget.org/packages/SeraPlot"
   },
+  "nuget-clients": {
+   "updated": "2026-12-26",
+   "url": "https://www.nuget.org/stats/packages/SeraPlot?groupby=ClientName"
+  },
   "pypi": {
    "updated": "2026-12-26",
    "url": "https://pypi.org/project/seraplot/"
   }
  },
  "daily": {
+  "jsdelivr.daily": {
+   "hits": {
+    "2026-04-25": 2,
+    "2026-06-29": 3,
+    "2026-08-28": 2,
+    "2026-08-29": 2,
+    "2026-08-30": 8,
+    "2026-09-02": 1,
+    "2026-09-04": 3,
+    "2026-09-06": 2,
+    "2026-09-11": 3,
+    "2026-09-13": 3,
+    "2026-09-14": 1,
+    "2026-09-15": 3,
+    "2026-09-20": 3,
+    "2026-09-27": 3,
+    "2026-10-04": 2,
+    "2026-10-06": 3,
+    "2026-10-13": 3,
+    "2026-10-20": 3,
+    "2026-10-28": 3,
+    "2026-11-06": 3,
+    "2026-11-11": 2,
+    "2026-11-15": 3,
+    "2026-11-23": 3,
+    "2026-11-29": 3,
+    "2026-12-08": 3,
+    "2026-12-17": 2,
+    "2026-12-22": 3,
+    "2026-12-24": 3
+   }
+  },
   "npm.daily": {
    "downloads": {
     "2026-04-14": 172,
@@ -3762,13 +3802,22 @@
   }
  },
  "snapshots": {
+  "bots.nuget": {
+   "2026-12-26": 46
+  },
+  "github.Sera": {
+   "2026-12-26": 403
+  },
   "github.Sera-workspace": {
    "2026-12-25": 1337,
-   "2026-12-26": 1347
+   "2026-12-26": 1383
   },
   "github.sera-desktop": {
    "2026-12-25": 12,
    "2026-12-26": 12
+  },
+  "github.seraplot-extention-vsce": {
+   "2026-12-26": 4
   },
   "marketplace.downloads": {
    "2026-12-25": 780,
@@ -3780,7 +3829,22 @@
   },
   "nuget.total": {
    "2026-12-25": 564,
-   "2026-12-26": 565
+   "2026-12-26": 567
+  },
+  "people.github.Sera": {
+   "2026-12-26": 1
+  },
+  "people.github.Sera-workspace": {
+   "2026-12-26": 0
+  },
+  "people.github.sera-desktop": {
+   "2026-12-26": 1
+  },
+  "people.github.seraplot-extention-vsce": {
+   "2026-12-26": 0
+  },
+  "people.nuget": {
+   "2026-12-26": 2
   }
  },
  "facts": {
