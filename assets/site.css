@@ -97,7 +97,7 @@
   --heading: #08285c;
   --accent: #a4441c;
   --link: #1d5a82;
-  --chart: #ffffff;
+  --chart: #fdf7f5;
   --plate: #0c2552;
   --plate-ink: #ccd5ea;
   --plate-soft: #9aa9cb;
@@ -1388,6 +1388,7 @@ h3 {
 
 
 .route {
+  counter-reset: stage;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
@@ -1398,6 +1399,7 @@ h3 {
 
 .stage {
   position: relative;
+  counter-increment: stage;
   min-width: 0;
   padding: var(--space-5) 0 var(--space-5) var(--space-6);
   border-left: 1px solid var(--line-strong);
@@ -1442,11 +1444,16 @@ h3 {
   color: #ffffff;
 }
 
-.stage-index {
+.stage-label::before {
+  content: counter(stage);
   color: var(--accent);
   font-family: var(--font-code);
   font-size: var(--step--1);
   font-weight: 400;
+}
+
+.stage-core .stage-label::before {
+  color: var(--plate-soft);
 }
 
 .stage-list {
@@ -1746,6 +1753,22 @@ h3 {
   margin-bottom: var(--space-6);
 }
 
+.downloads-figures .figure-value {
+  flex-wrap: wrap;
+}
+
+.downloads-figures .figure-unit {
+  white-space: nowrap;
+}
+
+.downloads-private span {
+  line-height: 1.6;
+}
+
+.downloads-private a {
+  display: inline;
+}
+
 .figure-people .figure-number {
   color: var(--accent);
 }
@@ -1787,9 +1810,17 @@ h3 {
 
 .chart-viewport {
   background: var(--chart);
+  overflow-x: auto;
+}
+
+.js .chart-viewport {
+  overflow: hidden;
 }
 
 .chart-viewport .window-frame {
+  width: var(--frame-width);
+  height: var(--frame-height);
+  aspect-ratio: auto;
   background: var(--chart);
 }
 
@@ -2340,19 +2371,6 @@ h3 {
 }
 
 @media (min-width: 1000px) {
-  .nav,
-  .masthead-actions {
-    display: flex;
-  }
-
-  .masthead-actions {
-    margin-left: var(--space-2);
-  }
-
-  .menu {
-    display: none;
-  }
-
   .gallery,
   .figures,
   .scope-grid {
@@ -2456,6 +2474,21 @@ h3 {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
     gap: var(--space-7);
     align-items: center;
+  }
+}
+
+@media (min-width: 1120px) {
+  .nav,
+  .masthead-actions {
+    display: flex;
+  }
+
+  .masthead-actions {
+    margin-left: var(--space-2);
+  }
+
+  .menu {
+    display: none;
   }
 }
 
