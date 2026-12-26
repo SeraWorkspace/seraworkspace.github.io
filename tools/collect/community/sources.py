@@ -8,8 +8,9 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any, ClassVar, TypeVar
 
-from downloads.web import Web
 from PIL import Image
+
+from collect.web import Web
 
 from .people import is_person
 
