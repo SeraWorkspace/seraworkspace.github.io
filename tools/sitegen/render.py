@@ -139,6 +139,7 @@ class Site:
             "visuals": self.visuals or self.load_visuals(),
             "updated": self.updated(),
             "downloads": View(history=History.load(self.record("downloads.json"))).context(),
+            "drawn": json.loads(self.record("charts.json").read_text(encoding="utf-8")),
             "community": Community.load(self.record("community.json")).tree(),
         }
 
