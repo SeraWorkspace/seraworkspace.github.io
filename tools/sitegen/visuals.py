@@ -5,9 +5,11 @@ from dataclasses import dataclass, field
 from importlib.metadata import version
 from pathlib import Path
 
+from packaging.version import Version
 from PIL import Image
 
 from . import catalog, demos, gallery, hero, loops, methods, pulse, share, themes, tooling
+from .drawn import Drawn
 from .encode import WebP
 from .facts import Facts
 from .scene import Entry, Paths, Scene, chosen
@@ -27,26 +29,26 @@ MODULES = (
 )
 
 
-class VersionMismatch(RuntimeError):
-    pass
-
-
 @dataclass(slots=True)
 class Visuals:
     paths: Paths
     facts: Facts
+    today: str = ""
     encoder: WebP = field(default_factory=WebP)
 
-    def check(self) -> str:
-        installed = version("seraplot")
-        expected = self.facts.value("release.version")
+    @property
+    def installed(self) -> str:
+        return version("seraplot")
 
-        if installed != expected:
-            raise VersionMismatch(
-                f"seraplot {installed} is installed, the facts describe {expected}"
-            )
+    @property
+    def last(self) -> str:
+        if not self.paths.drawn.exists():
+            return ""
 
-        return installed
+        return Drawn.load(self.paths.drawn).version
+
+    def outdated(self) -> bool:
+        return not self.last or Version(self.installed) > Version(self.last)
 
     def measure(self, scene: Scene, images: dict[str, str]) -> tuple[int, int]:
         pictures = [path for path in images.values() if path.endswith(".webp")]
@@ -95,7 +97,6 @@ class Visuals:
         return stale
 
     def run(self, *, names: tuple[str, ...] = (), groups: tuple[str, ...] = ()) -> list[Entry]:
-        self.check()
         entries: list[Entry] = []
 
         with Studio(self.paths.root) as studio:
@@ -112,5 +113,8 @@ class Visuals:
         if not names:
             covered = set(groups) or {entry.group for entry in entries}
             self.prune(covered, {entry.name for entry in entries})
+
+        if not names and not groups:
+            Drawn(updated=self.today, version=self.installed).save(self.paths.drawn)
 
         return entries
