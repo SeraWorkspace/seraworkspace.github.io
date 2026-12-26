@@ -3,9 +3,11 @@ from typing import Any, ClassVar
 
 import seraplot as sp
 
+from layout import Layout
+
 from . import samples
 from .encode import WebP
-from .scene import Frame, Loop, Paths, Scene, register
+from .scene import Frame, Loop, Scene, register
 from .studio import Move, Studio
 from .style import house, keep_inside
 from .theme import Theme
@@ -151,25 +153,25 @@ class LiveLoop(Scene):
 
         return house(chart, theme, colors=[theme.accent])
 
-    def produce(self, studio: Studio, paths: Paths, encoder: WebP) -> dict[str, str]:
+    def produce(self, studio: Studio, layout: Layout, encoder: WebP) -> dict[str, str]:
         images: dict[str, str] = {}
 
         for theme in self.themes:
             frames = []
 
             for offset in range(self.steps):
-                draft = paths.scratch / f"{self.key}-{theme.name}-{offset}.html"
+                draft = layout.scratch / f"{self.key}-{theme.name}-{offset}.html"
                 draft.parent.mkdir(parents=True, exist_ok=True)
                 self.build(theme, self.frame, offset).save(str(draft))
                 frames.append((studio.still(self.shot(draft)), 120))
 
-            moving = encoder.loop(frames, self.target(theme, paths), width=self.frame.output)
+            moving = encoder.loop(frames, self.target(theme, layout), width=self.frame.output)
             still = encoder.still(
                 frames[-1][0],
-                self.target(theme, paths, suffix="-still"),
+                self.target(theme, layout, suffix="-still"),
                 width=self.frame.output,
             )
-            images[theme.name] = paths.site(moving)
-            images[f"{theme.name}-still"] = paths.site(still)
+            images[theme.name] = layout.site(moving)
+            images[f"{theme.name}-still"] = layout.site(still)
 
         return images
