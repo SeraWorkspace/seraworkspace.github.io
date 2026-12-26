@@ -28,10 +28,6 @@
   "pypi": {
    "updated": "2026-12-05",
    "url": "https://example.org/pypi"
-  },
-  "pypistats": {
-   "updated": "2026-12-05",
-   "url": "https://example.org/pypistats"
   }
  },
  "daily": {
@@ -210,6 +206,9 @@
   },
   "nuget.total": {
    "2026-12-05": 40
+  },
+  "marketplace.downloads": {
+   "2026-12-05": 8
   }
  },
  "facts": {

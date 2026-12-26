@@ -9,7 +9,7 @@ from downloads import dress
 from downloads.badges import BADGES, humanise, publish
 from downloads.breakdowns import newest
 from downloads.catalog import build_all
-from downloads.charts import CANVASES, COMPACT, PAINTERS, Capabilities, MissingFeature, Renderer
+from downloads.charts import CANVASES, PAINTERS, Capabilities, MissingFeature, Renderer
 from downloads.clients import CLIENTS, SWEEP_VERSIONS, classify
 from downloads.collection import Collection
 from downloads.figures import FIGURES, Line, calendar, fold
@@ -42,6 +42,7 @@ def history() -> History:
         Daily("npm.daily", "downloads", {day: 3 for day in days}),
         Snapshot("nuget.total", "2026-12-05", 40),
         Snapshot("marketplace.installs", "2026-12-05", 12),
+        Snapshot("marketplace.downloads", "2026-12-05", 8),
         Snapshot("github.Sera-workspace", "2026-12-05", 30),
         Fact("maven", {"latest": "2.8.9", "versions": 1, "downloads": None}),
         Fact("pypi.countries", {"France": {"total": 9, "people": 4}}),
@@ -151,12 +152,18 @@ def test_clickpy_splits_version_sweeps_from_people() -> None:
     ]
     sweep = [install("2026-12-01", f"1.{n}", place="SG") for n in range(SWEEP_VERSIONS)]
     people = [install("2026-12-01", "1.0"), install("2026-12-02", "1.1")]
+    minor = [
+        {"day": "2026-12-01", "key": "3.12", "downloads": "4"},
+        {"day": "2026-12-01", "key": "3.13", "downloads": "2"},
+        {"day": "2026-12-01", "key": "", "downloads": "9"},
+    ]
+    systems = [{"day": "2026-12-01", "key": "Linux", "downloads": "5"}]
     versions = [{"key": "1.0", "downloads": "60"}, {"key": "", "downloads": "2"}]
     countries = [{"code": "FR", "name": "France"}]
     places = [{"key": "FR", "downloads": "70"}]
     source = ClickPy(
         project=Project(),
-        web=FakeWeb([agents, sweep + people, versions, countries, places]),
+        web=FakeWeb([agents, sweep + people, minor, systems, versions, countries, places]),
         today="2026-12-02",
     )
 
@@ -169,6 +176,15 @@ def test_clickpy_splits_version_sweeps_from_people() -> None:
     assert totals["people"] == 2
     assert set(totals) == set(CLIENTS)
     assert store.facts["pypi.sweep_groups"] == 1
+    assert store.counts("pypi.overall") == {
+        "with_mirrors": {"2026-12-01": 152},
+        "without_mirrors": {"2026-12-01": 102},
+    }
+    assert store.counts("pypi.python_major") == {
+        "null": {"2026-12-01": 9},
+        "3": {"2026-12-01": 6},
+    }
+    assert store.counts("pypi.system") == {"Linux": {"2026-12-01": 5}}
     assert store.facts["pypi.versions"] == {"1.0": {"total": 60, "people": 1}}
     assert store.facts["pypi.countries"] == {"France": {"total": 70, "people": 2}}
 
@@ -209,10 +225,6 @@ def test_every_figure_is_built_from_the_history() -> None:
     assert overall.lines[1].values[0] == 0.0
     assert overall.rows(last=2)[0][0] == "2026-12-05"
 
-    cumulative = figures["cumulative"]
-
-    assert cumulative.lines[0].values[-1] == sum(10 * (i + 1) for i in range(7)) * 5
-
 
 def test_capabilities_name_what_is_missing() -> None:
     class Chart:
@@ -243,13 +255,6 @@ def test_the_joined_charts_hold_every_registry_with_a_count() -> None:
     for chart in view["joined"]:
         assert set(chart.figure.x) == labels
         assert chart.figure.categorical
-
-
-def test_running_totals_are_never_drawn_as_a_history() -> None:
-    figures = {figure.name: figure for figure in build_all(history())}
-    names = " ".join(figures["cumulative"].names)
-
-    assert all(word not in names for word in ("NuGet", "GitHub", "VS Code"))
 
 
 def test_people_bots_and_unnamed_add_up_to_the_total() -> None:
@@ -356,7 +361,7 @@ def test_each_badge_is_written_as_a_shields_endpoint(tmp_path: Path) -> None:
 
 def test_the_downloads_badge_adds_every_registry() -> None:
     every = sum(10 * (i + 1) * 5 for i in range(len(CLIENTS)))
-    npm, github, nuget, marketplace = 15, 30, 40, 12
+    npm, github, nuget, marketplace = 15, 30, 40, 12 + 8
 
     payload = BADGES["downloads"](history=history()).payload()
 

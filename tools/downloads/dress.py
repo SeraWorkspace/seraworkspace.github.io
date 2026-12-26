@@ -14,6 +14,14 @@ X_LABEL = re.compile(r'<text x="(?P<x>[\d.]+)"[^>]*class="sp-xt"[^>]*>(?P<text>[
 
 OVERLAY = re.compile(r"<script>(?:(?!</script>).)*?sp-leg-(?:(?!</script>).)*</script>", re.DOTALL)
 
+POLYLINE = re.compile(
+    r'(?P<head><polyline data-series="(?P<series>\d+)"[^>]*?)points="(?P<points>[^"]*)"'
+)
+
+FRAME = re.compile(r'data-sp="(?P<box>[^"]*)"')
+
+GROOVE = LIGHT.surface
+
 LETTER = 6.3
 
 ROW = 20
@@ -43,6 +51,8 @@ class Tone:
 
 TONES: dict[str, Tone] = {
     "people": Tone(light=0xD0602C, dark=0xE8804D),
+    "people-pypi": Tone(light=0xD0602C, dark=0xE8804D),
+    "people-marketplace": Tone(light=0x8A3B14, dark=0xF5BE9B),
     "bots": Tone(light=0x2B5FAF, dark=0x5B8FE0),
     "unnamed": Tone(light=0x8E9AAF, dark=0x7C869E),
     "mirror": Tone(light=0x2B5FAF, dark=0x4A7FD4),
@@ -53,6 +63,9 @@ TONES: dict[str, Tone] = {
     "sweep": Tone(light=0x9B4DCA, dark=0xB489E4),
     "pypi": Tone(light=0x2B5FAF, dark=0x5B8FE0),
     "npm": Tone(light=0x0F8F7A, dark=0x1FB092),
+    "github": Tone(light=0x57504B, dark=0xC9CBE0),
+    "marketplace": Tone(light=0x9B4DCA, dark=0xB489E4),
+    "nuget": Tone(light=0xB8860B, dark=0xD3A22A),
     "with_mirrors": Tone(light=0x8E9AAF, dark=0x7C869E),
     "without_mirrors": Tone(light=0x2B5FAF, dark=0x5B8FE0),
     "null": Tone(light=0x8E9AAF, dark=0x7C869E),
@@ -95,6 +108,7 @@ def surface(theme: Theme) -> str:
             rule(axes, stroke=f"{theme.rule} !important"),
             rule(grid, stroke=f"{theme.rule} !important"),
             rule("svg rect[data-idx]", stroke=f"{theme.surface} !important"),
+            rule("#sp-cut-layer rect", fill=theme.surface),
         )
     )
 
@@ -194,6 +208,29 @@ def lean(html: str) -> str:
     )
 
 
+def trim(html: str, spans: list[tuple[int, int]]) -> str:
+    def known(found: re.Match[str]) -> str:
+        first, last = spans[int(found["series"])]
+        points = found["points"].split(" ")
+
+        return f'{found["head"]}points="{" ".join(points[first : last + 1])}"'
+
+    return POLYLINE.sub(known, html)
+
+
+def dots(series: list[int]) -> str:
+    return "".join(
+        rule(f'svg polyline[data-series="{index}"]', stroke_width="7px") for index in series
+    )
+
+
+def block_length(html: str, *, series: list[list[float]], block: int, across: bool) -> float:
+    _, _, width, height = map(float, FRAME.search(html)["box"].split(","))
+    highest = max(map(sum, zip(*series)))
+
+    return block * (width if across else height) / highest
+
+
 def plain(html: str) -> str:
     return OVERLAY.sub("", html)
 
@@ -218,6 +255,10 @@ def frame(names: list[str], width: int, drawn: int) -> str:
     keys = rule("svg g[data-legend] rect", fill_opacity="1")
 
     return flat + room + open_box + sheet + text + bands + keys
+
+
+def gridless() -> str:
+    return rule("svg .sp-gl", display="none !important")
 
 
 def direct() -> str:

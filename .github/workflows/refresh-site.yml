@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       visuals:
-        description: Render the SeraPlot visuals even when the release did not change
+        description: Draw the images even when SeraPlot is not newer
         type: boolean
         default: false
       indexnow:
@@ -66,16 +66,22 @@ jobs:
           version=$(python -c 'import json; print(json.load(open("data/facts.json"))["release.version"]["value"])')
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Render the SeraPlot visuals
-        if: steps.before.outputs.version != steps.after.outputs.version || inputs.visuals
-        env:
-          GLIBC_TUNABLES: glibc.rtld.optional_static_tls=4194304
+      - name: Install the latest SeraPlot build
+        id: seraplot
+        uses: SeraWorkspace/Sera-workspace/.github/actions/install-internal@main
+        with:
+          read-key: ${{ secrets.SERAPLOT_BUILDS_READ_KEY }}
+
+      - name: Install the browser and the encoder
         run: |
-          python -m pip install "seraplot==${{ steps.after.outputs.version }}"
           sudo apt-get update
           sudo apt-get install --yes ffmpeg
           python -m playwright install --with-deps chromium
-          python tools/build_site.py visuals
+
+      - name: Draw the images again when SeraPlot is newer
+        env:
+          GLIBC_TUNABLES: glibc.rtld.optional_static_tls=4194304
+        run: python tools/build_site.py visuals ${{ !inputs.visuals && '--if-newer' || '' }}
 
       - name: Render the pages
         run: python tools/build_site.py render

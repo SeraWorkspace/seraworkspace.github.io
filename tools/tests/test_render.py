@@ -79,6 +79,7 @@ def test_fixture_renders_the_facts(tmp_path: Path) -> None:
     assert "{%" not in html
     assert f"{facts.value('catalog.families')} chart families" in html
     assert f"seraplot {facts.value('release.version')}" in html
+    assert "the development version of seraplot, build abc1234" in html
     assert "pip install seraplot" in html
     assert "npm install seraplot" in html
 

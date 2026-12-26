@@ -3,13 +3,13 @@ import urllib.parse
 import xml.etree.ElementTree as ElementTree
 from abc import ABC, abstractmethod
 from collections import Counter, defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any, ClassVar, TypeVar
 
-from .clients import CLIENTS, INSTALLERS, SWEEP_VERSIONS, classify
-from .history import Daily, Fact, Record, Snapshot
+from .clients import CLIENTS, INSTALLERS, SWEEP_VERSIONS, UNNAMED, classify
+from .history import Daily, Drop, Fact, Record, Snapshot
 from .web import Web
 
 SourceType = TypeVar("SourceType", bound=type["Source"])
@@ -60,33 +60,6 @@ class Source(ABC):
 
 @source
 @dataclass(frozen=True, slots=True)
-class PypiStats(Source):
-    name: ClassVar[str] = "pypistats"
-    page_url: ClassVar[str] = "https://pypistats.org/packages/{project.pypi}"
-
-    endpoints: ClassVar[dict[str, str]] = {
-        "pypi.overall": "overall",
-        "pypi.python_major": "python_major",
-        "pypi.python_minor": "python_minor",
-        "pypi.system": "system",
-    }
-
-    def url(self, endpoint: str) -> str:
-        return f"https://pypistats.org/api/packages/{self.project.pypi}/{endpoint}"
-
-    def records(self) -> Iterator[Record]:
-        for metric, endpoint in self.endpoints.items():
-            grouped: dict[str, dict[str, int]] = defaultdict(dict)
-
-            for row in self.web.json(self.url(endpoint))["data"]:
-                grouped[row["category"]][row["date"]] = row["downloads"]
-
-            for category, counts in grouped.items():
-                yield Daily(metric=metric, category=category, counts=counts)
-
-
-@source
-@dataclass(frozen=True, slots=True)
 class ClickPy(Source):
     name: ClassVar[str] = "clickpy"
     page_url: ClassVar[str] = "https://clickpy.clickhouse.com/dashboard/{project.pypi}"
@@ -116,6 +89,21 @@ class ClickPy(Source):
         GROUP BY ALL
     """
 
+    daily_sql: ClassVar[dict[str, str]] = {
+        "pypi.python_minor": """
+            SELECT toString(date) AS day, python_minor AS key, count() AS downloads
+            FROM pypi.pypi
+            WHERE project = {project:String} AND installer NOT IN {unnamed:Array(String)}
+            GROUP BY ALL
+        """,
+        "pypi.system": """
+            SELECT toString(date) AS day, system AS key, count() AS downloads
+            FROM pypi.pypi
+            WHERE project = {project:String} AND installer NOT IN {unnamed:Array(String)}
+            GROUP BY ALL
+        """,
+    }
+
     breakdown_sql: ClassVar[dict[str, str]] = {
         "places": """
             SELECT country_code AS key, count() AS downloads
@@ -133,11 +121,16 @@ class ClickPy(Source):
 
     countries_sql: ClassVar[str] = "SELECT code, name FROM pypi.countries"
 
+    @staticmethod
+    def array(items: Iterable[str]) -> str:
+        return json.dumps(sorted(items)).replace('"', "'")
+
     def page(self, sql: str, offset: int) -> list[dict[str, Any]]:
         params = {
             "user": "play",
             "param_project": self.project.pypi,
-            "param_installers": json.dumps(sorted(INSTALLERS)).replace('"', "'"),
+            "param_installers": self.array(INSTALLERS),
+            "param_unnamed": self.array(UNNAMED),
         }
         url = f"{self.endpoint}?{urllib.parse.urlencode(params)}"
         paged = f"{sql} ORDER BY ALL LIMIT {CLICKHOUSE_PAGE} OFFSET {offset} FORMAT JSON"
@@ -175,6 +168,45 @@ class ClickPy(Source):
             key: {"total": total, "people": people[key]}
             for key, total in sorted(totals.items(), key=lambda item: (-item[1], item[0]))
         }
+
+    def series(self, metric: str) -> dict[str, dict[str, int]]:
+        found: dict[str, dict[str, int]] = defaultdict(dict)
+
+        for row in self.query(self.daily_sql[metric]):
+            found[row["key"] or "null"][row["day"]] = int(row["downloads"])
+
+        return found
+
+    def overall(self, agents: list[dict[str, Any]]) -> dict[str, Counter[str]]:
+        found = {"with_mirrors": Counter(), "without_mirrors": Counter()}
+
+        for row in agents:
+            found["with_mirrors"][row["day"]] += int(row["downloads"])
+
+            if row["installer"] not in UNNAMED:
+                found["without_mirrors"][row["day"]] += int(row["downloads"])
+
+        return found
+
+    def splits(self, agents: list[dict[str, Any]]) -> Iterator[Record]:
+        found: dict[str, Mapping[str, Mapping[str, int]]] = {
+            "pypi.overall": self.overall(agents),
+            **{metric: self.series(metric) for metric in self.daily_sql},
+        }
+        versions = found["pypi.python_minor"]
+        majors = {"null": Counter(versions.get("null", {}))}
+
+        for version, counts in versions.items():
+            if version != "null":
+                majors.setdefault(version.split(".")[0], Counter()).update(counts)
+
+        found["pypi.python_major"] = majors
+
+        for metric, categories in found.items():
+            yield Drop(metric=metric)
+
+            for category, counts in categories.items():
+                yield Daily(metric=metric, category=category, counts=counts)
 
     def countries(self) -> dict[str, str]:
         return {row["code"]: row["name"] for row in self.query(self.countries_sql)}
@@ -215,6 +247,7 @@ class ClickPy(Source):
         for client, counts in daily.items():
             yield Daily(metric="pypi.clients", category=client, counts=counts, replace=True)
 
+        yield from self.splits(agents)
         yield Fact(key="pypi.installers", value=dict(installers.most_common()))
         yield Fact(key="pypi.sweep_groups", value=len(sweepers))
         yield Fact(key="pypi.people_systems", value=dict(people["systems"].most_common()))
