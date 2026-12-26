@@ -16,18 +16,34 @@
       "The numbers come from the benchmark suite run at " ~ bench.ref ~ ": " ~ (bench.cold_trials | num) ~ " cold runs in Docker containers limited to one, two and three CPUs, up to " ~ (bench.max_points | num) ~ " points."
     ) }}
 
-    <ul class="figures">
-      {% for figure in figures %}
-      <li class="figure">
-        <span class="figure-value">{{ figure.value }}<span class="figure-unit"> {{ figure.unit }}</span></span>
-        <span class="figure-label">{{ figure.label }}</span>
+    <div class="bench">
+      <ul class="figures">
+        {% for figure in figures %}
+        <li class="figure">
+          <span class="figure-value">
+            <span class="figure-number" data-count>{{ figure.value }}</span>
+            <span class="figure-unit">{{ figure.unit }}</span>
+          </span>
+          <span class="figure-label">{{ figure.label }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% set seen = namespace(labels=[]) %}
+      <p class="bench-source">
+        {% for figure in figures %}
+        {% set label = sources[figure.source].label %}
+        {% if label not in seen.labels %}
         {{ ui.source(sources, figure.source) }}
-      </li>
-      {% endfor %}
-    </ul>
+        {% set seen.labels = seen.labels + [label] %}
+        {% endif %}
+        {% endfor %}
+      </p>
+    </div>
 
     <div class="pillars">
       <article class="pillar">
+        <p class="pillar-label">Rendering</p>
         <h3>Large data</h3>
         <p>
           Above a threshold set per family, a native canvas renderer takes over from SVG.
@@ -38,6 +54,7 @@
       </article>
 
       <article class="pillar">
+        <p class="pillar-label">Testing</p>
         <h3>A chart audit with every pull request</h3>
         <p>
           {{ audit.claims }} measured claims hold every family and every variant to a budget:
