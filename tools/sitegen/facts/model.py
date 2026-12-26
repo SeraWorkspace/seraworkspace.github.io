@@ -73,7 +73,8 @@ class Facts:
     def save(self, path: Path) -> Path:
         payload = {fact.key: fact.record() for fact in sorted(self, key=lambda item: item.key)}
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        text = json.dumps(payload, indent=2, ensure_ascii=False)
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
 
         return path
 
