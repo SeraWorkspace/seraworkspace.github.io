@@ -9,7 +9,7 @@ from downloads import dress
 from downloads.badges import BADGES, humanise, publish
 from downloads.breakdowns import newest
 from downloads.catalog import build_all
-from downloads.charts import CANVASES, COMPACT, PAINTERS, Capabilities, MissingFeature, Renderer
+from downloads.charts import CANVASES, PAINTERS, Capabilities, MissingFeature, Renderer
 from downloads.clients import CLIENTS, SWEEP_VERSIONS, classify
 from downloads.collection import Collection
 from downloads.figures import FIGURES, Line, calendar, fold
