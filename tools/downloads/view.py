@@ -48,8 +48,8 @@ GROUPS: tuple[Group, ...] = (
         label="Who downloads",
         title="Mirrors, crawlers and CI, then people",
         lead=(
-            "PyPI is the one registry that logs the program behind each download, so its count "
-            "can be taken apart."
+            "PyPI logs the program behind each download since the first release, so its count can "
+            "be taken apart day by day."
         ),
         figures=("pypi-clients",),
     ),
