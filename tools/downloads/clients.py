@@ -21,13 +21,13 @@ CLIENTS: dict[str, Client] = {
         ),
         Client(
             key="unknown",
-            label="No user agent",
+            label="No program named",
             note="Requests that name no client at all: caches, CDNs and crawlers.",
         ),
         Client(
             key="browser",
             label="Browsers, crawlers",
-            note="A browser user agent: mostly crawlers and link checkers, a few manual downloads.",
+            note="Requests from a browser: mostly crawlers and link checkers, a few manual downloads.",
         ),
         Client(
             key="script",
@@ -37,7 +37,7 @@ CLIENTS: dict[str, Client] = {
         Client(
             key="ci",
             label="CI installs",
-            note="pip or uv running in a CI service, as flagged in the user agent.",
+            note="pip or uv running in a CI service, as flagged in the request.",
         ),
         Client(
             key="sweep",
