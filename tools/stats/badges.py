@@ -4,7 +4,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import ClassVar, TypeVar
 
-from .history import History
+from collect.downloads.history import History
+
 from .registries import REGISTRIES, Totals
 
 BadgeType = TypeVar("BadgeType", bound=type["Badge"])
