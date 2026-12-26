@@ -1,19 +1,123 @@
 {% import "macros.html.j2" as ui %}
+{% set people = community.contributors.value %}
+{% set talk = community.discussions.value %}
+{% set steps = [
+  ("Pick an issue", "Or open one for the chart you miss. Say you are on it, so nobody does it twice.", repo ~ "/issues", "Open issues"),
+  ("Build it", "The guide goes from a fresh clone to a running build, with a checklist for new charts.", repo ~ "/blob/main/CONTRIBUTING.md", "Contributing guide"),
+  ("Send the pull request", "The checks draw every chart on every system. Once merged, your name joins this page.", repo ~ "/pulls", "Pull requests"),
+] %}
 {% set channels = [
-  (repo, "Source code", "SeraWorkspace/Sera-workspace on GitHub"),
-  (repo ~ "/discussions", "Questions and ideas", "GitHub Discussions"),
-  (repo ~ "/issues", "Bugs and chart requests", "GitHub Issues"),
+  (repo, "Source code", "GitHub"),
   (repo ~ "/releases", "Release notes", "GitHub Releases"),
   (docs ~ "about/support.html", "Support the project", "Sponsoring and contact"),
 ] %}
 <section class="section community" id="community" aria-labelledby="community-title">
-  <div class="wrap community-grid">
+  <div class="wrap">
     {{ ui.heading(
       "community",
-      "Open source",
-      "MIT licensed, built in the open",
-      "SeraPlot is free for any use. Questions, chart requests and pull requests are welcome."
+      "Community",
+      "Built in the open, and looking for you",
+      "SeraPlot is MIT licensed and free for any use. A chart you miss, a bug you hit, a language you know well: there is room for it here."
     ) }}
+
+    <div class="team">
+      <h3 class="community-title" id="team">The team</h3>
+
+      <ul class="people">
+        {% for person in people %}
+        <li class="person">
+          <img
+            class="person-face"
+            src="{{ person.avatar }}"
+            alt=""
+            width="72"
+            height="72"
+            loading="lazy"
+            decoding="async">
+
+          <div class="person-copy">
+            <a class="person-name" href="{{ person.url }}">{{ person.name }}</a>
+            <p class="person-work">
+              {{ person.commits | num }} {{ "commit" if person.commits == 1 else "commits" }}
+              across {{ person.repositories | length }} {{ "repository" if person.repositories | length == 1 else "repositories" }}
+            </p>
+          </div>
+        </li>
+        {% endfor %}
+
+        <li class="person person-open">
+          <span class="person-face person-seat" aria-hidden="true">+</span>
+
+          <div class="person-copy">
+            <a class="person-name" href="{{ community.issues.value[0].url }}">Your name here</a>
+            <p class="person-work">This list is read from the commits: your first merged pull request adds you.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="boards">
+      {% for board in community.issues.value if board.total %}
+      <article class="board">
+        <header class="board-head">
+          <h3>{{ board.label | capitalize }}</h3>
+          <p class="board-total">{{ board.total | num }} open</p>
+        </header>
+
+        <ul class="board-list">
+          {% for issue in board.shown %}
+          <li>
+            <a href="{{ issue.url }}">
+              <span class="board-title">{{ issue.title }}</span>
+              <span class="board-place">{{ issue.repository }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <a class="more" href="{{ board.url }}">See them all</a>
+      </article>
+      {% endfor %}
+
+      <article class="board board-talk">
+        <header class="board-head">
+          <h3>Discussions</h3>
+          {% if talk.total %}
+          <p class="board-total">{{ talk.total | num }} open</p>
+          {% endif %}
+        </header>
+
+        {% if talk.shown %}
+        <ul class="board-list">
+          {% for thread in talk.shown %}
+          <li>
+            <a href="{{ thread.url }}">
+              <span class="board-title">{{ thread.title }}</span>
+              <span class="board-place">{{ thread.updated }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="board-text">
+          Ask how to draw something, show what you made, or argue for the next chart. No thread is
+          open yet, so the first question is yours.
+        </p>
+        {% endif %}
+
+        <a class="more" href="{{ community.discussions.url }}">{{ "Join the discussions" if talk.total else "Start a discussion" }}</a>
+      </article>
+    </div>
+
+    <ol class="steps">
+      {% for title, detail, url, link in steps %}
+      <li class="step">
+        <h3>{{ title }}</h3>
+        <p>{{ detail }}</p>
+        <a class="more" href="{{ url }}">{{ link }}</a>
+      </li>
+      {% endfor %}
+    </ol>
 
     <div class="community-lists">
       <ul class="channels">
@@ -38,5 +142,9 @@
         {% endfor %}
       </ul>
     </div>
+
+    <p class="note">
+      <span>Team and issues read from GitHub on <time datetime="{{ community.contributors.updated }}">{{ community.contributors.updated }}</time>{% if community.issues.updated != community.contributors.updated %} and <time datetime="{{ community.issues.updated }}">{{ community.issues.updated }}</time>{% endif %}.</span>
+    </p>
   </div>
 </section>
