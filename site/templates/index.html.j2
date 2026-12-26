@@ -1,8 +1,4 @@
 {% import "macros.html.j2" as ui %}
-{% set site = "https://seraworkspace.github.io/" %}
-{% set docs = "https://seraworkspace.github.io/Sera-workspace/" %}
-{% set repo = "https://github.com/SeraWorkspace/Sera-workspace" %}
-{% set data = "https://github.com/SeraWorkspace/seraworkspace.github.io/blob/main/data/" %}
 {% set catalog = facts.catalog %}
 {% set release = facts.release %}
 {% set title = "SeraPlot – Rust charting library: Python, JS, C#, Java, C++" %}
@@ -54,7 +50,7 @@
 
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
-{{ ui.structured_data(site, docs, repo, facts, description) }}
+{{ ui.structured_data(site, docs, repo, organization, facts, description) }}
   </script>
 </head>
 
