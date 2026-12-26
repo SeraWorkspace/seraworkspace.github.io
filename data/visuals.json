@@ -278,9 +278,11 @@
     "width": 640,
     "height": 500,
     "images": {
+      "light": "/assets/charts/hero-growth-light.webp",
+      "dark": "/assets/charts/hero-growth-dark.webp",
       "plate": "/assets/charts/hero-growth-plate.webp"
     },
-    "order": 2100,
+    "order": 2000,
     "extra": {}
   },
   "hero-share": {
@@ -295,9 +297,11 @@
     "width": 640,
     "height": 500,
     "images": {
+      "light": "/assets/charts/hero-share-light.webp",
+      "dark": "/assets/charts/hero-share-dark.webp",
       "plate": "/assets/charts/hero-share-plate.webp"
     },
-    "order": 2000,
+    "order": 1900,
     "extra": {}
   },
   "hero-signups": {
@@ -312,9 +316,11 @@
     "width": 1280,
     "height": 600,
     "images": {
+      "light": "/assets/charts/hero-signups-light.webp",
+      "dark": "/assets/charts/hero-signups-dark.webp",
       "plate": "/assets/charts/hero-signups-plate.webp"
     },
-    "order": 1900,
+    "order": 1800,
     "extra": {}
   },
   "loop-hover": {
