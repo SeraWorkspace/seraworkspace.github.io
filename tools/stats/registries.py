@@ -2,8 +2,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import ClassVar, TypeVar
 
-from .clients import CLIENTS
-from .history import History
+from collect.downloads.clients import CLIENTS
+from collect.downloads.history import History
 
 RegistryType = TypeVar("RegistryType", bound=type["Registry"])
 
