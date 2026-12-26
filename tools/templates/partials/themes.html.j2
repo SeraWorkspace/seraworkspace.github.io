@@ -21,13 +21,21 @@ sp.bar(
       <a class="more" href="{{ docs }}config/themes.html">Themes and global config in the docs</a>
     </div>
 
-    <ul class="swatches">
-      {% for entry in visuals.themes %}
-      <li class="swatch">
-        {{ ui.picture(entry, sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw") }}
-        <code>theme="{{ entry.title if entry.title != "default" else "none" }}"</code>
-      </li>
-      {% endfor %}
-    </ul>
+    <div class="themes-tiles">
+      <ul class="swatches">
+        {% for entry in visuals.themes %}
+        <li class="swatch">
+          {{ ui.picture(entry, sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 46vw") }}
+          <code>theme="{{ entry.title if entry.title != "default" else "none" }}"</code>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <p class="note">
+        <span>
+          Drawn by {{ images.label }}{% if not images.released %}, so a theme can look different in {{ release.version }}, the release you install today{% endif %}.
+        </span>
+      </p>
+    </div>
   </div>
 </section>
