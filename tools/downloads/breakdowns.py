@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from functools import cmp_to_key
 
 from .figures import Figure, Line, figure, label
@@ -8,6 +8,10 @@ from .registries import Totals
 TOP_COUNTRIES = 10
 
 TOP_VERSIONS = 8
+
+MOST_BLOCKS = 12
+
+BLOCK_STEPS = (1, 2, 5)
 
 SPLIT_NAMES: dict[str, str] = {
     "people": "People",
@@ -51,6 +55,7 @@ def categories(
     kind: str = "rows",
     unit: str = "Downloads",
     layout: str = "half",
+    cut: bool = False,
 ) -> Figure | None:
     if not x or not any(line.total for line in lines):
         return None
@@ -65,7 +70,20 @@ def categories(
         lines=tuple(lines),
         unit=unit,
         axis=axis,
+        block=block_for(map(sum, zip(*(line.filled for line in lines)))) if cut else 0,
     )
+
+
+def block_for(values: Iterable[float]) -> int:
+    highest = max(values, default=0)
+    power = 1
+
+    while True:
+        for step in BLOCK_STEPS:
+            if highest / (step * power) <= MOST_BLOCKS:
+                return step * power
+
+        power *= 10
 
 
 def split_lines(totals: Totals, *parts: str) -> list[Line]:
@@ -130,6 +148,7 @@ def countries(history: History) -> Figure | None:
         ],
         unit="Installs",
         axis="Country",
+        cut=True,
     )
 
 
@@ -152,6 +171,7 @@ def systems(history: History) -> Figure | None:
         ],
         unit="Installs",
         axis="System",
+        cut=True,
     )
 
 
@@ -178,4 +198,5 @@ def versions(history: History) -> Figure | None:
         kind="stacked-bars",
         layout="wide",
         axis="Version",
+        cut=True,
     )
