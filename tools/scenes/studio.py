@@ -11,8 +11,22 @@ from playwright.sync_api import Page, sync_playwright
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args: object, roots: tuple[Path, ...], **options: object) -> None:
+        self.roots = roots
+        super().__init__(*args, **options)
+
     def log_message(self, format: str, *args: object) -> None:
         return None
+
+    def translate_path(self, path: str) -> str:
+        for root in self.roots:
+            self.directory = str(root)
+            found = super().translate_path(path)
+
+            if Path(found).is_file():
+                return found
+
+        return found
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,15 +49,15 @@ class Move:
 
 
 class Studio:
-    def __init__(self, root: Path, *, scale: int = 2) -> None:
-        self.root = root
+    def __init__(self, roots: tuple[Path, ...], *, scale: int = 2) -> None:
+        self.roots = roots
         self.scale = scale
         self.server: ThreadingHTTPServer | None = None
         self.playwright = None
         self.browser = None
 
     def __enter__(self) -> "Studio":
-        handler = partial(QuietHandler, directory=str(self.root))
+        handler = partial(QuietHandler, roots=self.roots)
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
@@ -60,7 +74,8 @@ class Studio:
 
     def url(self, path: Path) -> str:
         host, port = self.server.server_address
-        relative = path.resolve().relative_to(self.root.resolve()).as_posix()
+        home = next(root for root in self.roots if path.is_relative_to(root))
+        relative = path.relative_to(home).as_posix()
 
         return f"http://{host}:{port}/{relative}"
 
