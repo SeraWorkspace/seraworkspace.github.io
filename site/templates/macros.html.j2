@@ -40,7 +40,7 @@
 {% endmacro %}
 
 
-{% macro structured_data(site, docs, repo, facts, description) %}
+{% macro structured_data(site, docs, repo, organization_url, facts, description) %}
 {% set organization = {
   "@type": "Organization",
   "@id": site ~ "#organization",
@@ -54,7 +54,7 @@
     "height": 512
   },
   "sameAs": [
-    "https://github.com/SeraWorkspace",
+    organization_url,
     repo,
     "https://pypi.org/project/seraplot/",
     "https://www.npmjs.com/package/seraplot",
