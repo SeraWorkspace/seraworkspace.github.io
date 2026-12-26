@@ -981,6 +981,7 @@ tabindex="-1">C++</button>
       title="Every download, on every registry"
       loading="lazy"
       data-grow
+      style="--frame-width: 570px; --frame-height: 360px"
       data-compact="/assets/downloads/registries-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -1055,6 +1056,7 @@ tabindex="-1">C++</button>
       title="The same, without known mirrors and bots"
       loading="lazy"
       data-grow
+      style="--frame-width: 570px; --frame-height: 360px"
       data-compact="/assets/downloads/registries-filtered-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -1170,7 +1172,7 @@ tabindex="-1">C++</button>
       </table>
     </div>
 
-    <p class="note">
+    <p class="note downloads-private">
       <span><a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">Maven Central</a> has version 2.8.9 and keeps its download counts private.</span>
     </p>
 
@@ -1235,6 +1237,7 @@ tabindex="-1">People</button>
       title="PyPI per day, by who asked for the file"
       loading="lazy"
       data-grow
+      style="--frame-width: 1156px; --frame-height: 400px"
       data-compact="/assets/downloads/pypi-clients-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -1617,7 +1620,7 @@ tabindex="-1">People</button>
           aria-labelledby="downloads-tab-pypi">
           <div class="explorer-head">
             <h3>What PyPI serves each day</h3>
-            <p>Peaks follow releases: mirrors copy every file of a new version within hours.</p>
+            <p>Every file PyPI served, then the same days by Python version and by system.</p>
           </div>
 
           <div class="charts">
@@ -1634,6 +1637,7 @@ tabindex="-1">People</button>
       title="PyPI per day, with and without mirrors"
       loading="lazy"
       data-grow
+      style="--frame-width: 1156px; --frame-height: 400px"
       data-compact="/assets/downloads/pypi-overall-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -1827,6 +1831,7 @@ tabindex="-1">People</button>
       title="PyPI per day, by Python version"
       loading="lazy"
       data-grow
+      style="--frame-width: 1156px; --frame-height: 400px"
       data-compact="/assets/downloads/pypi-python-minor-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -2206,6 +2211,7 @@ tabindex="-1">People</button>
       title="PyPI per day, by Python major version"
       loading="lazy"
       data-grow
+      style="--frame-width: 570px; --frame-height: 360px"
       data-compact="/assets/downloads/pypi-python-major-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -2399,6 +2405,7 @@ tabindex="-1">People</button>
       title="PyPI per day, by operating system"
       loading="lazy"
       data-grow
+      style="--frame-width: 570px; --frame-height: 360px"
       data-compact="/assets/downloads/pypi-system-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -2668,6 +2675,7 @@ tabindex="-1">People</button>
       title="Running total since the first release"
       loading="lazy"
       data-grow
+      style="--frame-width: 1156px; --frame-height: 400px"
       data-compact="/assets/downloads/cumulative-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -2906,11 +2914,12 @@ tabindex="-1">People</button>
       title="Installs by people, by country"
       loading="lazy"
       data-grow
+      style="--frame-width: 570px; --frame-height: 344px"
       data-compact="/assets/downloads/countries-compact.html"
       data-compact-width="360"
-      data-compact-height="390"
+      data-compact-height="344"
       width="570"
-      height="390"></iframe>
+      height="344"></iframe>
   </div>
 
   <div class="chart-foot">
@@ -2988,11 +2997,12 @@ tabindex="-1">People</button>
       title="Installs by people, by operating system"
       loading="lazy"
       data-grow
+      style="--frame-width: 570px; --frame-height: 134px"
       data-compact="/assets/downloads/systems-compact.html"
       data-compact-width="360"
-      data-compact-height="180"
+      data-compact-height="134"
       width="570"
-      height="180"></iframe>
+      height="134"></iframe>
   </div>
 
   <div class="chart-foot">
@@ -3032,7 +3042,7 @@ tabindex="-1">People</button>
             <figure class="chart chart-wide" id="chart-versions">
   <figcaption class="chart-head">
     <p class="chart-title">PyPI downloads of the latest versions</p>
-    <p class="chart-caption">A new version draws a wave of mirrors within hours, whoever installs it.</p>
+    <p class="chart-caption">Mirrors copy every new version, whoever installs it.</p>
   </figcaption>
 
   <div class="window-viewport chart-viewport">
@@ -3042,6 +3052,7 @@ tabindex="-1">People</button>
       title="PyPI downloads of the latest versions"
       loading="lazy"
       data-grow
+      style="--frame-width: 1156px; --frame-height: 400px"
       data-compact="/assets/downloads/versions-compact.html"
       data-compact-width="360"
       data-compact-height="320"
@@ -3124,7 +3135,7 @@ tabindex="-1">People</button>
       <dl class="method-list">
         <div>
           <dt>PyPI</dt>
-          <dd>PyPI logs the program behind every download. pip, uv, poetry and pdm outside CI and outside version sweeps count as people; mirrors, crawlers, scripts, CI and requests that name no program count as mirrors and bots.</dd>
+          <dd>PyPI logs the program behind every download. pip, uv, poetry and pdm outside CI and outside version sweeps count as people; mirrors, crawlers, scripts, CI and requests that name no program count as mirrors and bots. The estimate leans low: someone who tried every version is left out.</dd>
         </div>
         <div>
           <dt>npm</dt>
@@ -3914,7 +3925,7 @@ tabindex="-1">C++</button>
 
     <ol class="route">
       <li class="stage">
-        <p class="stage-label"><span class="stage-index">1</span> Your code</p>
+        <p class="stage-label">Your code</p>
         <ul class="stage-list">
           <li>
             <span class="stage-name">Python</span>
@@ -3940,7 +3951,7 @@ tabindex="-1">C++</button>
       </li>
 
       <li class="stage stage-core">
-        <p class="stage-label"><span class="stage-index">2</span> One Rust engine</p>
+        <p class="stage-label">One Rust engine</p>
         <ol class="stage-list">
           <li>
             <span class="stage-name">Read</span>
@@ -3962,7 +3973,7 @@ tabindex="-1">C++</button>
       </li>
 
       <li class="stage">
-        <p class="stage-label"><span class="stage-index">3</span> A finished file</p>
+        <p class="stage-label">A finished file</p>
         <ul class="stage-list">
           <li>
             <span class="stage-name">Documents</span>
