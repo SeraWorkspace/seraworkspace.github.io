@@ -33,6 +33,7 @@ function placeTip(e){
  if(y+th>sy+window.innerHeight-6)y=sy+window.innerHeight-th-6;
  tip.style.left=x+'px';tip.style.top=y+'px';}
 
+function num(v,d){var n=parseFloat(v);return n===n?String(+n.toFixed(d)):v;}
 function getSlot(idx){
  var d=data[idx];if(d)return d;
  var el=svg.querySelector('[data-idx="'+idx+'"]');if(!el)return null;
@@ -41,22 +42,25 @@ function getSlot(idx){
  var vAttr=el.getAttribute('data-v');
  var an=el.attributes;
  if(lbl!=null&&vAttr!=null){
-  kv.push(['Valeur',parseFloat(vAttr).toFixed(0)]);
+  kv.push(['Value',num(vAttr,2)]);
   if(an){for(var bi=0;bi<an.length;bi++){var b=an[bi];if(b.name.substring(0,8)==='data-kv-'){kv.push([b.name.substring(8),b.value]);}}}
   return{title:lbl,kv:kv};
  }
  var x=el.getAttribute('data-x'),y=el.getAttribute('data-y');
- if(x!=null){var xf=parseFloat(x);kv.push(['X',xf===xf?xf.toFixed(2):x]);}
- if(y!=null){kv.push(['Valeur',parseFloat(y).toFixed(2)]);}
+ var xl=el.getAttribute('data-xl');
+ if(x!=null){kv.push(['X',num(x,2)]);}
+ if(y!=null){kv.push(['Value',num(y,2)]);}
  else{
  if(vAttr!=null){
   var r=el.getAttribute('data-r'),c=el.getAttribute('data-c');
-  kv.push(['Valeur',parseFloat(vAttr).toFixed(3)]);
-  if(r)kv.push(['Ligne',r]);if(c)kv.push(['Colonne',c]);}}
+  kv.push(['Value',num(vAttr,3)]);
+  if(r)kv.push(['Row',r]);if(c)kv.push(['Column',c]);}}
  var z=el.getAttribute('data-z');
- if(z!=null){kv.push(['Z',parseFloat(z).toFixed(2)]);}
+ if(z!=null){kv.push(['Z',num(z,2)]);}
  if(an){for(var ai=0;ai<an.length;ai++){var a=an[ai];if(a.name.substring(0,8)==='data-kv-'){kv.push([a.name.substring(8),a.value]);}}}
- var title=lbl||(vAttr!=null&&el.getAttribute('data-r')!=null?el.getAttribute('data-r')+' \u00d7 '+el.getAttribute('data-c'):'Point '+(idx+1));
+ var cell=vAttr!=null&&el.getAttribute('data-r')!=null?el.getAttribute('data-r')+' \u00d7 '+el.getAttribute('data-c'):null;
+ var named=lbl&&xl?lbl+' \u00b7 '+xl:lbl||xl;
+ var title=cell||named||'Point '+(idx+1);
  return{title:title,kv:kv};}
 function renderTip(){
  if(!tipIdxs.length){tip.classList.remove('sp-vis');return;}

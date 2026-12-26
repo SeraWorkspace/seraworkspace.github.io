@@ -8,7 +8,7 @@
         "name": "FeurKing",
         "url": "https://github.com/feur25",
         "avatar": "/assets/team/feur25.webp",
-        "commits": 8708,
+        "commits": 8763,
         "repositories": [
           "sera-desktop",
           "Sera-workspace",
@@ -69,6 +69,12 @@
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22",
         "shown": [
           {
+            "title": "Docs: give the French pages their own URLs with hreflang",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/59",
+            "repository": "Sera-workspace",
+            "updated": "2026-12-26"
+          },
+          {
             "title": "Spreadsheet and cloud sources: Google Sheets, OneDrive, SharePoint (C7)",
             "url": "https://github.com/SeraWorkspace/sera-desktop/issues/355",
             "repository": "sera-desktop",
@@ -84,12 +90,6 @@
             "title": "Column dictionary (C5)",
             "url": "https://github.com/SeraWorkspace/sera-desktop/issues/354",
             "repository": "sera-desktop",
-            "updated": "2026-12-25"
-          },
-          {
-            "title": "New variant: sankey / circular",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/98",
-            "repository": "Sera-workspace",
             "updated": "2026-12-25"
           }
         ]
