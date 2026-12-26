@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://seraworkspace.github.io/</loc>
+    <loc>{{ site }}</loc>
     <lastmod>{{ updated }}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://seraworkspace.github.io/assets/og.png</image:loc>
+      <image:loc>{{ site }}assets/og.png</image:loc>
     </image:image>
     {% for entry in visuals.hero + visuals.gallery %}
     <image:image>
-      <image:loc>https://seraworkspace.github.io{{ entry.images.light }}</image:loc>
+      <image:loc>{{ site[:-1] }}{{ entry.images.light }}</image:loc>
     </image:image>
     {% endfor %}
   </url>
