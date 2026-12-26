@@ -71,6 +71,11 @@ AGENTS: dict[str, str] = {
 }
 
 
+UNNAMED: frozenset[str] = frozenset(
+    agent for agent, client in AGENTS.items() if client in {"mirror", "unknown"}
+)
+
+
 def classify(installer: str, *, ci: bool = False, sweep: bool = False) -> str:
     if installer not in INSTALLERS:
         return AGENTS.get(installer, "script")

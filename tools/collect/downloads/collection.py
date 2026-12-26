@@ -29,4 +29,7 @@ class Collection:
             history.apply([*records, Checked(source=name, stamp=stamp)])
             history.updated = self.today
 
+        for name in history.sources.keys() - SOURCES.keys():
+            history.sources.pop(name)
+
         return history

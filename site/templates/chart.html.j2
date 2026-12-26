@@ -3,7 +3,7 @@
 <figure class="chart chart-{{ figure.layout }}" id="chart-{{ figure.name }}">
   <figcaption class="chart-head">
     <p class="chart-title">{{ figure.title }}</p>
-    <p class="chart-caption">{{ figure.caption }}</p>
+    <p class="chart-caption">{{ figure.caption }}{% if figure.block %} One block is {{ figure.block | num }} {{ figure.unit | lower }}.{% endif %}</p>
   </figcaption>
 
   <div class="window-viewport chart-viewport">
@@ -42,7 +42,7 @@
             <tr>
               <th scope="row">{{ name }}</th>
               {% for value in values %}
-              <td>{{ value | num }}</td>
+              <td>{{ "–" if value is none else value | num }}</td>
               {% endfor %}
             </tr>
             {% endfor %}

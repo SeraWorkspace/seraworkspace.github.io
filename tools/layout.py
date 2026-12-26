@@ -81,6 +81,10 @@ class Layout:
         return self.data / "charts.json"
 
     @property
+    def images(self) -> Path:
+        return self.data / "images.json"
+
+    @property
     def download_charts(self) -> Path:
         return self.rendered / "assets" / "downloads"
 

@@ -1,9 +1,9 @@
 from collect.downloads.history import History
 
-from . import breakdowns
+from . import breakdowns, growth
 from .figures import FIGURES, Figure
 
-MODULES = (breakdowns,)
+MODULES = (breakdowns, growth)
 
 
 def build_all(history: History) -> list[Figure]:

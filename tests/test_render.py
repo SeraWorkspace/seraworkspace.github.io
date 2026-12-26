@@ -72,6 +72,7 @@ def test_fixture_renders_the_facts(pages: Site) -> None:
     assert "{%" not in html
     assert f"{facts.value('catalog.families')} chart families" in html
     assert f"seraplot {facts.value('release.version')}" in html
+    assert "the development version of seraplot, build abc1234" in html
     assert "pip install seraplot" in html
     assert "npm install seraplot" in html
 
@@ -171,7 +172,7 @@ def test_the_downloads_live_in_the_home_page(pages: Site) -> None:
 
     assert '<section class="section downloads" id="downloads"' in html
     assert 'href="https://seraworkspace.github.io/#downloads"' in html
-    assert "downloads.html" not in html.replace('/assets/downloads', "")
+    assert "downloads.html" not in html.replace("/assets/downloads", "")
     assert "pypistats" not in html
     assert "Maps, from a country" not in html
 

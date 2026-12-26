@@ -1,10 +1,11 @@
-import json
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
 from typing import Any, ClassVar, TypeVar
+
+from drawn import Drawn
 
 from . import dress
 from .figures import Figure
@@ -23,9 +24,12 @@ LEGEND_COLUMN = 140
 
 NOTED_LINES = 3
 
+SHORT_LINE = 14
+
 PainterType = TypeVar("PainterType", bound=type["Painter"])
 
 PAINTERS: dict[str, "Painter"] = {}
+
 
 class MissingFeature(RuntimeError):
     pass
@@ -122,7 +126,38 @@ class Sheet:
         if self.figure.kind == "rows":
             return dress.direct()
 
+        if self.figure.block:
+            return dress.lean(html) + dress.gridless()
+
         return dress.lean(html) if self.figure.categorical else dress.thin(html)
+
+    def dots(self) -> str:
+        spans = {index: line.known for index, line in enumerate(self.figure.lines)}
+        short = [index for index, (first, last) in spans.items() if last - first < SHORT_LINE]
+
+        return "" if self.figure.kind != "line" else dress.dots(short)
+
+    def cut(self, chart: Any) -> Any:
+        if not self.figure.block:
+            return chart
+
+        return chart.cut_bars(
+            step=dress.block_length(
+                str(chart),
+                series=self.figure.series,
+                block=self.figure.block,
+                across=self.figure.kind == "rows",
+            ),
+            color=dress.GROOVE,
+        )
+
+    def finish(self, chart: Any) -> str:
+        html = dress.plain(str(chart))
+
+        if self.figure.kind != "line":
+            return html
+
+        return dress.trim(html, [line.known for line in self.figure.lines])
 
     def css(self, html: str) -> str:
         parts = (
@@ -130,6 +165,7 @@ class Sheet:
             dress.colors(self.tones),
             dress.legend(html, self.names, self.canvas.width),
             self.labels(html),
+            self.dots(),
         )
 
         return "".join(parts)
@@ -149,14 +185,14 @@ class Painter(ABC):
         if self.unified:
             chart = chart.hover_unified(
                 list(figure.x),
-                figure.series,
+                figure.readings,
                 names=figure.names,
                 notes=figure.notes if len(figure.lines) <= NOTED_LINES else [],
                 total=figure.total,
                 sort="desc",
             )
 
-        return chart.inject_css(sheet.css(str(chart)))
+        return sheet.cut(chart.inject_css(sheet.css(str(chart))))
 
 
 @painter
@@ -271,13 +307,12 @@ class Renderer:
             sheet = Sheet(figure=figure, canvas=canvas_of(figure, name))
             chart = PAINTERS[figure.kind].paint(self.sp, sheet)
             path = self.folder / file_name(figure, compact=name == COMPACT)
-            path.write_text(dress.plain(str(chart)), encoding="utf-8", newline="\n")
+            path.write_text(sheet.finish(chart), encoding="utf-8", newline="\n")
 
             yield path
 
     def sign(self) -> None:
-        stamp = {"updated": self.day, "version": self.sp.__version__}
-        self.record.write_text(json.dumps(stamp) + "\n", encoding="utf-8", newline="\n")
+        Drawn(updated=self.day, version=self.sp.__version__).save(self.record)
 
     def prune(self, written: list[Path]) -> None:
         for path in self.folder.glob("*.html"):

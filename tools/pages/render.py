@@ -11,8 +11,10 @@ from markupsafe import Markup
 from collect.community.model import Community
 from collect.downloads.history import History
 from collect.facts import Facts
+from drawn import Drawn
 from layout import Layout, Settings
 from stats.view import View
+from words import listing
 
 from .highlight import colour
 
@@ -56,15 +58,6 @@ def number(value: int | float) -> str:
 
 def percent(part: float, whole: float) -> str:
     return f"{part / whole:.1%}".removesuffix("%") if whole else "0"
-
-
-def listing(items: list[str], *, last: str = "and") -> str:
-    words = [str(item) for item in items]
-
-    if len(words) < 2:
-        return "".join(words)
-
-    return f"{', '.join(words[:-1])} {last} {words[-1]}"
 
 
 def to_json(value: Any) -> Markup:
@@ -140,7 +133,8 @@ class Site:
             "visuals": self.load_visuals(),
             "updated": self.updated(),
             "downloads": View(history=History.load(self.layout.downloads)).context(),
-            "drawn": json.loads(self.layout.drawn.read_text(encoding="utf-8")),
+            "drawn": Drawn.load(self.layout.drawn),
+            "images": Drawn.load(self.layout.images),
             "community": Community.load(self.layout.community).tree(),
         }
 

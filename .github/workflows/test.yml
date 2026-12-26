@@ -13,19 +13,26 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: tools/requirements.txt
+          cache-dependency-path: requirements.txt
 
       - name: Install the build tools
-        run: python -m pip install -r tools/requirements.txt
+        run: python -m pip install -r requirements.txt
 
       - name: Test the generator
-        working-directory: tools
         run: python -m pytest -q
 
-      - name: Render the pages
-        run: python tools/build_site.py render
+      - name: Build the site
+        run: python tools/build.py site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7

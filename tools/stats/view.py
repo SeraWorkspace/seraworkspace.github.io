@@ -65,8 +65,8 @@ GROUPS: tuple[Group, ...] = (
         key="history",
         label="Since the start",
         title="How the totals grew",
-        lead="The two registries that publish a count per day, added up from the first release.",
-        figures=("cumulative",),
+        lead="Everyone first, mirrors and bots included. Then only the installs that look like people.",
+        figures=("growth-everyone", "growth-close", "growth-people"),
     ),
     Group(
         key="people",

@@ -104,7 +104,13 @@ def charts(args: argparse.Namespace) -> int:
 def visuals(args: argparse.Namespace) -> int:
     from scenes.visuals import Visuals
 
-    runner = Visuals(layout=HERE, facts=Facts.load(HERE.facts))
+    runner = Visuals(layout=HERE, facts=Facts.load(HERE.facts), today=today())
+
+    if args.if_newer and not runner.outdated():
+        print(f"images kept: drawn by {runner.last}, {runner.installed} is not newer")
+
+        return 0
+
     runner.run(names=tuple(args.names), groups=tuple(args.group))
 
     return 0
@@ -149,6 +155,11 @@ def options(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("names", nargs="*", help="scene names for the visuals command")
     parser.add_argument("--group", action="append", default=[], help="render one group of scenes")
     parser.add_argument("--strict", action="store_true", help="fail when a source fails")
+    parser.add_argument(
+        "--if-newer",
+        action="store_true",
+        help="keep the last images unless the installed seraplot is newer than theirs",
+    )
     parser.add_argument(
         "--if-supported",
         action="store_true",

@@ -141,7 +141,7 @@
     </details>
 
     <p class="note">
-      <span>Counts up to <time datetime="{{ downloads.updated }}">{{ downloads.updated }}</time>. Every chart is a SeraPlot file{% if drawn.updated != downloads.updated %}, last drawn on <time datetime="{{ drawn.updated }}">{{ drawn.updated }}</time>{% endif %}.</span>
+      <span>Counts up to <time datetime="{{ downloads.updated }}">{{ downloads.updated }}</time>. Every chart is a SeraPlot file, drawn by {{ drawn.label }}{% if drawn.updated != downloads.updated %} and last drawn on <time datetime="{{ drawn.updated }}">{{ drawn.updated }}</time>{% endif %}.</span>
     </p>
   </div>
 </section>
