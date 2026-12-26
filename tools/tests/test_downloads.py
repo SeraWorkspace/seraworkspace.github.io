@@ -359,17 +359,15 @@ def test_each_badge_is_written_as_a_shields_endpoint(tmp_path: Path) -> None:
         assert payload["schemaVersion"] == 1
 
 
-def test_the_downloads_badge_adds_every_registry() -> None:
-    every = sum(10 * (i + 1) * 5 for i in range(len(CLIENTS)))
-    npm, github, nuget, marketplace = 15, 30, 40, 12 + 8
+def test_the_downloads_badge_leaves_mirrors_and_bots_out() -> None:
+    store = history()
+    totals = Totals.of(store)
+    badge = BADGES["downloads"](history=store)
 
-    payload = BADGES["downloads"](history=history()).payload()
-
-    assert BADGES["downloads"](history=history()).count() == (
-        every + npm + github + nuget + marketplace
-    )
-    assert payload["label"] == "downloads"
-    assert payload["message"] == "1.5k"
+    assert badge.count() == totals.people
+    assert badge.count() < totals.every
+    assert badge.payload()["label"] == "installs by people"
+    assert badge.payload()["message"] == "362"
 
 
 def test_the_installs_badge_counts_only_people() -> None:
