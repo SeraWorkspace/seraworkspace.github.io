@@ -21,7 +21,8 @@
 
   <link rel="preload" href="/fonts/sera-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/charts/hero-signups-plate.webp" as="image" type="image/webp" media="(min-width: 1000px)" fetchpriority="high">
+  <link rel="preload" href="/assets/charts/hero-signups-light.webp" as="image" type="image/webp" media="(min-width: 1000px) and (prefers-color-scheme: light)" fetchpriority="high">
+  <link rel="preload" href="/assets/charts/hero-signups-dark.webp" as="image" type="image/webp" media="(min-width: 1000px) and (prefers-color-scheme: dark)" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
 
   <meta property="og:site_name" content="SeraPlot">
@@ -161,12 +162,14 @@
     <nav class="nav" aria-label="Main">
       <ul class="nav-list">
         <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#downloads">Downloads</a></li>
         <li><a href="#methods">Methods</a></li>
         <li><a href="#languages">Languages</a></li>
         <li><a href="#output">Output</a></li>
         <li><a href="#pulse">Pulse</a></li>
         <li><a href="#performance">Performance</a></li>
         <li><a href="#tooling">Tooling</a></li>
+        <li><a href="#community">Community</a></li>
       </ul>
     </nav>
 
@@ -183,12 +186,14 @@
       <nav class="menu-panel" aria-label="Main, small screens">
         <ul>
           <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#downloads">Downloads</a></li>
           <li><a href="#methods">Methods</a></li>
           <li><a href="#languages">Languages</a></li>
           <li><a href="#output">Output</a></li>
           <li><a href="#pulse">Pulse</a></li>
           <li><a href="#performance">Performance</a></li>
           <li><a href="#tooling">Tooling</a></li>
+          <li><a href="#community">Community</a></li>
           <li><a href="https://seraworkspace.github.io/Sera-workspace/">Documentation</a></li>
           <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub repository</a></li>
         </ul>
@@ -322,8 +327,9 @@ tabindex="-1">C++</button>
       <div class="plate-grid">
         <div class="plate-cell plate-cell-1">
           <picture>
+  <source srcset="/assets/charts/hero-signups-dark.webp" media="(prefers-color-scheme: dark)">
   <img
-    src="/assets/charts/hero-signups-plate.webp"
+    src="/assets/charts/hero-signups-light.webp"
     width="1280"
     height="600"
     sizes="(min-width: 1000px) 620px, 100vw"
@@ -336,8 +342,9 @@ tabindex="-1">C++</button>
         </div>
         <div class="plate-cell plate-cell-2">
           <picture>
+  <source srcset="/assets/charts/hero-share-dark.webp" media="(prefers-color-scheme: dark)">
   <img
-    src="/assets/charts/hero-share-plate.webp"
+    src="/assets/charts/hero-share-light.webp"
     width="640"
     height="500"
     sizes="(min-width: 1000px) 620px, 100vw"
@@ -350,8 +357,9 @@ tabindex="-1">C++</button>
         </div>
         <div class="plate-cell plate-cell-3">
           <picture>
+  <source srcset="/assets/charts/hero-growth-dark.webp" media="(prefers-color-scheme: dark)">
   <img
-    src="/assets/charts/hero-growth-plate.webp"
+    src="/assets/charts/hero-growth-light.webp"
     width="640"
     height="500"
     sizes="(min-width: 1000px) 620px, 100vw"
@@ -382,73 +390,89 @@ tabindex="-1">C++</button>
     <ul class="scope-grid">
       <li class="scope-cell">
         <a class="scope-link" href="#catalog">
-          <span class="scope-value">107</span>
+          <span class="scope-value" data-count>107</span>
           <span class="scope-unit">chart families</span>
         </a>
+
         <p class="scope-detail">46 in 2D, 46 in 3D, 15 on maps</p>
+
         <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.chart_variants()">Source: sp.chart_variants()</a>
 
       </li>
       <li class="scope-cell">
         <a class="scope-link" href="#variants">
-          <span class="scope-value">774</span>
+          <span class="scope-value" data-count>774</span>
           <span class="scope-unit">variants</span>
         </a>
+
         <p class="scope-detail">2,218 variant aliases, so the name you think of works</p>
+
         <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.chart_variants()">Source: sp.chart_variants()</a>
 
       </li>
       <li class="scope-cell">
         <a class="scope-link" href="#methods">
-          <span class="scope-value">160</span>
+          <span class="scope-value" data-count>160</span>
           <span class="scope-unit">chart methods</span>
         </a>
+
         <p class="scope-detail">486 method names with their aliases, all chainable</p>
+
         <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.docs()">Source: sp.docs()</a>
 
       </li>
       <li class="scope-cell">
         <a class="scope-link" href="#themes">
-          <span class="scope-value">10</span>
+          <span class="scope-value" data-count>10</span>
           <span class="scope-unit">built-in themes</span>
         </a>
+
         <p class="scope-detail">plus one global config for palette, fonts and grid</p>
+
         <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.chart_themes()">Source: sp.chart_themes()</a>
 
       </li>
       <li class="scope-cell">
         <a class="scope-link" href="#languages">
-          <span class="scope-value">5</span>
+          <span class="scope-value" data-count>5</span>
           <span class="scope-unit">languages</span>
         </a>
+
         <p class="scope-detail">Python, JavaScript, C#, Java and C++</p>
+
         <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace" title="PyPI, npm, NuGet and Maven Central">Source: PyPI, npm, NuGet and Maven Central</a>
 
       </li>
       <li class="scope-cell">
         <a class="scope-link" href="#output">
-          <span class="scope-value">11</span>
+          <span class="scope-value" data-count>11</span>
           <span class="scope-unit">export formats</span>
         </a>
+
         <p class="scope-detail">HTML, SVG, PNG, PDF, DOCX, GIF, MP4, WEBM, MOV, MKV and AVI</p>
+
         <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: dir(sp.Chart)">Source: dir(sp.Chart)</a>
 
       </li>
       <li class="scope-cell">
         <a class="scope-link" href="#catalog">
-          <span class="scope-value">193</span>
+          <span class="scope-value" data-count>193</span>
           <span class="scope-unit">map region sets</span>
         </a>
+
         <p class="scope-detail">4,215 regions, from countries to provinces</p>
+
         <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: sp.map_regions()">Source: sp.map_regions()</a>
 
       </li>
       <li class="scope-cell">
         <a class="scope-link" href="#performance">
-          <span class="scope-value">28</span>
+          <span class="scope-value" data-count>28</span>
           <span class="scope-unit">audit checks</span>
         </a>
+
         <p class="scope-detail">run on every chart and variant, on Linux and Windows</p>
+
         <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/blob/main/core/audit/metric.rs" title="Chart audit on Sera-workspace main">Source: Chart audit on Sera-workspace main</a>
 
       </li>
@@ -719,104 +743,6 @@ tabindex="-1">C++</button>
       </li>
     </ul>
 
-    <div class="atlas" id="maps">
-      <div class="atlas-copy">
-        <h3>Maps, from a country to the whole globe</h3>
-        <p>
-          15 map families draw on 193 built-in region sets,
-          4,215 regions from world countries down to states and provinces.
-          No shapefile to download and no tile server to call.
-        </p>
-      </div>
-
-      <ul class="atlas-grid">
-        <li class="atlas-item">
-          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/choropleth.html">
-            <picture>
-  <source srcset="/assets/charts/map-choropleth-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/map-choropleth-light.webp"
-    width="1160"
-    height="725"
-    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
-    alt="World choropleth with every country shaded in seven quantile classes"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-            <span class="tile-meta">
-              <span class="tile-title">Choropleth</span>
-              <span class="tile-kind">Map</span>
-            </span>
-            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">choropleth</span><span class="p">(</span><span class="nb">map</span><span class="o">=</span><span class="s2">&quot;world&quot;</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;binned&quot;</span><span class="p">)</span></code>
-          </a>
-        </li>
-        <li class="atlas-item">
-          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/bubble-map.html">
-            <picture>
-  <source srcset="/assets/charts/map-bubble-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/map-bubble-light.webp"
-    width="1160"
-    height="725"
-    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
-    alt="World bubble map with one circle per country sized by its population"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-            <span class="tile-meta">
-              <span class="tile-title">Bubble map</span>
-              <span class="tile-kind">Map</span>
-            </span>
-            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">bubble_map</span><span class="p">()</span></code>
-          </a>
-        </li>
-        <li class="atlas-item">
-          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/3d/globe3d.html">
-            <picture>
-  <source srcset="/assets/charts/map-globe-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/map-globe-light.webp"
-    width="1160"
-    height="685"
-    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
-    alt="3D globe with pins standing on fifteen cities"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-            <span class="tile-meta">
-              <span class="tile-title">Globe</span>
-              <span class="tile-kind">Map 3D</span>
-            </span>
-            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">globe3d</span><span class="p">()</span></code>
-          </a>
-        </li>
-        <li class="atlas-item">
-          <a class="atlas-link" href="https://seraworkspace.github.io/Sera-workspace/charts/map/flow-map.html">
-            <picture>
-  <source srcset="/assets/charts/map-flow-dark.webp" media="(prefers-color-scheme: dark)">
-  <img
-    src="/assets/charts/map-flow-light.webp"
-    width="1160"
-    height="725"
-    sizes="(min-width: 1240px) 580px, (min-width: 560px) 50vw, 100vw"
-    alt="Flow map with tapered ribbons between twelve trade hubs"
-    loading="lazy"
-    decoding="async">
-</picture>
-
-            <span class="tile-meta">
-              <span class="tile-title">Flow map</span>
-              <span class="tile-kind">Map</span>
-            </span>
-            <code class="tile-code"><span class="n">sp</span><span class="o">.</span><span class="nf">flow_map</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">&quot;ribbon&quot;</span><span class="p">)</span></code>
-          </a>
-        </li>
-      </ul>
-    </div>
-
     <p class="note">
       <span>Sample data, rendered by seraplot 2.8.9.post5.</span>
       <a href="https://seraworkspace.github.io/Sera-workspace/showcase.html">See every family in the showcase</a>
@@ -1000,6 +926,2237 @@ tabindex="-1">C++</button>
         </figure>
       </div>
     </div>
+  </div>
+</section>
+<section class="section downloads" id="downloads" aria-labelledby="downloads-title">
+  <div class="wrap">
+    <header class="section-head">
+  <p class="label" id="downloads-label">Downloads</p>
+  <h2 id="downloads-title">Who downloads SeraPlot</h2>
+  <p class="lead">Most of the total is mirrors and bots, not people. Every registry is counted here, every day, and people are told apart wherever a registry gives a way to.</p>
+</header>
+
+
+    <ul class="figures downloads-figures">
+      <li class="figure">
+        <span class="figure-value">
+          <span class="figure-number" data-count>81,984</span>
+        </span>
+        <span class="figure-label">downloads on every registry</span>
+      </li>
+      <li class="figure">
+        <span class="figure-value">
+          <span class="figure-number" data-count>74,593</span>
+          <span class="figure-unit">91.0 %</span>
+        </span>
+        <span class="figure-label">by mirrors, crawlers, scripts and CI</span>
+      </li>
+      <li class="figure">
+        <span class="figure-value">
+          <span class="figure-number" data-count>6,575</span>
+          <span class="figure-unit">8.0 %</span>
+        </span>
+        <span class="figure-label">from registries that never say who downloads</span>
+      </li>
+      <li class="figure figure-people">
+        <span class="figure-value">
+          <span class="figure-number" data-count>816</span>
+          <span class="figure-unit">1.0 %</span>
+        </span>
+        <span class="figure-label">installs that look like people</span>
+      </li>
+    </ul>
+
+    <div class="charts">
+      <figure class="chart chart-half" id="chart-registries">
+  <figcaption class="chart-head">
+    <p class="chart-title">Every download, on every registry</p>
+    <p class="chart-caption">Everything each registry served since the first release.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/registries.html"
+      title="Every download, on every registry"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/registries-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="570"
+      height="360"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/registries.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="Every download, on every registry, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Registry</th>
+              <th scope="col">People</th>
+              <th scope="col">Mirrors and bots</th>
+              <th scope="col">Not told apart</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PyPI</th>
+              <td>700</td>
+              <td>74,593</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">npm</th>
+              <td>0</td>
+              <td>0</td>
+              <td>3,882</td>
+            </tr>
+            <tr>
+              <th scope="row">GitHub</th>
+              <td>0</td>
+              <td>0</td>
+              <td>1,349</td>
+            </tr>
+            <tr>
+              <th scope="row">VS Code</th>
+              <td>116</td>
+              <td>0</td>
+              <td>780</td>
+            </tr>
+            <tr>
+              <th scope="row">NuGet</th>
+              <td>0</td>
+              <td>0</td>
+              <td>564</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+      <figure class="chart chart-half" id="chart-registries-filtered">
+  <figcaption class="chart-head">
+    <p class="chart-title">The same, without known mirrors and bots</p>
+    <p class="chart-caption">What is left once the mirrors and bots a registry names are taken out.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/registries-filtered.html"
+      title="The same, without known mirrors and bots"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/registries-filtered-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="570"
+      height="360"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/registries-filtered.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="The same, without known mirrors and bots, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Registry</th>
+              <th scope="col">People</th>
+              <th scope="col">Not told apart</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PyPI</th>
+              <td>700</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">npm</th>
+              <td>0</td>
+              <td>3,882</td>
+            </tr>
+            <tr>
+              <th scope="row">GitHub</th>
+              <td>0</td>
+              <td>1,349</td>
+            </tr>
+            <tr>
+              <th scope="row">VS Code</th>
+              <td>116</td>
+              <td>780</td>
+            </tr>
+            <tr>
+              <th scope="row">NuGet</th>
+              <td>0</td>
+              <td>564</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+    </div>
+
+    <div class="table-scroll ledger" role="region" aria-label="Downloads per registry" tabindex="0">
+      <table>
+        <caption>Downloads per registry, since the first release</caption>
+        <thead>
+          <tr>
+            <th scope="col">Registry</th>
+            <th scope="col">Downloads</th>
+            <th scope="col">People</th>
+            <th scope="col">Mirrors and bots</th>
+            <th scope="col">Not told apart</th>
+            <th scope="col">Counted on</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="https://pypi.org/project/seraplot/">PyPI</a></th>
+            <td>75,293</td>
+            <td>700</td>
+            <td>74,593</td>
+            <td>–</td>
+            <td><time datetime="2026-12-25">2026-12-25</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://www.npmjs.com/package/seraplot">npm</a></th>
+            <td>3,882</td>
+            <td>–</td>
+            <td>–</td>
+            <td>3,882</td>
+            <td><time datetime="2026-12-25">2026-12-25</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://github.com/SeraWorkspace/Sera-workspace/releases">GitHub</a></th>
+            <td>1,349</td>
+            <td>–</td>
+            <td>–</td>
+            <td>1,349</td>
+            <td><time datetime="2026-12-25">2026-12-25</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode">VS Code</a></th>
+            <td>896</td>
+            <td>116</td>
+            <td>–</td>
+            <td>780</td>
+            <td><time datetime="2026-12-25">2026-12-25</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://www.nuget.org/packages/SeraPlot">NuGet</a></th>
+            <td>564</td>
+            <td>–</td>
+            <td>–</td>
+            <td>564</td>
+            <td><time datetime="2026-12-25">2026-12-25</time></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      <span><a href="https://central.sonatype.com/artifact/io.github.feur25/seraplot">Maven Central</a> has version 2.8.9 and keeps its download counts private.</span>
+    </p>
+
+    <div class="explorer" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Download charts" hidden>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="downloads-tab-clients"
+          aria-controls="downloads-clients"
+          aria-selected="true"
+>Who downloads</button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="downloads-tab-pypi"
+          aria-controls="downloads-pypi"
+          aria-selected="false"
+tabindex="-1">PyPI per day</button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="downloads-tab-history"
+          aria-controls="downloads-history"
+          aria-selected="false"
+tabindex="-1">Since the start</button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="downloads-tab-people"
+          aria-controls="downloads-people"
+          aria-selected="false"
+tabindex="-1">People</button>
+      </div>
+
+      <div class="explorer-panels">
+        <div
+          class="explorer-panel"
+          id="downloads-clients"
+          role="tabpanel"
+          aria-labelledby="downloads-tab-clients">
+          <div class="explorer-head">
+            <h3>Mirrors, crawlers and CI, then people</h3>
+            <p>PyPI is the one registry that logs the program behind each download, so its count can be taken apart.</p>
+          </div>
+
+          <div class="charts">
+            <figure class="chart chart-wide" id="chart-pypi-clients">
+  <figcaption class="chart-head">
+    <p class="chart-title">PyPI per day, by who asked for the file</p>
+    <p class="chart-caption">Every PyPI download since the first release. Only the top band is people installing SeraPlot.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/pypi-clients.html"
+      title="PyPI per day, by who asked for the file"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/pypi-clients-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="1156"
+      height="400"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/pypi-clients.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="PyPI per day, by who asked for the file, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Mirror syncs</th>
+              <th scope="col">No program named</th>
+              <th scope="col">Browsers, crawlers</th>
+              <th scope="col">Scripts</th>
+              <th scope="col">CI installs</th>
+              <th scope="col">Version sweeps</th>
+              <th scope="col">Installs by people</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2026-12-24</th>
+              <td>149</td>
+              <td>46</td>
+              <td>19</td>
+              <td>1</td>
+              <td>0</td>
+              <td>1</td>
+              <td>5</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-23</th>
+              <td>81</td>
+              <td>88</td>
+              <td>34</td>
+              <td>2</td>
+              <td>0</td>
+              <td>2</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-22</th>
+              <td>63</td>
+              <td>40</td>
+              <td>10</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-21</th>
+              <td>140</td>
+              <td>9</td>
+              <td>7</td>
+              <td>1</td>
+              <td>2</td>
+              <td>0</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-20</th>
+              <td>63</td>
+              <td>34</td>
+              <td>92</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-19</th>
+              <td>510</td>
+              <td>345</td>
+              <td>56</td>
+              <td>54</td>
+              <td>0</td>
+              <td>0</td>
+              <td>13</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-18</th>
+              <td>266</td>
+              <td>69</td>
+              <td>73</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-17</th>
+              <td>467</td>
+              <td>2,319</td>
+              <td>229</td>
+              <td>112</td>
+              <td>1</td>
+              <td>61</td>
+              <td>26</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-16</th>
+              <td>91</td>
+              <td>25</td>
+              <td>38</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>18</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-15</th>
+              <td>91</td>
+              <td>18</td>
+              <td>337</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>52</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-14</th>
+              <td>126</td>
+              <td>3</td>
+              <td>189</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-13</th>
+              <td>808</td>
+              <td>1</td>
+              <td>64</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>21</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-12</th>
+              <td>94</td>
+              <td>361</td>
+              <td>15</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-11</th>
+              <td>289</td>
+              <td>317</td>
+              <td>127</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>22</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-10</th>
+              <td>0</td>
+              <td>91</td>
+              <td>34</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-09</th>
+              <td>71</td>
+              <td>5</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-08</th>
+              <td>170</td>
+              <td>23</td>
+              <td>14</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-07</th>
+              <td>48</td>
+              <td>106</td>
+              <td>14</td>
+              <td>1</td>
+              <td>1</td>
+              <td>0</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-06</th>
+              <td>15</td>
+              <td>136</td>
+              <td>17</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-05</th>
+              <td>536</td>
+              <td>107</td>
+              <td>117</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-04</th>
+              <td>250</td>
+              <td>21</td>
+              <td>58</td>
+              <td>79</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-03</th>
+              <td>287</td>
+              <td>356</td>
+              <td>10</td>
+              <td>38</td>
+              <td>0</td>
+              <td>0</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-02</th>
+              <td>265</td>
+              <td>65</td>
+              <td>73</td>
+              <td>28</td>
+              <td>0</td>
+              <td>0</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-01</th>
+              <td>275</td>
+              <td>141</td>
+              <td>100</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>7</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-30</th>
+              <td>665</td>
+              <td>932</td>
+              <td>259</td>
+              <td>170</td>
+              <td>2</td>
+              <td>39</td>
+              <td>10</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-29</th>
+              <td>491</td>
+              <td>2,158</td>
+              <td>532</td>
+              <td>287</td>
+              <td>3</td>
+              <td>103</td>
+              <td>13</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-28</th>
+              <td>167</td>
+              <td>696</td>
+              <td>329</td>
+              <td>100</td>
+              <td>1</td>
+              <td>35</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-27</th>
+              <td>76</td>
+              <td>4</td>
+              <td>34</td>
+              <td>31</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-26</th>
+              <td>399</td>
+              <td>96</td>
+              <td>5</td>
+              <td>0</td>
+              <td>0</td>
+              <td>27</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-25</th>
+              <td>231</td>
+              <td>1,291</td>
+              <td>421</td>
+              <td>141</td>
+              <td>2</td>
+              <td>35</td>
+              <td>9</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+          </div>
+
+          <dl class="clients">
+            <div class="client">
+              <dt>Installs by people</dt>
+              <dd class="client-count">700</dd>
+              <dd class="client-note">pip, uv, poetry or pdm outside CI and outside version sweeps.</dd>
+            </div>
+            <div class="client">
+              <dt>Version sweeps</dt>
+              <dd class="client-count">1,089</dd>
+              <dd class="client-note">pip or uv from one location, OS and Python that fetched 15 or more releases: scanners and test rigs.</dd>
+            </div>
+            <div class="client">
+              <dt>CI installs</dt>
+              <dd class="client-count">134</dd>
+              <dd class="client-note">pip or uv running in a CI service, as flagged in the request.</dd>
+            </div>
+            <div class="client">
+              <dt>Scripts</dt>
+              <dd class="client-count">6,873</dd>
+              <dd class="client-note">python-requests and other HTTP libraries: scanners, indexers and bots.</dd>
+            </div>
+            <div class="client">
+              <dt>Browsers, crawlers</dt>
+              <dd class="client-count">11,991</dd>
+              <dd class="client-note">Requests from a browser: mostly crawlers and link checkers, a few manual downloads.</dd>
+            </div>
+            <div class="client">
+              <dt>No program named</dt>
+              <dd class="client-count">29,833</dd>
+              <dd class="client-note">Requests that name no client at all: caches, CDNs and crawlers.</dd>
+            </div>
+            <div class="client">
+              <dt>Mirror syncs</dt>
+              <dd class="client-count">24,673</dd>
+              <dd class="client-note">bandersnatch, Nexus, devpi and Artifactory copy every new file of every package.</dd>
+            </div>
+          </dl>
+        </div>
+        <div
+          class="explorer-panel"
+          id="downloads-pypi"
+          role="tabpanel"
+          aria-labelledby="downloads-tab-pypi">
+          <div class="explorer-head">
+            <h3>What PyPI serves each day</h3>
+            <p>Peaks follow releases: mirrors copy every file of a new version within hours.</p>
+          </div>
+
+          <div class="charts">
+            <figure class="chart chart-wide" id="chart-pypi-overall">
+  <figcaption class="chart-head">
+    <p class="chart-title">PyPI per day, with and without mirrors</p>
+    <p class="chart-caption">Most of the gap is mirrors that copy every new release.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/pypi-overall.html"
+      title="PyPI per day, with and without mirrors"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/pypi-overall-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="1156"
+      height="400"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/pypi-overall.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="PyPI per day, with and without mirrors, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">With mirrors</th>
+              <th scope="col">Without mirrors</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2026-12-24</th>
+              <td>221</td>
+              <td>26</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-23</th>
+              <td>211</td>
+              <td>42</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-22</th>
+              <td>126</td>
+              <td>23</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-21</th>
+              <td>168</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-20</th>
+              <td>192</td>
+              <td>95</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-19</th>
+              <td>978</td>
+              <td>123</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-18</th>
+              <td>429</td>
+              <td>94</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-17</th>
+              <td>3,218</td>
+              <td>432</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-16</th>
+              <td>178</td>
+              <td>62</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-15</th>
+              <td>498</td>
+              <td>389</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-14</th>
+              <td>334</td>
+              <td>205</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-13</th>
+              <td>894</td>
+              <td>85</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-12</th>
+              <td>489</td>
+              <td>34</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-11</th>
+              <td>755</td>
+              <td>149</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-10</th>
+              <td>150</td>
+              <td>46</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-09</th>
+              <td>80</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-08</th>
+              <td>209</td>
+              <td>16</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-07</th>
+              <td>172</td>
+              <td>18</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-06</th>
+              <td>170</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-05</th>
+              <td>763</td>
+              <td>120</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-04</th>
+              <td>409</td>
+              <td>138</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-03</th>
+              <td>696</td>
+              <td>53</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-02</th>
+              <td>437</td>
+              <td>109</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-01</th>
+              <td>522</td>
+              <td>107</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-30</th>
+              <td>2,082</td>
+              <td>548</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-29</th>
+              <td>3,587</td>
+              <td>938</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-28</th>
+              <td>1,337</td>
+              <td>474</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-27</th>
+              <td>147</td>
+              <td>67</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-26</th>
+              <td>536</td>
+              <td>41</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-25</th>
+              <td>2,130</td>
+              <td>608</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+            <figure class="chart chart-wide" id="chart-pypi-python-minor">
+  <figcaption class="chart-head">
+    <p class="chart-title">PyPI per day, by Python version</p>
+    <p class="chart-caption">Mirror syncs left out. The largest band sent no Python version, which pip and uv always do: caches, crawlers and scripts.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/pypi-python-minor.html"
+      title="PyPI per day, by Python version"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/pypi-python-minor-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="1156"
+      height="400"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/pypi-python-minor.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="PyPI per day, by Python version, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Not sent</th>
+              <th scope="col">3.11</th>
+              <th scope="col">3.12</th>
+              <th scope="col">3.14</th>
+              <th scope="col">3.13</th>
+              <th scope="col">3.15</th>
+              <th scope="col">3.9</th>
+              <th scope="col">Other</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2026-12-24</th>
+              <td>20</td>
+              <td>2</td>
+              <td>0</td>
+              <td>4</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-23</th>
+              <td>36</td>
+              <td>2</td>
+              <td>2</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-22</th>
+              <td>10</td>
+              <td>0</td>
+              <td>9</td>
+              <td>2</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-21</th>
+              <td>8</td>
+              <td>2</td>
+              <td>8</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-20</th>
+              <td>92</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-19</th>
+              <td>110</td>
+              <td>0</td>
+              <td>13</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-18</th>
+              <td>73</td>
+              <td>1</td>
+              <td>15</td>
+              <td>0</td>
+              <td>3</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-17</th>
+              <td>343</td>
+              <td>55</td>
+              <td>26</td>
+              <td>1</td>
+              <td>3</td>
+              <td>3</td>
+              <td>0</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-16</th>
+              <td>41</td>
+              <td>2</td>
+              <td>17</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-15</th>
+              <td>337</td>
+              <td>0</td>
+              <td>52</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-14</th>
+              <td>192</td>
+              <td>1</td>
+              <td>12</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-13</th>
+              <td>64</td>
+              <td>0</td>
+              <td>20</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-12</th>
+              <td>15</td>
+              <td>0</td>
+              <td>19</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-11</th>
+              <td>127</td>
+              <td>0</td>
+              <td>20</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-10</th>
+              <td>34</td>
+              <td>0</td>
+              <td>12</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-09</th>
+              <td>2</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-08</th>
+              <td>14</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-07</th>
+              <td>15</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-06</th>
+              <td>17</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-05</th>
+              <td>117</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-04</th>
+              <td>137</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-03</th>
+              <td>50</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-02</th>
+              <td>101</td>
+              <td>0</td>
+              <td>0</td>
+              <td>4</td>
+              <td>4</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-01</th>
+              <td>100</td>
+              <td>1</td>
+              <td>0</td>
+              <td>2</td>
+              <td>1</td>
+              <td>2</td>
+              <td>1</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-30</th>
+              <td>497</td>
+              <td>32</td>
+              <td>9</td>
+              <td>1</td>
+              <td>4</td>
+              <td>2</td>
+              <td>2</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-29</th>
+              <td>819</td>
+              <td>89</td>
+              <td>18</td>
+              <td>3</td>
+              <td>1</td>
+              <td>2</td>
+              <td>3</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-28</th>
+              <td>429</td>
+              <td>29</td>
+              <td>7</td>
+              <td>3</td>
+              <td>2</td>
+              <td>2</td>
+              <td>1</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-27</th>
+              <td>65</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-26</th>
+              <td>5</td>
+              <td>27</td>
+              <td>0</td>
+              <td>1</td>
+              <td>6</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-25</th>
+              <td>562</td>
+              <td>31</td>
+              <td>7</td>
+              <td>4</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+            <figure class="chart chart-half" id="chart-pypi-python-major">
+  <figcaption class="chart-head">
+    <p class="chart-title">PyPI per day, by Python major version</p>
+    <p class="chart-caption">Mirror syncs left out. Not sent means no Python version came with the request.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/pypi-python-major.html"
+      title="PyPI per day, by Python major version"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/pypi-python-major-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="570"
+      height="360"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/pypi-python-major.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="PyPI per day, by Python major version, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Not sent</th>
+              <th scope="col">Python 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2026-12-24</th>
+              <td>20</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-23</th>
+              <td>36</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-22</th>
+              <td>10</td>
+              <td>13</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-21</th>
+              <td>8</td>
+              <td>11</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-20</th>
+              <td>92</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-19</th>
+              <td>110</td>
+              <td>13</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-18</th>
+              <td>73</td>
+              <td>21</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-17</th>
+              <td>343</td>
+              <td>89</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-16</th>
+              <td>41</td>
+              <td>21</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-15</th>
+              <td>337</td>
+              <td>52</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-14</th>
+              <td>192</td>
+              <td>13</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-13</th>
+              <td>64</td>
+              <td>21</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-12</th>
+              <td>15</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-11</th>
+              <td>127</td>
+              <td>22</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-10</th>
+              <td>34</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-09</th>
+              <td>2</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-08</th>
+              <td>14</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-07</th>
+              <td>15</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-06</th>
+              <td>17</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-05</th>
+              <td>117</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-04</th>
+              <td>137</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-03</th>
+              <td>50</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-02</th>
+              <td>101</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-01</th>
+              <td>100</td>
+              <td>7</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-30</th>
+              <td>497</td>
+              <td>51</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-29</th>
+              <td>819</td>
+              <td>119</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-28</th>
+              <td>429</td>
+              <td>45</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-27</th>
+              <td>65</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-26</th>
+              <td>5</td>
+              <td>36</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-25</th>
+              <td>562</td>
+              <td>46</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+            <figure class="chart chart-half" id="chart-pypi-system">
+  <figcaption class="chart-head">
+    <p class="chart-title">PyPI per day, by operating system</p>
+    <p class="chart-caption">Mirror syncs left out. Not sent means no system came with the request.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/pypi-system.html"
+      title="PyPI per day, by operating system"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/pypi-system-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="570"
+      height="360"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/pypi-system.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="PyPI per day, by operating system, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Not sent</th>
+              <th scope="col">Linux</th>
+              <th scope="col">Windows</th>
+              <th scope="col">macOS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2026-12-24</th>
+              <td>20</td>
+              <td>1</td>
+              <td>5</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-23</th>
+              <td>36</td>
+              <td>2</td>
+              <td>4</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-22</th>
+              <td>10</td>
+              <td>9</td>
+              <td>4</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-21</th>
+              <td>8</td>
+              <td>10</td>
+              <td>1</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-20</th>
+              <td>92</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-19</th>
+              <td>110</td>
+              <td>13</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-18</th>
+              <td>73</td>
+              <td>14</td>
+              <td>7</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-17</th>
+              <td>343</td>
+              <td>29</td>
+              <td>6</td>
+              <td>54</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-16</th>
+              <td>41</td>
+              <td>17</td>
+              <td>4</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-15</th>
+              <td>337</td>
+              <td>52</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-14</th>
+              <td>192</td>
+              <td>13</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-13</th>
+              <td>64</td>
+              <td>20</td>
+              <td>1</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-12</th>
+              <td>15</td>
+              <td>17</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-11</th>
+              <td>127</td>
+              <td>20</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-10</th>
+              <td>34</td>
+              <td>12</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-09</th>
+              <td>2</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-08</th>
+              <td>14</td>
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-07</th>
+              <td>15</td>
+              <td>1</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-06</th>
+              <td>17</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-05</th>
+              <td>117</td>
+              <td>1</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-04</th>
+              <td>137</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-03</th>
+              <td>50</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-02</th>
+              <td>101</td>
+              <td>0</td>
+              <td>8</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-01</th>
+              <td>100</td>
+              <td>1</td>
+              <td>5</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-30</th>
+              <td>497</td>
+              <td>16</td>
+              <td>8</td>
+              <td>27</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-29</th>
+              <td>819</td>
+              <td>33</td>
+              <td>8</td>
+              <td>78</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-28</th>
+              <td>429</td>
+              <td>15</td>
+              <td>4</td>
+              <td>26</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-27</th>
+              <td>65</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-26</th>
+              <td>5</td>
+              <td>0</td>
+              <td>8</td>
+              <td>28</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-25</th>
+              <td>562</td>
+              <td>13</td>
+              <td>7</td>
+              <td>26</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+          </div>
+
+        </div>
+        <div
+          class="explorer-panel"
+          id="downloads-history"
+          role="tabpanel"
+          aria-labelledby="downloads-tab-history">
+          <div class="explorer-head">
+            <h3>How the totals grew</h3>
+            <p>The two registries that publish a count per day, added up from the first release.</p>
+          </div>
+
+          <div class="charts">
+            <figure class="chart chart-wide" id="chart-cumulative">
+  <figcaption class="chart-head">
+    <p class="chart-title">Running total since the first release</p>
+    <p class="chart-caption">Only PyPI and npm publish a count per day. The other registries publish a running total, so they have no curve here.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/cumulative.html"
+      title="Running total since the first release"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/cumulative-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="1156"
+      height="400"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/cumulative.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="Running total since the first release, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">PyPI, everyone</th>
+              <th scope="col">npm, everyone</th>
+              <th scope="col">PyPI, people</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2026-12-25</th>
+              <td>75,293</td>
+              <td>3,882</td>
+              <td>700</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-24</th>
+              <td>75,293</td>
+              <td>3,882</td>
+              <td>700</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-23</th>
+              <td>75,072</td>
+              <td>3,876</td>
+              <td>695</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-22</th>
+              <td>74,861</td>
+              <td>3,874</td>
+              <td>691</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-21</th>
+              <td>74,736</td>
+              <td>3,874</td>
+              <td>679</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-20</th>
+              <td>74,568</td>
+              <td>3,857</td>
+              <td>670</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-19</th>
+              <td>74,376</td>
+              <td>3,857</td>
+              <td>667</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-18</th>
+              <td>73,398</td>
+              <td>3,857</td>
+              <td>654</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-17</th>
+              <td>72,969</td>
+              <td>3,840</td>
+              <td>635</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-16</th>
+              <td>69,754</td>
+              <td>3,813</td>
+              <td>609</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-15</th>
+              <td>69,580</td>
+              <td>3,779</td>
+              <td>591</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-14</th>
+              <td>69,082</td>
+              <td>3,761</td>
+              <td>539</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-13</th>
+              <td>68,751</td>
+              <td>3,689</td>
+              <td>527</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-12</th>
+              <td>67,857</td>
+              <td>3,688</td>
+              <td>506</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-11</th>
+              <td>67,368</td>
+              <td>3,323</td>
+              <td>487</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-10</th>
+              <td>66,613</td>
+              <td>3,141</td>
+              <td>465</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-09</th>
+              <td>66,476</td>
+              <td>3,133</td>
+              <td>453</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-08</th>
+              <td>66,396</td>
+              <td>3,132</td>
+              <td>451</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-07</th>
+              <td>66,187</td>
+              <td>3,122</td>
+              <td>449</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-06</th>
+              <td>66,015</td>
+              <td>3,119</td>
+              <td>447</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-05</th>
+              <td>65,845</td>
+              <td>3,116</td>
+              <td>445</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-04</th>
+              <td>65,082</td>
+              <td>3,079</td>
+              <td>442</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-03</th>
+              <td>64,673</td>
+              <td>3,060</td>
+              <td>441</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-02</th>
+              <td>63,979</td>
+              <td>3,024</td>
+              <td>438</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-12-01</th>
+              <td>63,540</td>
+              <td>3,010</td>
+              <td>430</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-30</th>
+              <td>63,017</td>
+              <td>3,004</td>
+              <td>423</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-29</th>
+              <td>60,940</td>
+              <td>2,982</td>
+              <td>413</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-28</th>
+              <td>57,353</td>
+              <td>2,810</td>
+              <td>400</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-27</th>
+              <td>56,016</td>
+              <td>2,810</td>
+              <td>391</td>
+            </tr>
+            <tr>
+              <th scope="row">2026-11-26</th>
+              <td>55,869</td>
+              <td>2,808</td>
+              <td>389</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+          </div>
+
+        </div>
+        <div
+          class="explorer-panel"
+          id="downloads-people"
+          role="tabpanel"
+          aria-labelledby="downloads-tab-people">
+          <div class="explorer-head">
+            <h3>Who installs SeraPlot, and which version</h3>
+            <p>Mirrors, bots and CI left out: installs by people on PyPI.</p>
+          </div>
+
+          <div class="charts">
+            <figure class="chart chart-half" id="chart-countries">
+  <figcaption class="chart-head">
+    <p class="chart-title">Installs by people, by country</p>
+    <p class="chart-caption">PyPI is the only registry that publishes a country.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/countries.html"
+      title="Installs by people, by country"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/countries-compact.html"
+      data-compact-width="360"
+      data-compact-height="390"
+      width="570"
+      height="390"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/countries.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="Installs by people, by country, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Country</th>
+              <th scope="col">Installs by people</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">France</th>
+              <td>239</td>
+            </tr>
+            <tr>
+              <th scope="row">United States</th>
+              <td>74</td>
+            </tr>
+            <tr>
+              <th scope="row">Pakistan</th>
+              <td>38</td>
+            </tr>
+            <tr>
+              <th scope="row">India</th>
+              <td>33</td>
+            </tr>
+            <tr>
+              <th scope="row">Nigeria</th>
+              <td>32</td>
+            </tr>
+            <tr>
+              <th scope="row">Algeria</th>
+              <td>22</td>
+            </tr>
+            <tr>
+              <th scope="row">Rwanda</th>
+              <td>19</td>
+            </tr>
+            <tr>
+              <th scope="row">Japan</th>
+              <td>17</td>
+            </tr>
+            <tr>
+              <th scope="row">Russia</th>
+              <td>16</td>
+            </tr>
+            <tr>
+              <th scope="row">Kenya</th>
+              <td>14</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+            <figure class="chart chart-half" id="chart-systems">
+  <figcaption class="chart-head">
+    <p class="chart-title">Installs by people, by operating system</p>
+    <p class="chart-caption">As pip, uv, poetry and pdm report it.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/systems.html"
+      title="Installs by people, by operating system"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/systems-compact.html"
+      data-compact-width="360"
+      data-compact-height="180"
+      width="570"
+      height="180"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/systems.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="Installs by people, by operating system, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">System</th>
+              <th scope="col">Installs by people</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Windows</th>
+              <td>397</td>
+            </tr>
+            <tr>
+              <th scope="row">Linux</th>
+              <td>291</td>
+            </tr>
+            <tr>
+              <th scope="row">macOS</th>
+              <td>12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+            <figure class="chart chart-wide" id="chart-versions">
+  <figcaption class="chart-head">
+    <p class="chart-title">PyPI downloads of the latest versions</p>
+    <p class="chart-caption">A new version draws a wave of mirrors within hours, whoever installs it.</p>
+  </figcaption>
+
+  <div class="window-viewport chart-viewport">
+    <iframe
+      class="window-frame"
+      src="/assets/downloads/versions.html"
+      title="PyPI downloads of the latest versions"
+      loading="lazy"
+      data-grow
+      data-compact="/assets/downloads/versions-compact.html"
+      data-compact-width="360"
+      data-compact-height="320"
+      width="1156"
+      height="400"></iframe>
+  </div>
+
+  <div class="chart-foot">
+    <a href="/assets/downloads/versions.html">Open the chart</a>
+
+    <details class="chart-table">
+      <summary>Table view</summary>
+
+      <div class="table-scroll" role="region" aria-label="PyPI downloads of the latest versions, table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Version</th>
+              <th scope="col">People</th>
+              <th scope="col">Mirrors and bots</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2.8.8</th>
+              <td>4</td>
+              <td>2,031</td>
+            </tr>
+            <tr>
+              <th scope="row">2.8.8.post1</th>
+              <td>18</td>
+              <td>2,142</td>
+            </tr>
+            <tr>
+              <th scope="row">2.8.9</th>
+              <td>9</td>
+              <td>2,097</td>
+            </tr>
+            <tr>
+              <th scope="row">2.8.9.post1</th>
+              <td>3</td>
+              <td>1,926</td>
+            </tr>
+            <tr>
+              <th scope="row">2.8.9.post2</th>
+              <td>6</td>
+              <td>2,107</td>
+            </tr>
+            <tr>
+              <th scope="row">2.8.9.post3</th>
+              <td>5</td>
+              <td>2,011</td>
+            </tr>
+            <tr>
+              <th scope="row">2.8.9.post4</th>
+              <td>259</td>
+              <td>2,343</td>
+            </tr>
+            <tr>
+              <th scope="row">2.8.9.post5</th>
+              <td>25</td>
+              <td>3,084</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</figure>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <details class="method">
+      <summary>How the numbers are made</summary>
+
+      <dl class="method-list">
+        <div>
+          <dt>PyPI</dt>
+          <dd>PyPI logs the program behind every download. pip, uv, poetry and pdm outside CI and outside version sweeps count as people; mirrors, crawlers, scripts, CI and requests that name no program count as mirrors and bots.</dd>
+        </div>
+        <div>
+          <dt>npm</dt>
+          <dd>npm counts every fetch of the package and never says who made it.</dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd>GitHub counts every fetch of a release file, CI included, and never says who made it.</dd>
+        </div>
+        <div>
+          <dt>VS Code</dt>
+          <dd>The VS Code Marketplace counts installs made from the editor, which count as people, apart from downloads of the extension file, which name nobody.</dd>
+        </div>
+        <div>
+          <dt>NuGet</dt>
+          <dd>NuGet publishes one running total and never says who downloads.</dd>
+        </div>
+
+        <div>
+          <dt>Source</dt>
+          <dd>
+            Public registry statistics, read again every day. When a registry does not answer, its
+            last count stays, with the day it was read.
+            <a href="https://github.com/SeraWorkspace/seraworkspace.github.io/blob/main/data/downloads.json">Every count, source and date</a>
+          </dd>
+        </div>
+      </dl>
+    </details>
+
+    <p class="note">
+      <span>Counts up to <time datetime="2026-12-25">2026-12-25</time>. Every chart is a SeraPlot file.</span>
+    </p>
   </div>
 </section>
 <section class="section methods" id="methods" aria-labelledby="methods-title">
@@ -1425,38 +3582,71 @@ tabindex="-1">C++</button>
 </header>
 
 
-    <dl class="outputs">
-      <div class="output-row">
-        <dt><code><span class="n">chart</span><span class="o">.</span><span class="nf">save</span><span class="p">(</span><span class="s2">&quot;chart.html&quot;</span><span class="p">)</span></code></dt>
-        <dd>
-          One self-contained HTML file, about 34.9 KB for a bar chart, with no CDN and no server.
-          <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
+    <ul class="outputs">
+      <li class="output-card output-file">
+        <h3 class="output-kind">A file</h3>
+        <code class="output-call"><span class="n">chart</span><span class="o">.</span><span class="nf">save</span><span class="p">(</span><span class="s2">&quot;chart.html&quot;</span><span class="p">)</span></code>
 
-        </dd>
-      </div>
+        <p class="output-text">
+          One self-contained HTML file for a bar chart, with no CDN and no server.
+        </p>
 
-      <div class="output-row">
-        <dt><code><span class="n">chart</span><span class="o">.</span><span class="n">html</span></code></dt>
-        <dd>The markup as a string, to embed the chart in your own page, report or web app.</dd>
-      </div>
+        <ul class="formats" aria-label="Inside the file">
+          <li class="format">Drawing</li>
+          <li class="format">Tooltips</li>
+          <li class="format">Zoom</li>
+          <li class="format">Legend</li>
+        </ul>
 
-      <div class="output-row">
-        <dt><code><span class="n">chart</span><span class="o">.</span><span class="nf">export_svg</span><span class="p">(</span><span class="s2">&quot;chart.svg&quot;</span><span class="p">)</span></code></dt>
-        <dd>
-          Files in 11 formats: HTML, SVG, PNG, PDF, DOCX, GIF, MP4, WEBM, MOV, MKV and AVI.
-          <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: dir(sp.Chart)">Source: dir(sp.Chart)</a>
+        <p class="output-size">
+          <span class="output-size-value" data-count>34.9</span>
+          <span class="output-size-unit">KB</span>
+        </p>
 
-        </dd>
-      </div>
+        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
 
-      <div class="output-row">
-        <dt><code><span class="n">chart</span></code> in a notebook</dt>
-        <dd>
-          The chart displays inline in Jupyter, VS Code and Colab cells.
-          <a href="https://seraworkspace.github.io/Sera-workspace/config/auto-display.html">Auto display</a>
-        </dd>
-      </div>
-    </dl>
+      </li>
+
+      <li class="output-card output-string">
+        <h3 class="output-kind">A string</h3>
+        <code class="output-call"><span class="n">chart</span><span class="o">.</span><span class="n">html</span></code>
+
+        <p class="output-text">
+          The markup as a string, to embed the chart in your own page, report or web app.
+        </p>
+      </li>
+
+      <li class="output-card output-notebook">
+        <h3 class="output-kind">A notebook cell</h3>
+        <code class="output-call"><span class="n">chart</span></code>
+
+        <p class="output-text">The chart displays inline in Jupyter, VS Code and Colab cells.</p>
+
+        <a class="more" href="https://seraworkspace.github.io/Sera-workspace/config/auto-display.html">Auto display</a>
+      </li>
+
+      <li class="output-card output-export">
+        <h3 class="output-kind">Files in 11 formats</h3>
+        <code class="output-call"><span class="n">chart</span><span class="o">.</span><span class="nf">export_svg</span><span class="p">(</span><span class="s2">&quot;chart.svg&quot;</span><span class="p">)</span></code>
+
+        <ul class="formats" aria-label="Export formats">
+          <li class="format">HTML</li>
+          <li class="format">SVG</li>
+          <li class="format">PNG</li>
+          <li class="format">PDF</li>
+          <li class="format">DOCX</li>
+          <li class="format">GIF</li>
+          <li class="format">MP4</li>
+          <li class="format">WEBM</li>
+          <li class="format">MOV</li>
+          <li class="format">MKV</li>
+          <li class="format">AVI</li>
+        </ul>
+
+        <a class="source" href="https://pypi.org/project/seraplot/2.8.9.post5/" title="seraplot 2.8.9.post5 registries: dir(sp.Chart)">Source: dir(sp.Chart)</a>
+
+      </li>
+    </ul>
   </div>
 </section>
 <section class="section interaction" id="interaction" aria-labelledby="interaction-title">
@@ -1647,35 +3837,47 @@ tabindex="-1">C++</button>
 </header>
 
 
-    <ul class="figures">
-      <li class="figure">
-        <span class="figure-value">0.19<span class="figure-unit"> ms</span></span>
-        <span class="figure-label">to build a bar chart and write it to disk</span>
+    <div class="bench">
+      <ul class="figures">
+        <li class="figure">
+          <span class="figure-value">
+            <span class="figure-number" data-count>0.19</span>
+            <span class="figure-unit">ms</span>
+          </span>
+          <span class="figure-label">to build a bar chart and write it to disk</span>
+        </li>
+        <li class="figure">
+          <span class="figure-value">
+            <span class="figure-number" data-count>34.9</span>
+            <span class="figure-unit">KB</span>
+          </span>
+          <span class="figure-label">for that self-contained file</span>
+        </li>
+        <li class="figure">
+          <span class="figure-value">
+            <span class="figure-number" data-count>8</span>
+            <span class="figure-unit">ms</span>
+          </span>
+          <span class="figure-label">to import the library</span>
+        </li>
+        <li class="figure">
+          <span class="figure-value">
+            <span class="figure-number" data-count>28</span>
+            <span class="figure-unit">MB</span>
+          </span>
+          <span class="figure-label">median peak memory of a cold run</span>
+        </li>
+      </ul>
+
+      <p class="bench-source">
         <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
 
-      </li>
-      <li class="figure">
-        <span class="figure-value">34.9<span class="figure-unit"> KB</span></span>
-        <span class="figure-label">for that self-contained file</span>
-        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
-
-      </li>
-      <li class="figure">
-        <span class="figure-value">8<span class="figure-unit"> ms</span></span>
-        <span class="figure-label">to import the library</span>
-        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
-
-      </li>
-      <li class="figure">
-        <span class="figure-value">28<span class="figure-unit"> MB</span></span>
-        <span class="figure-label">median peak memory of a cold run</span>
-        <a class="source" href="https://github.com/SeraWorkspace/Sera-workspace/tree/v2.8.9.post5/tools/benchmarks/results" title="tools/benchmarks/results at v2.8.9.post5">Source: tools/benchmarks/results at v2.8.9.post5</a>
-
-      </li>
-    </ul>
+      </p>
+    </div>
 
     <div class="pillars">
       <article class="pillar">
+        <p class="pillar-label">Rendering</p>
         <h3>Large data</h3>
         <p>
           Above a threshold set per family, a native canvas renderer takes over from SVG.
@@ -1686,6 +3888,7 @@ tabindex="-1">C++</button>
       </article>
 
       <article class="pillar">
+        <p class="pillar-label">Testing</p>
         <h3>A chart audit with every pull request</h3>
         <p>
           28 measured claims hold every family and every variant to a budget:
@@ -1909,32 +4112,158 @@ tabindex="-1">C++</button>
   </div>
 </section>
 <section class="section community" id="community" aria-labelledby="community-title">
-  <div class="wrap community-grid">
+  <div class="wrap">
     <header class="section-head">
-  <p class="label" id="community-label">Open source</p>
-  <h2 id="community-title">MIT licensed, built in the open</h2>
-  <p class="lead">SeraPlot is free for any use. Questions, chart requests and pull requests are welcome.</p>
+  <p class="label" id="community-label">Community</p>
+  <h2 id="community-title">Built in the open, and looking for you</h2>
+  <p class="lead">SeraPlot is MIT licensed and free for any use. A chart you miss, a bug you hit, a language you know well: there is room for it here.</p>
 </header>
 
+
+    <div class="team">
+      <h3 class="community-title" id="team">The team</h3>
+
+      <ul class="people">
+        <li class="person">
+          <img
+            class="person-face"
+            src="/assets/team/feur25.webp"
+            alt=""
+            width="72"
+            height="72"
+            loading="lazy"
+            decoding="async">
+
+          <div class="person-copy">
+            <a class="person-name" href="https://github.com/feur25">FeurKing</a>
+            <p class="person-work">
+              8,234 commits
+              across 6 repositories
+            </p>
+          </div>
+        </li>
+
+        <li class="person person-open">
+          <span class="person-face person-seat" aria-hidden="true">+</span>
+
+          <div class="person-copy">
+            <a class="person-name" href="https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22good+first+issue%22">Your name here</a>
+            <p class="person-work">This list is read from the commits: your first merged pull request adds you.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="boards">
+      <article class="board">
+        <header class="board-head">
+          <h3>Good first issue</h3>
+          <p class="board-total">25 open</p>
+        </header>
+
+        <ul class="board-list">
+          <li>
+            <a href="https://github.com/SeraWorkspace/sera-desktop/issues/357">
+              <span class="board-title">Sample datasets for analysts (C9)</span>
+              <span class="board-place">sera-desktop</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SeraWorkspace/Sera-workspace/issues/80">
+              <span class="board-title">Audit: tag marks in splom, correlogram, heatmap, sunburst and wordcloud variants</span>
+              <span class="board-place">Sera-workspace</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SeraWorkspace/sera-desktop/issues/356">
+              <span class="board-title">Copy a tile or dashboard for chat and email (C8)</span>
+              <span class="board-place">sera-desktop</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SeraWorkspace/Sera-workspace/issues/79">
+              <span class="board-title">Audit: tag gauge marks with data-idx / data-series</span>
+              <span class="board-place">Sera-workspace</span>
+            </a>
+          </li>
+        </ul>
+
+        <a class="more" href="https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22good+first+issue%22">See them all</a>
+      </article>
+      <article class="board">
+        <header class="board-head">
+          <h3>Help wanted</h3>
+          <p class="board-total">45 open</p>
+        </header>
+
+        <ul class="board-list">
+          <li>
+            <a href="https://github.com/SeraWorkspace/sera-desktop/issues/355">
+              <span class="board-title">Spreadsheet and cloud sources: Google Sheets, OneDrive, SharePoint (C7)</span>
+              <span class="board-place">sera-desktop</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SeraWorkspace/Sera-workspace/issues/99">
+              <span class="board-title">New variant: gantt / dependencies</span>
+              <span class="board-place">Sera-workspace</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SeraWorkspace/sera-desktop/issues/354">
+              <span class="board-title">Column dictionary (C5)</span>
+              <span class="board-place">sera-desktop</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/SeraWorkspace/Sera-workspace/issues/98">
+              <span class="board-title">New variant: sankey / circular</span>
+              <span class="board-place">Sera-workspace</span>
+            </a>
+          </li>
+        </ul>
+
+        <a class="more" href="https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22">See them all</a>
+      </article>
+
+      <article class="board board-talk">
+        <header class="board-head">
+          <h3>Discussions</h3>
+        </header>
+
+        <p class="board-text">
+          Ask how to draw something, show what you made, or argue for the next chart. No thread is
+          open yet, so the first question is yours.
+        </p>
+
+        <a class="more" href="https://github.com/SeraWorkspace/Sera-workspace/discussions">Start a discussion</a>
+      </article>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <h3>Pick an issue</h3>
+        <p>Or open one for the chart you miss. Say you are on it, so nobody does it twice.</p>
+        <a class="more" href="https://github.com/SeraWorkspace/Sera-workspace/issues">Open issues</a>
+      </li>
+      <li class="step">
+        <h3>Build it</h3>
+        <p>The guide goes from a fresh clone to a running build, with a checklist for new charts.</p>
+        <a class="more" href="https://github.com/SeraWorkspace/Sera-workspace/blob/main/CONTRIBUTING.md">Contributing guide</a>
+      </li>
+      <li class="step">
+        <h3>Send the pull request</h3>
+        <p>The checks draw every chart on every system. Once merged, your name joins this page.</p>
+        <a class="more" href="https://github.com/SeraWorkspace/Sera-workspace/pulls">Pull requests</a>
+      </li>
+    </ol>
 
     <div class="community-lists">
       <ul class="channels">
         <li>
           <a href="https://github.com/SeraWorkspace/Sera-workspace">
             <span class="channel-label">Source code</span>
-            <span class="channel-place">SeraWorkspace/Sera-workspace on GitHub</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/SeraWorkspace/Sera-workspace/discussions">
-            <span class="channel-label">Questions and ideas</span>
-            <span class="channel-place">GitHub Discussions</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/SeraWorkspace/Sera-workspace/issues">
-            <span class="channel-label">Bugs and chart requests</span>
-            <span class="channel-place">GitHub Issues</span>
+            <span class="channel-place">GitHub</span>
           </a>
         </li>
         <li>
@@ -1984,6 +4313,10 @@ tabindex="-1">C++</button>
         </li>
       </ul>
     </div>
+
+    <p class="note">
+      <span>Team and issues read from GitHub on <time datetime="2026-12-25">2026-12-25</time>.</span>
+    </p>
   </div>
 </section>
   </main>
@@ -2033,7 +4366,8 @@ tabindex="-1">C++</button>
         <li><a href="https://github.com/SeraWorkspace/Sera-workspace">GitHub</a></li>
         <li><a href="https://github.com/SeraWorkspace/Sera-workspace/discussions">Discussions</a></li>
         <li><a href="https://github.com/SeraWorkspace">SeraWorkspace</a></li>
-        <li><a href="https://seraworkspace.github.io/downloads.html">Download statistics</a></li>
+        <li><a href="https://seraworkspace.github.io/#downloads">Download statistics</a></li>
+        <li><a href="https://seraworkspace.github.io/#community">Community</a></li>
         <li><a href="https://seraworkspace.github.io/sitemap.xml">Sitemap</a></li>
       </ul>
     </nav>
