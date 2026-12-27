@@ -1583,6 +1583,20 @@
       "url": "https://pypi.org/project/seraplot/2.8.9.post5/"
     }
   },
+  "companions.desktop": {
+    "value": "v0.1.1",
+    "source": {
+      "label": "SeraWorkspace/sera-desktop releases",
+      "url": "https://github.com/SeraWorkspace/sera-desktop/releases/tag/v0.1.1"
+    }
+  },
+  "companions.vscode": {
+    "value": "v0.14.2",
+    "source": {
+      "label": "SeraWorkspace/seraplot-extention-vsce releases",
+      "url": "https://github.com/SeraWorkspace/seraplot-extention-vsce/releases/tag/v0.14.2"
+    }
+  },
   "languages.count": {
     "value": 5,
     "source": {
