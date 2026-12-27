@@ -425,6 +425,28 @@ class Companions(Source):
 
     notebooks: ClassVar[str] = "SeraWorkspace/notebook-sera"
 
+    products: ClassVar[dict[str, str]] = {
+        "desktop": "SeraWorkspace/sera-desktop",
+        "vscode": "SeraWorkspace/seraplot-extention-vsce",
+    }
+
+    def releases(self) -> Iterator[Fact]:
+        for name, repository in self.products.items():
+            listing = self.web.json(f"https://api.github.com/repos/{repository}/releases")
+            published = [item for item in listing if not item["draft"]]
+
+            if not published:
+                continue
+
+            latest = max(published, key=lambda item: item["published_at"])
+
+            yield self.fact(
+                f"companions.{name}",
+                latest["tag_name"],
+                label=f"{repository} releases",
+                url=latest["html_url"],
+            )
+
     def collect(self, facts: Facts) -> Iterator[Fact]:
         listing = self.web.json(f"https://api.github.com/repos/{self.notebooks}/contents/methods")
         notebooks = [
@@ -437,3 +459,4 @@ class Companions(Source):
         yield self.fact(
             "notebooks.methods", len(notebooks), label="notebook-sera/methods", url=folder
         )
+        yield from self.releases()

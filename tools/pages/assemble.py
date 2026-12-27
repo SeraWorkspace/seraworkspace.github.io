@@ -7,6 +7,7 @@ from pathlib import Path
 from collect.downloads.history import History
 from layout import Layout, Settings
 from stats.badges import publish
+from stats.labels import draw
 
 from .render import Site
 
@@ -37,9 +38,13 @@ class Assembly:
         self.clean()
         self.copy()
 
+        history = History.load(self.layout.downloads)
+        badges = self.layout.dist / "badges"
+
         return [
             *self.site.render(self.layout.dist),
-            *publish(History.load(self.layout.downloads), self.layout.dist / "badges"),
+            *publish(history, badges),
+            *draw(self.site.facts, history, badges),
             self.key(),
         ]
 
