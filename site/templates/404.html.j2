@@ -19,27 +19,35 @@
     </div>
   </header>
 
-  <main class="section missing">
-    <div class="wrap">
-      <header class="section-head">
-        <p class="label">404 · PAGE NOT FOUND</p>
-        <h1>This page does not exist</h1>
-        <p class="lead">
-          The link may be old or mistyped. The SeraPlot documentation has every chart family,
-          guide and API page.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="{{ docs }}">Open the documentation</a>
-          <a class="button button-secondary" href="{{ site }}">SeraPlot home</a>
-        </div>
-      </header>
-
-      <ul class="links-inline">
-        <li><a href="{{ docs }}showcase.html">Chart showcase</a></li>
-        <li><a href="{{ docs }}getting-started/installation.html">Installation</a></li>
-        <li><a href="{{ repo }}">GitHub repository</a></li>
-      </ul>
+  <main class="nf">
+    <div class="nf-code" role="img" aria-label="404">
+      <span aria-hidden="true">4</span>
+      <span class="nf-tilt" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle class="s1" cx="50" cy="50" r="40" pathLength="100"/>
+          <circle class="s2" cx="50" cy="50" r="40" pathLength="100"/>
+          <circle class="s3" cx="50" cy="50" r="40" pathLength="100"/>
+        </svg>
+      </span>
+      <span aria-hidden="true">4</span>
+    </div>
+    <h1>This page does not exist</h1>
+    <p>The link may be old or mistyped. The SeraPlot documentation has every chart family, guide and API page.</p>
+    <div class="nf-actions">
+      <a href="{{ docs }}">Open the documentation</a>
+      <a href="{{ site }}">SeraPlot home</a>
     </div>
   </main>
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement, tilt = document.querySelector('.nf-tilt');
+      addEventListener('pointermove', e => {
+        root.style.setProperty('--x', e.clientX + 'px');
+        root.style.setProperty('--y', e.clientY + 'px');
+        tilt.style.setProperty('--ry', (e.clientX / innerWidth - .5) * 36 + 'deg');
+        tilt.style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 36 + 'deg');
+      }, { passive: true });
+    }
+  </script>
 </body>
 </html>
