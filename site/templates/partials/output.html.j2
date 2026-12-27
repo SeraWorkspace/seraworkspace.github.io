@@ -12,59 +12,37 @@
       "A SeraPlot chart is a finished document, not a recipe for a browser to cook. Save it, mail it, open it on a plane: the drawing, the tooltips, the zoom and the legend travel inside the file."
     ) }}
 
-    <ul class="outputs">
-      <li class="output-card output-file">
-        <h3 class="output-kind">A file</h3>
-        <code class="output-call">{{ 'chart.save("chart.html")' | colour }}</code>
+    <div class="ox-band" aria-hidden="true">
+      <div>{% for n in [1, 2] %}{% for format in formats %}<span>.{{ format }}</span>{% endfor %}{% endfor %}</div>
+    </div>
 
-        <p class="output-text">
-          One self-contained HTML file for a bar chart, with no CDN and no server.
-        </p>
+    <div class="ow">
+      {% for key, title in [("file","A file"),("string","A string"),("cell","A notebook cell"),("export",(formats|length) ~ " formats")] %}
+      <input type="radio" name="ow" id="ow-{{ key }}" {% if loop.first %}checked{% endif %}>
+      <label for="ow-{{ key }}">{{ title }}</label>
+      {% endfor %}
 
-        <ul class="formats" aria-label="Inside the file">
-          {% for part in inside %}
-          <li class="format">{{ part }}</li>
-          {% endfor %}
-        </ul>
-
-        <p class="output-size">
-          <span class="output-size-value" data-count>{{ facts.bench.file_kb }}</span>
-          <span class="output-size-unit">KB</span>
-        </p>
-
+      <div class="ow-p ow-file">
+        <code>{{ 'chart.save("chart.html")' | colour }}</code>
+        <p>One self-contained HTML file for a bar chart, with no CDN and no server.</p>
+        <ul aria-label="Inside the file">{% for part in inside %}<li>{{ part }}</li>{% endfor %}</ul>
+        <p class="ow-size"><span data-count>{{ facts.bench.file_kb }}</span> KB</p>
         {{ ui.source(sources, "bench.file_kb") }}
-      </li>
-
-      <li class="output-card output-string">
-        <h3 class="output-kind">A string</h3>
-        <code class="output-call">{{ "chart.html" | colour }}</code>
-
-        <p class="output-text">
-          The markup as a string, to embed the chart in your own page, report or web app.
-        </p>
-      </li>
-
-      <li class="output-card output-notebook">
-        <h3 class="output-kind">A notebook cell</h3>
-        <code class="output-call">{{ "chart" | colour }}</code>
-
-        <p class="output-text">The chart displays inline in Jupyter, VS Code and Colab cells.</p>
-
+      </div>
+      <div class="ow-p ow-string">
+        <code>{{ "chart.html" | colour }}</code>
+        <p>The markup as a string, to embed the chart in your own page, report or web app.</p>
+      </div>
+      <div class="ow-p ow-cell">
+        <code>{{ "chart" | colour }}</code>
+        <p>The chart displays inline in Jupyter, VS Code and Colab cells.</p>
         <a class="more" href="{{ docs }}config/auto-display.html">Auto display</a>
-      </li>
-
-      <li class="output-card output-export">
-        <h3 class="output-kind">Files in {{ formats | length }} formats</h3>
-        <code class="output-call">{{ ("chart.export_" ~ shown ~ '("chart.' ~ shown ~ '")') | colour }}</code>
-
-        <ul class="formats" aria-label="Export formats">
-          {% for format in formats %}
-          <li class="format">{{ format | upper }}</li>
-          {% endfor %}
-        </ul>
-
+      </div>
+      <div class="ow-p ow-export">
+        <code>{{ ("chart.export_" ~ shown ~ '("chart.' ~ shown ~ '")') | colour }}</code>
+        <ul aria-label="Export formats">{% for format in formats %}<li>{{ format | upper }}</li>{% endfor %}</ul>
         {{ ui.source(sources, "output.formats") }}
-      </li>
-    </ul>
+      </div>
+    </div>
   </div>
 </section>
