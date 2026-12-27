@@ -8,7 +8,7 @@
         "name": "FeurKing",
         "url": "https://github.com/feur25",
         "avatar": "/assets/team/feur25.webp",
-        "commits": 9048,
+        "commits": 9207,
         "repositories": [
           "sera-desktop",
           "Sera-workspace",
@@ -69,8 +69,8 @@
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22+-label%3Abug",
         "shown": [
           {
-            "title": "Audit: 18 2D chart demos are over 80 KB of HTML",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/81",
+            "title": "New variant: gantt / dependencies",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/99",
             "repository": "Sera-workspace",
             "updated": "2026-12-27"
           },
@@ -81,8 +81,8 @@
             "updated": "2026-12-26"
           },
           {
-            "title": "Audit: 26 demos allocate 120,000 to 2,000,000 times to build one chart",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/77",
+            "title": "New variant: sankey / circular",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/98",
             "repository": "Sera-workspace",
             "updated": "2026-12-27"
           },
