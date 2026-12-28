@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "sources": {
   "clickpy": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://clickpy.clickhouse.com/dashboard/seraplot"
   },
   "github": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://github.com/SeraWorkspace/Sera-workspace/releases"
   },
   "jsdelivr": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://www.jsdelivr.com/package/npm/seraplot"
   },
   "marketplace": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://marketplace.visualstudio.com/items?itemName=feur25.seraplot-vscode"
   },
   "maven": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://central.sonatype.com/artifact/io.github.feur25/seraplot"
   },
   "npm": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://www.npmjs.com/package/seraplot"
   },
   "nuget": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://www.nuget.org/packages/SeraPlot"
   },
   "nuget-clients": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://www.nuget.org/stats/packages/SeraPlot?groupby=ClientName"
   },
   "pypi": {
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "url": "https://pypi.org/project/seraplot/"
   }
  },
@@ -330,7 +330,8 @@
     "2026-12-24": 6,
     "2026-12-25": 1,
     "2026-12-26": 4,
-    "2026-12-27": 0
+    "2026-12-27": 34,
+    "2026-12-28": 0
    }
   },
   "pypi.clients": {
@@ -610,7 +611,8 @@
     "2026-12-23": 34,
     "2026-12-24": 19,
     "2026-12-25": 62,
-    "2026-12-26": 17
+    "2026-12-26": 17,
+    "2026-12-27": 5
    },
    "ci": {
     "2026-04-20": 13,
@@ -900,7 +902,8 @@
     "2026-12-23": 81,
     "2026-12-24": 149,
     "2026-12-25": 17,
-    "2026-12-26": 42
+    "2026-12-26": 42,
+    "2026-12-27": 78
    },
    "people": {
     "2026-04-11": 2,
@@ -1536,7 +1539,8 @@
     "2026-12-23": 88,
     "2026-12-24": 46,
     "2026-12-25": 4,
-    "2026-12-26": 138
+    "2026-12-26": 138,
+    "2026-12-27": 642
    }
   },
   "pypi.overall": {
@@ -1837,7 +1841,8 @@
     "2026-12-23": 211,
     "2026-12-24": 221,
     "2026-12-25": 89,
-    "2026-12-26": 200
+    "2026-12-26": 200,
+    "2026-12-27": 725
    },
    "without_mirrors": {
     "2026-02-26": 329,
@@ -2125,7 +2130,8 @@
     "2026-12-23": 42,
     "2026-12-24": 26,
     "2026-12-25": 68,
-    "2026-12-26": 20
+    "2026-12-26": 20,
+    "2026-12-27": 5
    }
   },
   "pypi.python_major": {
@@ -2591,7 +2597,8 @@
     "2026-12-23": 36,
     "2026-12-24": 20,
     "2026-12-25": 62,
-    "2026-12-26": 17
+    "2026-12-26": 17,
+    "2026-12-27": 5
    }
   },
   "pypi.python_minor": {
@@ -3250,7 +3257,8 @@
     "2026-12-23": 36,
     "2026-12-24": 20,
     "2026-12-25": 62,
-    "2026-12-26": 17
+    "2026-12-26": 17,
+    "2026-12-27": 5
    }
   },
   "pypi.system": {
@@ -3814,67 +3822,81 @@
     "2026-12-23": 36,
     "2026-12-24": 20,
     "2026-12-25": 62,
-    "2026-12-26": 17
+    "2026-12-26": 17,
+    "2026-12-27": 5
    }
   }
  },
  "snapshots": {
   "bots.nuget": {
    "2026-12-26": 46,
-   "2026-12-27": 48
+   "2026-12-27": 48,
+   "2026-12-28": 48
   },
   "github.Sera": {
    "2026-12-26": 403,
-   "2026-12-27": 403
+   "2026-12-27": 403,
+   "2026-12-28": 403
   },
   "github.Sera-workspace": {
    "2026-12-25": 1337,
    "2026-12-26": 1383,
-   "2026-12-27": 1492
+   "2026-12-27": 1492,
+   "2026-12-28": 1628
   },
   "github.sera-desktop": {
    "2026-12-25": 12,
    "2026-12-26": 12,
-   "2026-12-27": 14
+   "2026-12-27": 14,
+   "2026-12-28": 73
   },
   "github.seraplot-extention-vsce": {
    "2026-12-26": 4,
-   "2026-12-27": 5
+   "2026-12-27": 5,
+   "2026-12-28": 6
   },
   "marketplace.downloads": {
    "2026-12-25": 780,
    "2026-12-26": 780,
-   "2026-12-27": 802
+   "2026-12-27": 802,
+   "2026-12-28": 804
   },
   "marketplace.installs": {
    "2026-12-25": 116,
    "2026-12-26": 116,
-   "2026-12-27": 116
+   "2026-12-27": 116,
+   "2026-12-28": 116
   },
   "nuget.total": {
    "2026-12-25": 564,
    "2026-12-26": 567,
-   "2026-12-27": 574
+   "2026-12-27": 574,
+   "2026-12-28": 581
   },
   "people.github.Sera": {
    "2026-12-26": 1,
-   "2026-12-27": 1
+   "2026-12-27": 1,
+   "2026-12-28": 1
   },
   "people.github.Sera-workspace": {
    "2026-12-26": 0,
-   "2026-12-27": 0
+   "2026-12-27": 0,
+   "2026-12-28": 0
   },
   "people.github.sera-desktop": {
    "2026-12-26": 1,
-   "2026-12-27": 2
+   "2026-12-27": 2,
+   "2026-12-28": 4
   },
   "people.github.seraplot-extention-vsce": {
    "2026-12-26": 0,
-   "2026-12-27": 0
+   "2026-12-27": 0,
+   "2026-12-28": 0
   },
   "people.nuget": {
    "2026-12-26": 2,
-   "2026-12-27": 2
+   "2026-12-27": 2,
+   "2026-12-28": 2
   }
  },
  "facts": {
@@ -3885,24 +3907,24 @@
   },
   "pypi.countries": {
    "United States": {
-    "total": 34149,
+    "total": 34523,
     "people": 74
    },
    "China": {
-    "total": 5839,
+    "total": 6052,
     "people": 7
    },
    "Hong Kong": {
     "total": 4850,
     "people": 1
    },
+   "Germany": {
+    "total": 3813,
+    "people": 11
+   },
    "Singapore": {
     "total": 3716,
     "people": 0
-   },
-   "Germany": {
-    "total": 3678,
-    "people": 11
    },
    "France": {
     "total": 3354,
@@ -3921,7 +3943,7 @@
     "people": 1
    },
    "United Kingdom": {
-    "total": 1593,
+    "total": 1594,
     "people": 2
    },
    "Russia": {
@@ -3941,7 +3963,7 @@
     "people": 0
    },
    "Japan": {
-    "total": 945,
+    "total": 946,
     "people": 17
    },
    "Sweden": {
@@ -3989,7 +4011,7 @@
     "people": 5
    },
    "Spain": {
-    "total": 128,
+    "total": 129,
     "people": 6
    },
    "Taiwan, Province of China": {
@@ -4334,9 +4356,9 @@
    }
   },
   "pypi.installers": {
-   "none": 29975,
-   "bandersnatch": 24473,
-   "Browser": 12070,
+   "none": 30617,
+   "bandersnatch": 24551,
+   "Browser": 12075,
    "requests": 6873,
    "pip": 1664,
    "uv": 268,
@@ -4351,675 +4373,675 @@
   "pypi.sweep_groups": 8,
   "pypi.versions": {
    "2.8.9.post5": {
-    "total": 3185,
+    "total": 3405,
     "people": 27
    },
    "2.8.9.post4": {
-    "total": 2622,
+    "total": 2639,
     "people": 259
    },
    "2.8.8.post1": {
-    "total": 2162,
+    "total": 2179,
     "people": 18
    },
    "2.8.9.post2": {
-    "total": 2126,
+    "total": 2145,
     "people": 6
    },
    "2.8.9": {
-    "total": 2114,
+    "total": 2128,
     "people": 9
    },
    "2.8.8": {
-    "total": 2041,
+    "total": 2054,
     "people": 4
    },
    "2.8.9.post3": {
-    "total": 2022,
+    "total": 2035,
     "people": 5
    },
    "2.8.9.post1": {
-    "total": 1936,
+    "total": 1953,
     "people": 3
    },
    "2.0.11": {
-    "total": 1327,
+    "total": 1330,
     "people": 0
    },
    "2.8.5": {
-    "total": 795,
+    "total": 798,
     "people": 0
    },
-   "2.7.13": {
-    "total": 684,
-    "people": 42
-   },
    "2.8.4": {
-    "total": 683,
+    "total": 687,
     "people": 70
    },
+   "2.7.13": {
+    "total": 686,
+    "people": 42
+   },
    "2.7.10": {
-    "total": 678,
+    "total": 682,
     "people": 29
    },
    "2.3.89": {
-    "total": 670,
+    "total": 672,
     "people": 8
    },
    "2.4.2": {
-    "total": 633,
+    "total": 639,
     "people": 62
    },
    "2.4.1": {
-    "total": 624,
+    "total": 630,
     "people": 2
    },
    "2.8.7.post1": {
-    "total": 615,
+    "total": 625,
     "people": 55
    },
    "2.4.0": {
-    "total": 609,
+    "total": 615,
     "people": 1
    },
    "2.3.84": {
-    "total": 602,
+    "total": 610,
+    "people": 0
+   },
+   "2.3.62": {
+    "total": 597,
     "people": 0
    },
    "2.7.12": {
-    "total": 594,
+    "total": 596,
     "people": 5
    },
-   "2.3.62": {
-    "total": 591,
-    "people": 0
-   },
    "2.3.87": {
-    "total": 581,
+    "total": 587,
     "people": 0
    },
    "2.3.86": {
-    "total": 579,
-    "people": 0
-   },
-   "2.3.83": {
-    "total": 568,
-    "people": 0
-   },
-   "2.3.85": {
-    "total": 567,
+    "total": 581,
     "people": 0
    },
    "2.3.73": {
-    "total": 566,
+    "total": 572,
+    "people": 0
+   },
+   "2.3.83": {
+    "total": 570,
+    "people": 0
+   },
+   "2.3.85": {
+    "total": 569,
     "people": 0
    },
    "2.7.11": {
-    "total": 550,
+    "total": 554,
     "people": 2
    },
    "2.3.88": {
-    "total": 543,
-    "people": 0
-   },
-   "2.3.69": {
-    "total": 539,
+    "total": 549,
     "people": 0
    },
    "2.3.68": {
-    "total": 535,
+    "total": 542,
     "people": 6
    },
+   "2.3.69": {
+    "total": 541,
+    "people": 0
+   },
    "2.3.76": {
-    "total": 533,
+    "total": 539,
     "people": 0
    },
    "2.3.81": {
-    "total": 533,
+    "total": 535,
     "people": 0
    },
    "2.3.74": {
-    "total": 523,
+    "total": 531,
     "people": 0
    },
    "2.3.72": {
-    "total": 521,
+    "total": 523,
     "people": 0
    },
    "2.3.82": {
-    "total": 520,
+    "total": 522,
     "people": 0
    },
    "2.3.80": {
-    "total": 519,
-    "people": 0
-   },
-   "2.3.79": {
-    "total": 517,
-    "people": 0
-   },
-   "2.8.2": {
-    "total": 516,
-    "people": 2
-   },
-   "2.3.70": {
-    "total": 515,
+    "total": 521,
     "people": 0
    },
    "2.8.7": {
-    "total": 515,
+    "total": 521,
     "people": 50
    },
+   "2.8.2": {
+    "total": 520,
+    "people": 2
+   },
+   "2.3.79": {
+    "total": 519,
+    "people": 0
+   },
+   "2.3.70": {
+    "total": 517,
+    "people": 0
+   },
    "2.3.77": {
-    "total": 511,
+    "total": 517,
     "people": 0
    },
    "2.3.71": {
-    "total": 508,
+    "total": 510,
     "people": 0
    },
    "2.3.78": {
-    "total": 503,
+    "total": 509,
     "people": 0
    },
    "2.3.75": {
-    "total": 493,
+    "total": 495,
     "people": 0
    },
    "2.8.3": {
-    "total": 480,
+    "total": 484,
     "people": 1
    },
    "2.3.31": {
-    "total": 393,
+    "total": 394,
     "people": 0
    },
    "2.3.59": {
-    "total": 362,
+    "total": 365,
     "people": 0
    },
    "2.3.60": {
-    "total": 361,
+    "total": 364,
     "people": 0
    },
    "2.3.39": {
-    "total": 341,
+    "total": 342,
+    "people": 0
+   },
+   "2.3.19": {
+    "total": 339,
     "people": 0
    },
    "2.3.29": {
-    "total": 338,
+    "total": 339,
     "people": 2
    },
-   "2.3.19": {
+   "2.3.36": {
     "total": 335,
     "people": 0
    },
-   "2.3.36": {
-    "total": 332,
+   "2.3.32": {
+    "total": 333,
     "people": 0
    },
    "2.8.0": {
-    "total": 332,
+    "total": 333,
     "people": 4
    },
-   "2.3.32": {
-    "total": 330,
-    "people": 0
-   },
    "2.3.22": {
-    "total": 328,
+    "total": 331,
     "people": 0
    },
    "2.7.15": {
-    "total": 328,
+    "total": 331,
     "people": 0
    },
    "2.3.17": {
-    "total": 326,
-    "people": 0
-   },
-   "2.3.16": {
-    "total": 325,
+    "total": 329,
     "people": 0
    },
    "2.7.14": {
-    "total": 324,
+    "total": 327,
+    "people": 0
+   },
+   "2.3.16": {
+    "total": 326,
     "people": 0
    },
    "2.3.25": {
+    "total": 322,
+    "people": 0
+   },
+   "2.7.16": {
+    "total": 320,
+    "people": 0
+   },
+   "2.7.18": {
     "total": 320,
     "people": 0
    },
    "2.3.38": {
-    "total": 318,
-    "people": 0
-   },
-   "2.7.16": {
-    "total": 318,
+    "total": 319,
     "people": 0
    },
    "2.3.20": {
-    "total": 317,
+    "total": 318,
     "people": 0
    },
    "2.3.37": {
-    "total": 317,
-    "people": 0
-   },
-   "2.7.18": {
-    "total": 317,
+    "total": 318,
     "people": 0
    },
    "2.2.0": {
-    "total": 316,
+    "total": 317,
     "people": 0
    },
    "2.3.41": {
-    "total": 316,
+    "total": 317,
     "people": 0
    },
    "2.3.42": {
-    "total": 316,
+    "total": 317,
     "people": 0
    },
    "2.7.17": {
-    "total": 316,
-    "people": 0
-   },
-   "2.0.13": {
-    "total": 312,
+    "total": 317,
     "people": 0
    },
    "2.3.24": {
-    "total": 312,
+    "total": 315,
     "people": 0
    },
-   "2.3.48": {
-    "total": 312,
+   "2.0.13": {
+    "total": 313,
     "people": 0
    },
    "2.0.15": {
-    "total": 311,
+    "total": 313,
+    "people": 0
+   },
+   "2.3.48": {
+    "total": 313,
     "people": 0
    },
    "2.7.19": {
-    "total": 307,
+    "total": 309,
     "people": 0
    },
    "2.7.22": {
-    "total": 306,
+    "total": 307,
     "people": 8
    },
-   "2.3.33": {
-    "total": 305,
+   "2.3.30": {
+    "total": 306,
     "people": 0
    },
-   "2.3.30": {
-    "total": 303,
+   "2.3.33": {
+    "total": 306,
     "people": 0
    },
    "2.3.34": {
-    "total": 303,
-    "people": 0
-   },
-   "2.3.15": {
-    "total": 301,
+    "total": 306,
     "people": 0
    },
    "2.3.2": {
-    "total": 301,
+    "total": 304,
     "people": 0
    },
    "2.3.23": {
-    "total": 301,
+    "total": 304,
+    "people": 0
+   },
+   "2.3.15": {
+    "total": 302,
     "people": 0
    },
    "2.3.44": {
-    "total": 301,
+    "total": 302,
     "people": 0
    },
    "2.7.5": {
-    "total": 301,
+    "total": 302,
     "people": 0
    },
    "2.2.2": {
-    "total": 298,
+    "total": 301,
     "people": 0
    },
    "2.3.0": {
-    "total": 298,
+    "total": 301,
     "people": 0
    },
    "2.3.21": {
-    "total": 297,
+    "total": 301,
     "people": 0
    },
    "2.0.0": {
-    "total": 296,
+    "total": 297,
     "people": 0
    },
    "2.7.20": {
+    "total": 296,
+    "people": 0
+   },
+   "2.0.14": {
     "total": 295,
     "people": 0
    },
    "2.7.9": {
-    "total": 294,
-    "people": 0
-   },
-   "2.0.14": {
-    "total": 293,
+    "total": 295,
     "people": 0
    },
    "2.3.10": {
-    "total": 291,
+    "total": 294,
     "people": 0
    },
    "2.3.40": {
-    "total": 291,
+    "total": 294,
     "people": 0
    },
    "2.7.4": {
-    "total": 291,
+    "total": 294,
     "people": 2
    },
-   "2.3.9": {
-    "total": 290,
-    "people": 0
-   },
    "2.2.1": {
-    "total": 289,
-    "people": 0
-   },
-   "2.3.3": {
-    "total": 288,
+    "total": 292,
     "people": 0
    },
    "2.3.4": {
-    "total": 288,
+    "total": 291,
     "people": 0
    },
-   "2.3.6": {
-    "total": 288,
+   "2.3.9": {
+    "total": 291,
+    "people": 0
+   },
+   "2.3.3": {
+    "total": 290,
     "people": 0
    },
    "2.3.8": {
-    "total": 288,
+    "total": 290,
+    "people": 0
+   },
+   "2.3.6": {
+    "total": 289,
     "people": 0
    },
    "2.4.3": {
-    "total": 287,
+    "total": 289,
     "people": 2
    },
    "2.3.7": {
-    "total": 286,
+    "total": 287,
     "people": 0
    },
    "2.3.47": {
-    "total": 283,
-    "people": 0
-   },
-   "2.3.45": {
-    "total": 282,
-    "people": 0
-   },
-   "2.7.21": {
-    "total": 282,
+    "total": 286,
     "people": 0
    },
    "2.4.15": {
-    "total": 281,
+    "total": 284,
+    "people": 0
+   },
+   "2.3.45": {
+    "total": 283,
     "people": 0
    },
    "2.3.46": {
-    "total": 280,
+    "total": 283,
+    "people": 0
+   },
+   "2.7.21": {
+    "total": 283,
     "people": 0
    },
    "2.7.8": {
-    "total": 280,
+    "total": 281,
     "people": 0
    },
    "2.3.61": {
-    "total": 279,
+    "total": 280,
     "people": 0
    },
    "2.4.7": {
-    "total": 277,
+    "total": 280,
     "people": 0
    },
    "2.3.12": {
-    "total": 276,
+    "total": 279,
     "people": 0
    },
    "2.4.11": {
-    "total": 274,
+    "total": 275,
     "people": 0
    },
+   "2.4.47": {
+    "total": 275,
+    "people": 8
+   },
    "2.4.8": {
+    "total": 275,
+    "people": 0
+   },
+   "2.4.31": {
     "total": 274,
     "people": 0
    },
    "2.7.2": {
-    "total": 273,
+    "total": 274,
     "people": 3
    },
    "2.3.11": {
-    "total": 272,
-    "people": 0
-   },
-   "2.4.47": {
-    "total": 272,
-    "people": 8
-   },
-   "2.4.31": {
-    "total": 271,
-    "people": 0
-   },
-   "2.7.1": {
-    "total": 271,
-    "people": 2
-   },
-   "2.3.52": {
-    "total": 270,
-    "people": 0
-   },
-   "2.4.10": {
-    "total": 270,
+    "total": 273,
     "people": 0
    },
    "2.3.14": {
-    "total": 269,
+    "total": 272,
     "people": 0
    },
-   "2.5.3": {
-    "total": 269,
+   "2.7.1": {
+    "total": 272,
+    "people": 2
+   },
+   "2.3.52": {
+    "total": 271,
+    "people": 0
+   },
+   "2.4.10": {
+    "total": 271,
     "people": 0
    },
    "2.0.9": {
-    "total": 268,
+    "total": 270,
     "people": 0
    },
-   "2.8.1": {
-    "total": 268,
+   "2.5.3": {
+    "total": 270,
     "people": 0
    },
    "2.3.13": {
-    "total": 267,
-    "people": 0
-   },
-   "2.3.56": {
-    "total": 267,
-    "people": 0
-   },
-   "2.8.6": {
-    "total": 267,
-    "people": 1
-   },
-   "2.3.5": {
-    "total": 266,
-    "people": 0
-   },
-   "2.3.55": {
-    "total": 266,
+    "total": 269,
     "people": 0
    },
    "2.3.57": {
-    "total": 266,
+    "total": 269,
     "people": 0
    },
-   "2.7.0": {
-    "total": 266,
-    "people": 0
-   },
-   "2.0.8": {
-    "total": 265,
+   "2.8.1": {
+    "total": 269,
     "people": 0
    },
    "2.3.1": {
-    "total": 265,
+    "total": 268,
+    "people": 0
+   },
+   "2.3.56": {
+    "total": 268,
     "people": 0
    },
    "2.4.30": {
+    "total": 268,
+    "people": 0
+   },
+   "2.8.6": {
+    "total": 268,
+    "people": 1
+   },
+   "2.3.5": {
+    "total": 267,
+    "people": 0
+   },
+   "2.3.55": {
+    "total": 267,
+    "people": 0
+   },
+   "2.7.0": {
+    "total": 267,
+    "people": 0
+   },
+   "2.0.8": {
+    "total": 266,
+    "people": 0
+   },
+   "2.4.49": {
     "total": 265,
     "people": 0
    },
+   "2.4.27": {
+    "total": 264,
+    "people": 0
+   },
+   "2.4.29": {
+    "total": 264,
+    "people": 0
+   },
    "2.5.6": {
+    "total": 264,
+    "people": 0
+   },
+   "2.6.0": {
+    "total": 264,
+    "people": 2
+   },
+   "2.4.13": {
     "total": 263,
     "people": 0
    },
    "2.4.19": {
-    "total": 262,
-    "people": 0
-   },
-   "2.4.49": {
-    "total": 262,
+    "total": 263,
     "people": 0
    },
    "2.4.22": {
-    "total": 261,
+    "total": 262,
     "people": 0
    },
    "2.4.28": {
-    "total": 261,
+    "total": 262,
     "people": 0
-   },
-   "2.4.29": {
-    "total": 261,
-    "people": 0
-   },
-   "2.6.0": {
-    "total": 261,
-    "people": 2
    },
    "2.3.53": {
-    "total": 260,
-    "people": 0
-   },
-   "2.4.13": {
-    "total": 260,
+    "total": 261,
     "people": 0
    },
    "2.4.14": {
-    "total": 260,
+    "total": 261,
     "people": 0
    },
    "2.4.21": {
-    "total": 260,
+    "total": 261,
     "people": 0
    },
-   "2.4.27": {
-    "total": 260,
+   "2.4.26": {
+    "total": 261,
     "people": 0
    },
    "2.5.1": {
-    "total": 260,
+    "total": 261,
     "people": 2
    },
-   "2.4.26": {
-    "total": 258,
-    "people": 0
-   },
-   "2.4.5": {
-    "total": 258,
-    "people": 0
-   },
-   "2.0.10": {
-    "total": 257,
-    "people": 0
-   },
-   "2.4.20": {
-    "total": 257,
-    "people": 0
-   },
    "2.5.0": {
-    "total": 257,
-    "people": 0
-   },
-   "2.3.54": {
-    "total": 256,
+    "total": 260,
     "people": 0
    },
    "2.4.16": {
-    "total": 255,
+    "total": 259,
     "people": 0
    },
-   "2.4.23": {
-    "total": 255,
+   "2.4.20": {
+    "total": 259,
     "people": 0
    },
-   "2.4.24": {
-    "total": 255,
+   "2.4.5": {
+    "total": 259,
     "people": 0
    },
-   "2.4.4": {
-    "total": 255,
-    "people": 0
-   },
-   "2.4.43": {
-    "total": 255,
-    "people": 0
-   },
-   "2.4.44": {
-    "total": 255,
+   "2.0.10": {
+    "total": 258,
     "people": 0
    },
    "2.4.45": {
-    "total": 255,
+    "total": 258,
+    "people": 0
+   },
+   "2.3.54": {
+    "total": 257,
+    "people": 0
+   },
+   "2.4.23": {
+    "total": 257,
     "people": 0
    },
    "2.4.46": {
-    "total": 254,
+    "total": 257,
     "people": 0
    },
    "2.4.6": {
-    "total": 254,
+    "total": 257,
+    "people": 0
+   },
+   "2.4.24": {
+    "total": 256,
+    "people": 0
+   },
+   "2.4.4": {
+    "total": 256,
+    "people": 0
+   },
+   "2.4.43": {
+    "total": 256,
+    "people": 0
+   },
+   "2.4.44": {
+    "total": 256,
     "people": 0
    },
    "2.5.4": {
-    "total": 253,
-    "people": 0
-   },
-   "2.4.17": {
-    "total": 252,
-    "people": 0
-   },
-   "2.5.5": {
-    "total": 252,
+    "total": 256,
     "people": 0
    },
    "2.4.25": {
-    "total": 251,
+    "total": 255,
+    "people": 0
+   },
+   "2.4.17": {
+    "total": 253,
     "people": 0
    },
    "2.4.18": {
-    "total": 250,
+    "total": 253,
+    "people": 0
+   },
+   "2.5.5": {
+    "total": 253,
     "people": 0
    },
    "2.4.12": {
-    "total": 249,
+    "total": 252,
     "people": 0
    },
    "2.4.48": {
-    "total": 246,
+    "total": 249,
     "people": 0
    },
    "2.0.1": {

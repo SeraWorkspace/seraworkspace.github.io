@@ -1,6 +1,6 @@
 {
   "contributors": {
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -8,7 +8,7 @@
         "name": "FeurKing",
         "url": "https://github.com/feur25",
         "avatar": "/assets/team/feur25.webp",
-        "commits": 9207,
+        "commits": 9774,
         "repositories": [
           "sera-desktop",
           "Sera-workspace",
@@ -21,7 +21,7 @@
     ]
   },
   "discussions": {
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "url": "https://github.com/SeraWorkspace/Sera-workspace/discussions",
     "value": {
       "total": 0,
@@ -29,17 +29,17 @@
     }
   },
   "issues": {
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
         "label": "good first issue",
-        "total": 13,
+        "total": 12,
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22good+first+issue%22+-label%3Abug",
         "shown": [
           {
-            "title": "Docs: fix the 45 mdBook warnings on the isosurface and streamtube pages",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/52",
+            "title": "New variant: sankey / vertical",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/116",
             "repository": "Sera-workspace",
             "updated": "2026-12-27"
           },
@@ -50,8 +50,8 @@
             "updated": "2026-12-25"
           },
           {
-            "title": "New variant: sankey / vertical",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/116",
+            "title": "New variant: icicle / flame",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/115",
             "repository": "Sera-workspace",
             "updated": "2026-12-27"
           },
@@ -65,9 +65,15 @@
       },
       {
         "label": "help wanted",
-        "total": 46,
+        "total": 43,
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22+-label%3Abug",
         "shown": [
+          {
+            "title": "Scheduled and headless runs (D7)",
+            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/337",
+            "repository": "sera-desktop",
+            "updated": "2026-12-28"
+          },
           {
             "title": "New variant: gantt / dependencies",
             "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/99",
@@ -78,19 +84,13 @@
             "title": "Analysis templates: cohort, funnel, RFM, Pareto (B1)",
             "url": "https://github.com/SeraWorkspace/sera-desktop/issues/347",
             "repository": "sera-desktop",
-            "updated": "2026-12-26"
+            "updated": "2026-12-27"
           },
           {
             "title": "New variant: sankey / circular",
             "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/98",
             "repository": "Sera-workspace",
             "updated": "2026-12-27"
-          },
-          {
-            "title": "Scheduled and headless runs (D7)",
-            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/337",
-            "repository": "sera-desktop",
-            "updated": "2026-12-26"
           }
         ]
       }
