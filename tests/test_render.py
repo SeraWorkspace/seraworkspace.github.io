@@ -7,6 +7,7 @@ import pytest
 from jinja2 import UndefinedError
 
 from collect.facts import Facts
+from layout import HERE, Settings
 from pages.render import MissingVisual, Site
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -195,3 +196,16 @@ def test_charts_older_than_the_counts_say_so(pages: Site) -> None:
     pages.layout.drawn.write_text('{"updated": "2026-11-30", "version": "2.8.9"}')
 
     assert "last drawn on" in build(pages).read_text(encoding="utf-8")
+
+
+def test_the_weight_of_a_page_is_the_size_of_its_file() -> None:
+    site = Site(layout=HERE, settings=Settings.load(HERE.settings), facts=Facts.load(HERE.facts))
+    page = HERE.demos / "explore-a-trace.html"
+
+    assert site.weight("/demos/explore-a-trace.html") == f"{page.stat().st_size / 1024:.1f}"
+
+
+def test_the_demo_offered_for_download_needs_no_network() -> None:
+    page = (HERE.demos / "explore-a-trace.html").read_text(encoding="utf-8")
+
+    assert not re.search(r"""(?:src|href)=["']?https?://|fetch\(|@import|url\(["']?https?:""", page)
