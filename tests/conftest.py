@@ -16,7 +16,8 @@ def layout(tmp_path: Path) -> Iterator[Layout]:
     shutil.copytree(HERE.root / "site", tmp_path / "site")
     shutil.copytree(FIXTURES, tmp_path / "data")
 
-    (tmp_path / "rendered" / "assets").mkdir(parents=True)
+    shutil.copytree(HERE.demos, tmp_path / "rendered" / "demos")
+    (tmp_path / "rendered" / "assets").mkdir()
     (tmp_path / "dist").mkdir()
 
     yield Layout(root=tmp_path)
