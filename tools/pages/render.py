@@ -99,9 +99,15 @@ class Site:
         environment.filters["listing"] = listing
         environment.filters["json"] = to_json
         environment.filters["colour"] = colour
+        environment.filters["weight"] = self.weight
         environment.globals["stylesheet"] = self.stylesheet
 
         return environment
+
+    def weight(self, address: str) -> str:
+        page = self.layout.rendered / address.lstrip("/")
+
+        return f"{page.stat().st_size / 1024:.1f}"
 
     def stylesheet(self, name: str) -> Markup:
         return Markup((self.layout.static / name).read_text(encoding="utf-8"))
