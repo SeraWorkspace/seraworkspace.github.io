@@ -1,6 +1,6 @@
 {
   "contributors": {
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -8,7 +8,7 @@
         "name": "FeurKing",
         "url": "https://github.com/feur25",
         "avatar": "/assets/team/feur25.webp",
-        "commits": 9774,
+        "commits": 9816,
         "repositories": [
           "sera-desktop",
           "Sera-workspace",
@@ -21,7 +21,7 @@
     ]
   },
   "discussions": {
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "url": "https://github.com/SeraWorkspace/Sera-workspace/discussions",
     "value": {
       "total": 0,
@@ -29,7 +29,7 @@
     }
   },
   "issues": {
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
