@@ -1,6 +1,6 @@
 {
   "contributors": {
-    "updated": "2026-12-29",
+    "updated": "2026-12-30",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -8,7 +8,7 @@
         "name": "FeurKing",
         "url": "https://github.com/feur25",
         "avatar": "/assets/team/feur25.webp",
-        "commits": 9816,
+        "commits": 10084,
         "repositories": [
           "sera-desktop",
           "Sera-workspace",
@@ -21,7 +21,7 @@
     ]
   },
   "discussions": {
-    "updated": "2026-12-29",
+    "updated": "2026-12-30",
     "url": "https://github.com/SeraWorkspace/Sera-workspace/discussions",
     "value": {
       "total": 0,
@@ -29,7 +29,7 @@
     }
   },
   "issues": {
-    "updated": "2026-12-29",
+    "updated": "2026-12-30",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -65,14 +65,14 @@
       },
       {
         "label": "help wanted",
-        "total": 43,
+        "total": 41,
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22+-label%3Abug",
         "shown": [
           {
-            "title": "Scheduled and headless runs (D7)",
-            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/337",
+            "title": "Analysis templates: cohort, funnel, RFM, Pareto (B1)",
+            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/347",
             "repository": "sera-desktop",
-            "updated": "2026-12-28"
+            "updated": "2026-12-27"
           },
           {
             "title": "New variant: gantt / dependencies",
@@ -81,10 +81,10 @@
             "updated": "2026-12-27"
           },
           {
-            "title": "Analysis templates: cohort, funnel, RFM, Pareto (B1)",
-            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/347",
+            "title": "Spreadsheet and cloud sources: Google Sheets, OneDrive, SharePoint (C7)",
+            "url": "https://github.com/SeraWorkspace/sera-desktop/issues/355",
             "repository": "sera-desktop",
-            "updated": "2026-12-27"
+            "updated": "2026-12-25"
           },
           {
             "title": "New variant: sankey / circular",
