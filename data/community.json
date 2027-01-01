@@ -1,6 +1,6 @@
 {
   "contributors": {
-    "updated": "2026-12-31",
+    "updated": "2027-01-01",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -21,7 +21,7 @@
     ]
   },
   "discussions": {
-    "updated": "2026-12-31",
+    "updated": "2027-01-01",
     "url": "https://github.com/SeraWorkspace/Sera-workspace/discussions",
     "value": {
       "total": 0,
@@ -29,7 +29,7 @@
     }
   },
   "issues": {
-    "updated": "2026-12-31",
+    "updated": "2027-01-01",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -38,10 +38,10 @@
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22good+first+issue%22+-label%3Abug",
         "shown": [
           {
-            "title": "New variant: sankey / vertical",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/116",
+            "title": "New variant: violin / raincloud",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/102",
             "repository": "Sera-workspace",
-            "updated": "2026-12-27"
+            "updated": "2027-01-01"
           },
           {
             "title": "Sample datasets for analysts (C9)",
@@ -50,8 +50,8 @@
             "updated": "2026-12-25"
           },
           {
-            "title": "New variant: icicle / flame",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/115",
+            "title": "New variant: sankey / vertical",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/116",
             "repository": "Sera-workspace",
             "updated": "2026-12-27"
           },
@@ -69,28 +69,28 @@
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22+-label%3Abug",
         "shown": [
           {
+            "title": "New chart: ROC and precision-recall curves",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/93",
+            "repository": "Sera-workspace",
+            "updated": "2027-01-01"
+          },
+          {
             "title": "Analysis templates: cohort, funnel, RFM, Pareto (B1)",
             "url": "https://github.com/SeraWorkspace/sera-desktop/issues/347",
             "repository": "sera-desktop",
             "updated": "2026-12-27"
           },
           {
-            "title": "New variant: gantt / dependencies",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/99",
+            "title": "New chart: Forest plot",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/92",
             "repository": "Sera-workspace",
-            "updated": "2026-12-27"
+            "updated": "2027-01-01"
           },
           {
             "title": "Spreadsheet and cloud sources: Google Sheets, OneDrive, SharePoint (C7)",
             "url": "https://github.com/SeraWorkspace/sera-desktop/issues/355",
             "repository": "sera-desktop",
             "updated": "2026-12-25"
-          },
-          {
-            "title": "New variant: sankey / circular",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/98",
-            "repository": "Sera-workspace",
-            "updated": "2026-12-27"
           }
         ]
       }
