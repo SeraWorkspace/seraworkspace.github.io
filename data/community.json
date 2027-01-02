@@ -1,6 +1,6 @@
 {
   "contributors": {
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -8,10 +8,10 @@
         "name": "FeurKing",
         "url": "https://github.com/feur25",
         "avatar": "/assets/team/feur25.webp",
-        "commits": 10084,
+        "commits": 10220,
         "repositories": [
-          "sera-desktop",
           "Sera-workspace",
+          "sera-desktop",
           "seraworkspace.github.io",
           "notebook-sera",
           ".github",
@@ -21,7 +21,7 @@
     ]
   },
   "discussions": {
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "url": "https://github.com/SeraWorkspace/Sera-workspace/discussions",
     "value": {
       "total": 0,
@@ -29,7 +29,7 @@
     }
   },
   "issues": {
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "url": "https://github.com/SeraWorkspace",
     "value": [
       {
@@ -65,14 +65,14 @@
       },
       {
         "label": "help wanted",
-        "total": 41,
+        "total": 38,
         "url": "https://github.com/issues?q=is%3Aopen+is%3Aissue+org%3ASeraWorkspace+label%3A%22help+wanted%22+-label%3Abug",
         "shown": [
           {
-            "title": "New chart: ROC and precision-recall curves",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/93",
+            "title": "New chart: Forest plot",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/92",
             "repository": "Sera-workspace",
-            "updated": "2027-01-01"
+            "updated": "2027-01-02"
           },
           {
             "title": "Analysis templates: cohort, funnel, RFM, Pareto (B1)",
@@ -81,10 +81,10 @@
             "updated": "2026-12-27"
           },
           {
-            "title": "New chart: Forest plot",
-            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/92",
+            "title": "New variant: line / survival",
+            "url": "https://github.com/SeraWorkspace/Sera-workspace/issues/118",
             "repository": "Sera-workspace",
-            "updated": "2027-01-01"
+            "updated": "2027-01-02"
           },
           {
             "title": "Spreadsheet and cloud sources: Google Sheets, OneDrive, SharePoint (C7)",
